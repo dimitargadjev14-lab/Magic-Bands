@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f4ee">
+  <title>Magic bands — гривни от ластици</title>
+  <style>
+    :root{--ink:#282721;--muted:#79766d;--paper:#fbf9f5;--cream:#f1ece3;--line:#e6dfd4;--accent:#8d674e;--green:#566b55;--serif:Georgia,'Times New Roman',serif}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.announcement{background:#34382e;color:#f7f2e8;text-align:center;padding:10px 15px;font-size:11px;letter-spacing:.12em;text-transform:uppercase}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 7vw;border-bottom:1px solid var(--line);background:rgba(251,249,245,.94);position:sticky;top:0;z-index:4}.brand{font:30px var(--serif);letter-spacing:.03em}.brand small{font:9px Arial;letter-spacing:.23em;display:block;text-align:center;margin-top:1px}.links{display:flex;gap:30px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}.nav-actions{display:flex;gap:18px;align-items:center}.text-button{border:0;background:none;color:var(--ink);font-size:12px}.cart-trigger{border:1px solid var(--ink);background:none;padding:11px 15px;font-size:11px;letter-spacing:.07em;text-transform:uppercase}.hero{min-height:530px;display:grid;grid-template-columns:1fr 1fr;background:#e9e4da}.hero-copy{padding:90px 10vw 70px 12vw;align-self:center}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.22em;color:var(--accent)}h1,h2,h3,p{margin-top:0}h1{font:clamp(46px,6vw,78px)/.98 var(--serif);font-weight:400;margin:20px 0}.hero-copy p{max-width:360px;color:#625f57;line-height:1.8;font-size:14px}.cta{display:inline-block;background:var(--ink);color:white;padding:16px 23px;margin-top:20px;font-size:11px;text-transform:uppercase;letter-spacing:.12em;border:0}.hero-art{position:relative;overflow:hidden;min-height:480px;background:linear-gradient(140deg,#bdb19c,#e8e0d3 52%,#a69a84)}.hero-art:before{content:'';position:absolute;width:380px;height:380px;border:1px solid #fbf8ef;border-radius:50%;left:20%;top:15%;box-shadow:0 0 0 26px #ffffff17,0 0 0 52px #ffffff12}.hero-art:after{content:'✳';font-size:250px;position:absolute;left:36%;top:21%;color:#f8f1e5;text-shadow:0 12px 40px #5443324d;transform:rotate(14deg)}.hero-note{position:absolute;bottom:28px;right:30px;color:#fff;font:italic 14px var(--serif);letter-spacing:.05em}.trust{display:flex;justify-content:center;gap:65px;padding:24px 12px;border-bottom:1px solid var(--line);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#67655d}.section{padding:85px 8vw}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:32px}.section h2{font:42px var(--serif);font-weight:400;margin:12px 0 0}.section-head p{max-width:300px;color:var(--muted);font-size:13px;line-height:1.7;margin:0}.products{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.color-heading{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:22px 0 0;padding:0 0 12px;border-bottom:1px solid var(--line);font:26px var(--serif);font-weight:400}.color-heading .bullet{font:25px Arial;line-height:1}.product-photo{height:330px;display:grid;place-items:center;position:relative;overflow:hidden;background:#eae3d8}.product-photo:before{content:'';width:175px;height:175px;border:15px solid var(--jewel,#a38164);border-radius:50%;box-shadow:inset 0 0 0 2px #fff9,0 14px 22px #4f403327;transform:rotate(-16deg)}.product-photo:after{content:'✦';position:absolute;font-size:40px;color:#f6e7c9;top:24%;left:54%;text-shadow:0 2px 4px #725a38}.photo-2{background:#e5e2dc}.photo-2:before{width:182px;height:160px;border-radius:48%;border-color:#9b9a8c;transform:rotate(24deg)}.photo-3{background:#e8ddd6}.photo-3:before{width:180px;height:180px;border-color:#bd887b;border-style:dotted;border-width:17px}.product-photo.has-image:before,.product-photo.has-image:after{display:none}.badge{position:absolute;top:15px;left:15px;background:#fbf9f5;padding:8px 10px;font-size:9px;letter-spacing:.1em;text-transform:uppercase}.product-info{display:flex;justify-content:space-between;padding:16px 2px 0;align-items:start}.product-info h3{font:21px var(--serif);font-weight:400;margin:0 0 6px}.product-info p{font-size:11px;color:var(--muted);margin:0}.price{font-size:13px;white-space:nowrap}.add{margin-top:13px;width:100%;padding:12px;background:none;border:1px solid #c9c0b4;font-size:10px;text-transform:uppercase;letter-spacing:.12em}.add:hover,.cta:hover{background:var(--green);color:white}.story{background:#eeebe4;display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center}.story-art{min-height:360px;background:radial-gradient(ellipse at center,#d4c8b7 0,#ebe5dc 55%,#dfd8cd 56%);display:grid;place-items:center;color:#fbf6ed;font:100px var(--serif)}.story p{font-size:14px;line-height:1.9;color:#666157;max-width:460px}.story .cta{margin-top:7px}.delivery{background:#43493d;color:#f9f5ee;text-align:center;padding:70px 20px}.delivery h2{font:39px var(--serif);font-weight:400;margin:13px}.delivery p{color:#e0ddcf;font-size:13px;line-height:1.7}.delivery .cta{background:#f5f0e7;color:#292a24}.footer{padding:45px 8vw;display:flex;justify-content:space-between;align-items:center;color:#777369;font-size:11px}.footer .brand{color:var(--ink)}
+    .overlay{position:fixed;inset:0;background:#18181288;z-index:8;display:none}.overlay.open{display:block}.drawer{position:fixed;right:0;top:0;height:100%;width:min(440px,100%);background:var(--paper);z-index:9;transform:translateX(105%);transition:transform .25s;padding:28px;overflow:auto}.drawer.open{transform:translateX(0)}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.drawer h2{font:30px var(--serif);font-weight:400;margin:0}.close{background:none;border:0;font-size:23px}.cart-items{padding:15px 0}.cart-row{display:grid;grid-template-columns:1fr auto;gap:8px;padding:15px 0;border-bottom:1px solid var(--line)}.cart-row small{color:var(--muted)}.qty{display:flex;align-items:center;gap:11px}.qty button{background:none;border:1px solid var(--line);width:25px;height:25px}.total{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:18px 0;font-size:14px}.form{display:grid;gap:11px;margin-top:12px}.form input,.form textarea,.form select{width:100%;padding:13px;border:1px solid var(--line);background:white}.form label{font-size:11px;color:#68645c}.form .cta{width:100%;margin:5px 0}.notice{font-size:11px;color:var(--muted);line-height:1.6}.admin{display:none;position:fixed;inset:0;background:#f6f3ed;z-index:15;overflow:auto}.admin.show{display:block}.admin-top{background:#35392f;color:white;padding:20px 6vw;display:flex;justify-content:space-between;align-items:center}.admin-wrap{padding:45px 7vw;max-width:1100px;margin:auto}.admin-wrap h1{font-size:42px}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.admin-card{background:white;border:1px solid var(--line);padding:24px}.admin-card h3{font:23px var(--serif);font-weight:400}.order{padding:12px 0;border-top:1px solid var(--line);font-size:12px}.order span{color:var(--muted)}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#35392f;color:white;padding:13px 20px;z-index:20;font-size:12px;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:760px){.nav{height:66px;padding:0 5vw}.links{display:none}.brand{font-size:26px}.hero{grid-template-columns:1fr}.hero-copy{padding:60px 9vw}.hero-art{min-height:300px}.hero-art:before{width:260px;height:260px;left:20%;top:8%}.hero-art:after{font-size:180px;top:15%}.trust{gap:12px;flex-wrap:wrap;font-size:9px}.section{padding:60px 6vw}.section-head{display:block}.section-head p{margin-top:14px}.products{grid-template-columns:1fr;gap:28px}.product-photo{height:320px}.story{grid-template-columns:1fr;gap:28px}.story-art{min-height:260px}.delivery h2{font-size:32px}.footer{padding:35px 6vw;display:block}.footer>*{margin-bottom:18px}.admin-grid{grid-template-columns:1fr}}
+  
+    /* Login stays completely hidden until the footer shortcut is pressed. */
+    .login-modal{position:fixed;inset:0;z-index:30;display:none;place-items:center;padding:20px;background:rgba(28,29,24,.7);backdrop-filter:blur(6px)}
+    .login-modal.open{display:grid;animation:veilIn .2s ease}
+    .login-card{width:min(410px,100%);padding:38px 34px 28px;background:linear-gradient(145deg,#fffdf9,#f2ede4);border:1px solid #ffffffaa;box-shadow:0 28px 90px #17171055;border-radius:4px;animation:cardIn .22s ease}
+    .login-card:before{content:'✳';display:grid;place-items:center;width:48px;height:48px;margin:0 auto 18px;border:1px solid #d8caba;border-radius:50%;color:var(--accent);font-size:22px}
+    .login-card .eyebrow{text-align:center}.login-card h2{font:32px var(--serif);font-weight:400;margin:12px 0 24px;text-align:center}
+    .login-card label{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#68645c}
+    .login-card input{width:100%;padding:14px;margin-top:9px;border:1px solid #d9d0c4;background:#fffdf9;outline:none;transition:border-color .18s,box-shadow .18s}
+    .login-card input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #8d674e1a}
+    .login-card .cta{width:100%;margin-top:5px;transition:background .2s,transform .2s}.login-card .cta:hover{background:var(--green);transform:translateY(-1px)}
+    .login-card .text-button{display:block;margin:13px auto 0;color:var(--muted)}.login-error{min-height:18px;margin:8px 0;color:#9a3d32;font-size:12px}
+    .admin{background:radial-gradient(ellipse at top right,#e9e1d4 0,transparent 40%),#f6f3ed}.admin-top{background:linear-gradient(110deg,#34392f,#505848);box-shadow:0 4px 20px #24271f26}
+    .admin-wrap{padding-top:56px;padding-bottom:70px}.admin-wrap h1{font:48px var(--serif);font-weight:400;margin:10px 0 14px}.admin-grid{gap:24px}
+    .admin-card{border:1px solid #e5ddd1;padding:28px;border-radius:4px;box-shadow:0 10px 32px #493b2910}.admin-card h3{font:25px var(--serif);font-weight:400;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:17px}
+    .admin-card .cta{width:100%;margin-top:8px}.admin-card .order{padding:15px 0;line-height:1.65}.admin-card .order select{padding:8px 10px;border:1px solid var(--line);background:#fbf9f5;margin-top:8px}
+    .footer #adminOpen{border:1px solid #ded8cd;border-radius:20px;letter-spacing:.04em;transition:all .18s}.footer #adminOpen:hover{color:var(--accent)!important;border-color:#bca58e;background:#f4efe7}
+
+    .custom-modal{position:fixed;inset:0;z-index:28;display:none;place-items:center;padding:18px;background:rgba(28,29,24,.68);backdrop-filter:blur(5px)}.custom-modal.open{display:grid}.custom-card{position:relative;width:min(560px,100%);max-height:92vh;overflow:auto;padding:30px;background:#fbf9f5;border:1px solid #fff8;box-shadow:0 24px 80px #17171055}.custom-head{display:flex;justify-content:space-between;align-items:start}.custom-head h2{font:30px var(--serif);font-weight:400;margin:9px 0}.custom-section{margin:22px 0}.custom-section h3{font:16px var(--serif);font-weight:400;margin:0 0 12px}.size-options,.color-options{display:flex;flex-wrap:wrap;gap:9px}.size-option,.color-chip{border:1px solid var(--line);background:white;padding:10px 13px;font-size:12px}.size-option.active{background:var(--ink);color:#fff;border-color:var(--ink)}.color-chip{display:flex;align-items:center;gap:8px;border-radius:22px}.color-chip.active{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}.swatch{font-size:20px;line-height:1}.custom-price{background:var(--cream);padding:16px;display:flex;justify-content:space-between;align-items:center}.custom-price strong{font:24px var(--serif)}.custom-help{font-size:11px;color:var(--muted);line-height:1.6}.custom-card .cta{width:100%;margin-top:15px}
+    @keyframes veilIn{from{opacity:0}to{opacity:1}}@keyframes cardIn{from{opacity:0;transform:translateY(9px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+    @media(max-width:760px){.login-card{padding:32px 24px 24px}.admin-wrap{padding:34px 6vw 50px}.admin-wrap h1{font-size:39px}.admin-card{padding:22px}}
+  </style>
+</head>
+<body>
+  <div class="announcement">Коледни отстъпки · Black Friday · 27.11–11.12</div>
+  <header class="nav">
+    <a href="#home" class="brand">Magic bands<small>ГРИВНИ ОТ ЛАСТИЦИ</small></a>
+    <nav class="links"><a href="#shop">Колекция</a><a href="#story">Нашата история</a><a href="#delivery">Доставка</a></nav>
+    <div class="nav-actions"><button class="cart-trigger" id="cartOpen">Количка · <span id="cartCount">0</span></button></div>
+  </header>
+  <main id="home">
+    <section class="hero"><div class="hero-copy"><div class="eyebrow">Цветни гривни · Доставка в София</div><h1>Избери цвят.<br>Носи настроение.</h1><p>Разгледай цветните гривни, избери вариант и размер и поръчай доставка до офис на Еконт в София.</p><a class="cta" href="#shop">Разгледай гривните</a></div><div class="hero-art"><div class="hero-note">Създадени с грижа, носени с радост.</div></div></section>
+    <div class="trust"><span>✦ Ръчна изработка</span><span>✦ Малки серии</span><span>✦ Доставка в София</span></div>
+    <section class="section" id="shop"><div class="section-head"><div><div class="eyebrow">Цветове и размери</div><h2>Каталог гривни</h2></div><p>Цените са в евро. Избери желания цвят и брой нишки от каталога.</p></div><div class="products" id="products"></div></section>
+    <section class="section story" id="story"><div class="story-art">M</div><div><div class="eyebrow">Историята на Magic bands</div><h2>Ластици, цветове<br>и настроение.</h2><p>Magic bands започна с любов към цветните гривни от ластици. Подбираме цветовете внимателно и правим различни комбинации и размери.</p><p>Надяваме се да намериш гривна, която ще ти напомня за нещо хубаво — или просто ще те кара да се усмихваш.</p><a class="cta" href="#shop">Открий колекцията</a></div></section>
+    <section class="delivery" id="delivery"><div class="eyebrow" style="color:#d8c8b5">Доставка</div><h2>От нашите ръце до теб.</h2><p>Засега доставяме само в София. Ще потвърдим поръчката ти и ще уточним удобен начин за получаване.</p><a class="cta" href="#shop">Избери гривна</a></section>
+  </main>
+  <footer class="footer"><a href="#home" class="brand">Magic bands<small>ГРИВНИ ОТ ЛАСТИЦИ</small></a><span>© 2026 Magic bands</span><span>Свържи се с нас: <a href="mailto:dimitargadjev14@gmail.com">dimitargadjev14@gmail.com</a></span><button class="text-button" id="adminOpen" style="font-size:9px;color:#aaa;padding:4px" aria-label="Вход за администратор">Админ вход</button></footer>
+  <div class="overlay" id="overlay"></div><aside class="drawer" id="drawer"><div class="drawer-head"><h2>Твоята количка</h2><button class="close" id="cartClose">×</button></div><div id="cartContent"></div></aside>
+  <section class="admin" id="admin"><header class="admin-top"><a href="#home" class="brand" style="color:white">Magic bands <small>АДМИН ПАНЕЛ</small></a><div><span id="adminIdentity" style="font-size:12px;margin-right:14px"></span><button class="text-button" style="color:white" id="adminLogout">Изход</button> <button class="text-button" style="color:white" id="adminClose">Към магазина ×</button></div></header><div class="admin-wrap" id="adminContent"></div></section>
+  <div class="toast" id="toast"></div>
+  <div class="custom-modal" id="customModal"><div class="custom-card" id="customDialog"></div></div>
+  <div class="login-modal" id="loginModal"><form class="login-card" id="loginForm"><div class="eyebrow">Само за собственика</div><h2>Вход в админ панела</h2><label>Имейл<input id="adminEmail" type="email" autocomplete="username" required value="dimitargadjev14@gmail.com"></label><label>Парола<input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Паролата за Firebase вход"></label><div class="login-error" id="loginError" aria-live="polite"></div><button class="cta" style="width:100%">Влез</button><button type="button" class="text-button" style="margin-top:12px" id="loginClose">Отказ</button></form></div>
+  <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
+  <script>
+    const FIREBASE_CONFIG={apiKey:"AIzaSyCvj6mmrZVg_SrIwSKgQnR16fgkp3LswDE",authDomain:"magic-bands.firebaseapp.com",projectId:"magic-bands",storageBucket:"magic-bands.firebasestorage.app",messagingSenderId:"379718494811",appId:"1:379718494811:web:636e05a7b61a1d9fd7ed7e"};
+    const ADMIN_EMAIL='dimitargadjev14@gmail.com';
+    let firebaseAuth=null,productsCollection=null,cloudProductsReady=false,cloudApplying=false,cloudProductIds=new Set(),cloudProductFingerprint='';
+    const firebaseConfigured=FIREBASE_CONFIG.apiKey!=="ПОПЪЛНИ_API_KEY"&&FIREBASE_CONFIG.projectId!=="ПОПЪЛНИ_PROJECT_ID";
+    if(firebaseConfigured){firebase.initializeApp(FIREBASE_CONFIG);firebaseAuth=firebase.auth();productsCollection=firebase.firestore().collection('products');productsCollection.onSnapshot(snapshot=>{cloudProductIds=new Set(snapshot.docs.map(doc=>doc.id));cloudProductsReady=true;if(snapshot.empty){if(firebaseAuth.currentUser?.email===ADMIN_EMAIL)syncProductsToCloud();return}cloudApplying=true;products=snapshot.docs.map(doc=>doc.data()).sort((a,b)=>Number(a.id)-Number(b.id));cloudProductFingerprint=JSON.stringify(products);try{localStorage.setItem('nishka_products_v2',JSON.stringify(products))}catch{}renderProducts();if(document.getElementById('admin').classList.contains('show'))renderAdmin();cloudApplying=false},error=>{cloudProductsReady=false;console.error('Firebase catalog sync failed',error);toast('Каталогът не се синхронизира. Провери Firebase настройките.')});}
+    async function syncProductsToCloud(){if(!productsCollection||!firebaseAuth?.currentUser||firebaseAuth.currentUser.email!==ADMIN_EMAIL||!cloudProductsReady||cloudApplying)return;const safeProducts=JSON.parse(JSON.stringify(products));const fingerprint=JSON.stringify(safeProducts);if(fingerprint===cloudProductFingerprint)return;try{const batch=firebase.firestore().batch(),newIds=new Set();safeProducts.forEach(product=>{const ref=productsCollection.doc(String(product.id));newIds.add(String(product.id));batch.set(ref,product)});cloudProductIds.forEach(id=>{if(!newIds.has(id))batch.delete(productsCollection.doc(id))});await batch.commit();cloudProductIds=newIds;cloudProductFingerprint=fingerprint}catch(error){console.error('Firebase catalog save failed',error);toast('Промяната не се запази онлайн. Провери връзката и Firebase правилата.')}}
+    let isAdminAuthenticated=false;
+    const braceletRows=[
+      ['Лилаво %','20 л.',0.70],['Лилаво %','40 л.',0.90],
+      ['Тъмно синьо %','20 л.',0.90],['Тъмно синьо %','40 л.',1.20],
+      ['Смесено (светло + розово) %','20 л.',0.80],['Смесено (светло + розово) %','40 л.',0.90],
+      ['Тъмно зелено','20 л.',1.00],['Тъмно зелено','40 л.',1.50],
+      ['Синьо','20 л.',0.80],['Синьо','40 л.',1.10],
+      ['Жълто','20 л.',0.80],['Жълто','40 л.',1.10],
+      ['Тъмно лилаво %','20 л.',0.90],['Тъмно лилаво %','40 л.',1.20],
+      ['Червено','20 л.',1.20],['Червено','40 л.',1.50],
+      ['Зелено','20 л.',1.20],['Зелено','40 л.',1.50],
+      ['Смесено (зелено + черно)','20 л.',1.60],['Смесено (зелено + черно)','40 л.',1.90],
+      ['Оранжево %','20 л.',0.90],['Оранжево %','40 л.',1.10],
+      ['Розово %','20 л.',0.70],['Розово %','40 л.',0.90],
+      ['Смесено (оранжево + розово) %','20 л.',1.00],['Смесено (оранжево + розово)','40 л.',1.50],
+      ['Светло синьо %','20 л.',0.90],['Светло синьо %','40 л.',1.10]
+    ];
+    const initialProducts=braceletRows.map((r,i)=>({id:i+1,name:`${r[0]} (${r[1]})`,kind:'Цветна гривна',price:r[2],stock:null,photo:['photo-1','photo-2','photo-3'][i%3],badge:i<2?'Колекция':''}));
+    initialProducts.push(
+      {id:101,name:'Кукички',kind:'Аксесоар',price:0.05,stock:null,photo:'photo-1',badge:'Аксесоар'},
+      {id:102,name:'Специална гривна',kind:'Моделът е отбелязан на ръка',price:3.00,stock:null,photo:'photo-3',badge:'Специален модел'},
+      {id:103,name:'Двойна гривна (20 л.)',kind:'Гривна от ластици',price:2.00,stock:null,photo:'photo-2',badge:'Нова'},
+      {id:104,name:'Тройна гривна (40 л.)',kind:'Гривна от ластици',price:3.00,stock:null,photo:'photo-3',badge:'Нова'},
+      {id:105,name:'Персонализирана гривна',kind:'Избери цветове и брой ластици',category:'Смесени цветове',custom:true,price:null,stock:null,photo:'photo-2',badge:'По избор'}
+    );
+    const sofiaEcontOffices=[
+      ['София','жк Хаджи Димитър, ул. Резбарска №11'],
+      ['София Аксаков','ул. Аксаков №15'],
+      ['София Арсеналски','жк Лозенец, ул. Димитър Хаджикоцев №12'],
+      ['София Бели брези','жк Белите брези, ул. Лерин №41'],
+      ['София Бели Дунав','кв. Надежда 3, бл. 330'],
+      ['София Белмекен','ул. Белмекен №10'],
+      ['София Бенковски','кв. Бенковски, бул. Лазар Михайлов №122'],
+      ['София Бигла','жк Лозенец, ул. Бигла №37'],
+      ['София Бизнес Парк','кв. Младост 4, бл. 438, партер'],
+      ['София Бокар Манастирски ливади','кв. Манастирски ливади, бл. 64, вх. А, офис 2'],
+      ['София Борис Стефанов','жк Студентски град, ул. Акад. Борис Стефанов №2'],
+      ['София Борово','жк Борово, бл. 227, вх. А, офис 4'],
+      ['София Борса Къра','кв. Полигона, бул. Проф. Цветан Лазаров №4–8'],
+      ['София Бояна','кв. Бояна, ул. Кумата №77'],
+      ['София Вас метал','кв. Враждебна, бул. Ботевградско шосе №276'],
+      ['София Военна рампа','бул. Илиянци №12'],
+      ['София Гара Искър','ул. Мюнхен №14'],
+      ['София Гладстон','ул. Цар Самуил №3'],
+      ['София Горна баня','кв. Горна баня, ул. Инж. Борислав Огойски №2'],
+      ['София Горубляне','кв. Горубляне, ул. Пионерска №5'],
+      ['София Горублянско ханче','бул. Цариградско шосе №361'],
+      ['София Гурко','ул. Кузман Шапкарев №5'],
+      ['София Гюешево БЦ Сердика','жк Сердика, ул. Гюешево №83'],
+      ['София Делийска воденица','жк Дружба 2, ул. Делийска воденица №5'],
+      ['София Дианабад','ул. Тинтява №15'],
+      ['София Добринова скала','жк Люлин 4, бул. Добринова скала №44'],
+      ['София Драгалевци','кв. Драгалевци, ул. Захари Зограф №32'],
+      ['София Дружба Илия Бешков','жк Дружба 2, ул. Илия Бешков №12'],
+      ['София Дървеница','жк Дървеница, бул. Андрей Ляпчев №14'],
+      ['София Емил Марков','жк Гоце Делчев, бул. Тодор Каблешков №24'],
+      ['София ж.к. Малинова долина','ул. Георги Русев №28'],
+      ['София Западен парк','жк Западен парк, бул. Александър Стамболийски №196'],
+      ['София Зона Б-5','ул. Камен Андреев №17'],
+      ['София Иван Вазов','жк Иван Вазов, бул. Витоша №150'],
+      ['София Илиянци — База 1','кв. Илиянци, ул. Петър Панайотов №3'],
+      ['София Илиянци — Втора база','кв. Илиянци, ул. Петър Панайотов №12'],
+      ['София Карпузица','кв. Карпузица, ул. Любляна №69'],
+      ['София кв. Витоша','кв. Витоша, ул. Асен Разцветников №14А'],
+      ['София Кемпински','жк Лозенец, ул. Капитан Тодор Ночев №28'],
+      ['София Климент Охридски','бул. Св. Климент Охридски №65М'],
+      ['София Княжево','бул. Цар Борис III №355'],
+      ['София Козлодуй','ул. Козлодуй №8'],
+      ['София Константин Величков','жк Света Троица, ул. Цар Иван Александър №145В'],
+      ['София Красна поляна','жк Красна поляна 3, ул. Колю Фичето до бл. 31Б'],
+      ['София Красно село','жк Красно село, ул. Царица Елеонора №12'],
+      ['София Кръстова вада','бул. Черни връх №154'],
+      ['София Лагера','ул. Балчик №5'],
+      ['София Левски','бул. Владимир Вазов №80А'],
+      ['София Ломско шосе','кв. Надежда 1, бл. 173, вх. Ж'],
+      ['София Люлин 1 Европа','жк Люлин 1, бл. 002'],
+      ['София Люлин 5','жк Люлин 5, бул. Райко Даскалов №5, бл. 519'],
+      ['София Люлин 8 Щастие','жк Люлин 8, бул. Панчо Владигеров №51'],
+      ['София Малашевци','кв. Малашевци, ул. Първа Българска армия №82'],
+      ['София Манастирски ливади','кв. Манастирски ливади, ул. Иван Сусанин №54А'],
+      ['София Младост','кв. Младост 3, ул. Ген. Радко Димитриев №200'],
+      ['София Младост 1','ул. Йерусалим №54'],
+      ['София Младост 1А Пътеките','кв. Младост 1А, ул. Кръстьо Раковски №1'],
+      ['София Младост 2','кв. Младост 2, бл. 205Б'],
+      ['София Младост 4','кв. Младост 4, бл. 487, магазин 6'],
+      ['София Младост Окръжна болница','кв. Младост 1, ул. Усмивка №23'],
+      ['София Модерно предградие','кв. Модерно предградие, ул. Връх Манчо №9'],
+      ['София Мусагеница','кв. Младост 1, ул. Боян Дановски №13'],
+      ['София Нюман','Промишлена зона Военна рампа, ул. Проф. Иван Георгов №3'],
+      ['София Обеля 1','кв. Обеля 1, бл. 122'],
+      ['София Обеля 2','кв. Обеля 2, бул. Ломско шосе №207'],
+      ['София Овча купел','кв. Овча купел 1, ул. Маестро Кънев №78'],
+      ['София Овча купел 2','бул. Президент Линкълн №114'],
+      ['София Опълченска','жк Банишора, ул. Опълченска №117'],
+      ['София Орион','жк Люлин 10, ул. Луи Пастьор №103А'],
+      ['София Орландовци','кв. Орландовци, ул. Мара Бунева №59'],
+      ['София Орлов мост','жк Яворов, ул. Виктор Юго №7'],
+      ['София Павлово','кв. Павлово, ул. Мадара №1'],
+      ['София Панчарево','ул. Самоковско шосе №214'],
+      ['София парк Камбаните','бул. Околовръстен път №258'],
+      ['София Плиска','бул. Шипченски проход №18'],
+      ['София Полигона Иван Абаджиев','кв. Полигона, ул. Иван Абаджиев №1'],
+      ['София Промишлена','кв. Овча купел 1, бл. 430'],
+      ['София Разсадника','кв. Разсадника, бул. Александър Стамболийски №215'],
+      ['София Раковски','ул. Георги Сава Раковски №73'],
+      ['София Редута','кв. Редута, ул. Блага Димитрова №23'],
+      ['София Римска стена','ул. Арх. Йордан Миланов №4'],
+      ['София Рожен кв. Надежда','бул. Рожен №25Б'],
+      ['София Руски паметник','кв. Крива река, ул. Люлин планина №17'],
+      ['София Света Троица','жк Света Троица, ул. Бабина поляна №12'],
+      ['София Свобода','жк Свобода, ул. Ген. Никола Жеков №22'],
+      ['София Силвър Център Люлин','бул. Джавахарлал Неру №769'],
+      ['София Симеоново','бул. Симеоновско шосе №150'],
+      ['София Слатина','кв. Слатина, ул. Иван Димитров — Куклата №15'],
+      ['София Стамболийски — ул. Осогово 30','ул. Осогово №30'],
+      ['София Сточна гара','бул. Ген. Данаил Николаев №10'],
+      ['София Стрелбище','ул. Кестенова гора №21'],
+      ['София Студентски град','ул. Проф. Атанас Иширков №11'],
+      ['София Сухата река','ул. Тодорини кукли №4'],
+      ['София Суходол','кв. Суходол, ул. Траян Танев №40'],
+      ['София Технически университет','жк Дървеница, ул. Проф. Георги Брадистилов №6'],
+      ['София Толстой','кв. Надежда 2, ул. Стражица №7'],
+      ['София Требич Латин Колев','кв. Требич, ул. Латин Колев №36'],
+      ['София Фондови жилища','жк Фондови жилища, ул. Никола Михайловски №203'],
+      ['София Хаджи Димитър','жк Хаджи Димитър, пред бл. 102'],
+      ['София Хенрик Ибсен','ул. Хенрик Ибсен №3–9'],
+      ['София Хиподрума','жк Хиподрума, ул. Хан Пресиян №17'],
+      ['София Христо Смирненски','кв. Христо Смирненски, ул. Слатинска №35'],
+      ['София Цар Самуил','ул. Цар Самуил №74'],
+      ['София Цар Симеон','ул. Цар Симеон №133'],
+      ['София Цариградски комплекс','жк Дружба 2, бл. 284'],
+      ['София Цариградско шосе','бул. Цариградско шосе №129'],
+      ['София Челопечене','ул. Ангел Маджаров №51–71'],
+      ['София Черковна','ул. Марагидик №10–12']
+    ];
+    const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+    let products=get('nishka_products_v2',initialProducts), cart=get('nishka_cart_v2',[]), orders=get('nishka_orders_v2',[]);products=products.map(p=>p.id===103?{...p,price:2.00,kind:'Гривна от ластици'}:p.id===104?{...p,price:3.00,kind:'Гривна от ластици'}:p);if(!products.some(p=>p.id===105))products.push(initialProducts.find(p=>p.id===105));
+    const ordersDatabase=new Promise(resolve=>{if(!('indexedDB' in window)){resolve(null);return}const request=indexedDB.open('MagicBandsDatabase',1);request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains('orders'))request.result.createObjectStore('orders',{keyPath:'number'})};request.onsuccess=()=>resolve(request.result);request.onerror=()=>resolve(null)});
+    async function readOrdersDatabase(){const db=await ordersDatabase;if(!db)return null;return new Promise(resolve=>{try{const request=db.transaction('orders','readonly').objectStore('orders').getAll();request.onsuccess=()=>resolve(request.result||[]);request.onerror=()=>resolve(null)}catch{resolve(null)}})}
+    async function writeOrdersDatabase(){const db=await ordersDatabase;if(!db)return;return new Promise((resolve,reject)=>{try{const tx=db.transaction('orders','readwrite'),store=tx.objectStore('orders');store.clear();orders.forEach(order=>store.put(order));tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)}catch(error){reject(error)}})}
+    const save=()=>{try{localStorage.setItem('nishka_products_v2',JSON.stringify(products));localStorage.setItem('nishka_cart_v2',JSON.stringify(cart));localStorage.setItem('nishka_orders_v2',JSON.stringify(orders));localStorage.setItem('nishka_orders',JSON.stringify(orders))}catch{}writeOrdersDatabase().catch(()=>{});if(!cloudApplying)syncProductsToCloud()};
+    async function initializeAppData(){const databaseOrders=await readOrdersDatabase(),legacyOrders=[...get('nishka_orders',[]),...get('nishka_orders_v2',[])],merged=new Map();legacyOrders.forEach(order=>{if(order?.number)merged.set(order.number,order)});(databaseOrders||[]).forEach(order=>{if(order?.number)merged.set(order.number,order)});orders=[...merged.values()];renderProducts();save()}
+    const money=n=>`${n.toFixed(2).replace('.',',')} €`;
+    const customColors=[['Червено','#c9514d'],['Жълто','#d6b43b'],['Зелено','#658a48'],['Тъмно зелено','#385d3e'],['Лилаво','#8963a6'],['Оранжево','#e28a43'],['Синьо','#4e7da8'],['Розово','#d77e9c']];
+    let customDraft=null;
+    function customPrice(){if(!customDraft||customDraft.colors.length===0)return null;const base=customDraft.loops===20?1.00:1.50,perColor=customDraft.loops===20?0.20:0.40;return +(base+perColor*customDraft.colors.length).toFixed(2)}
+    function openCustomDialog(id){customDraft={id,loops:20,colors:[]};renderCustomDialog();document.getElementById('customModal').classList.add('open')}
+    function renderCustomDialog(){if(!customDraft)return;const price=customPrice();document.getElementById('customDialog').innerHTML=`<div class="custom-head"><div><div class="eyebrow">Magic bands · по твой избор</div><h2>Създай своя гривна</h2></div><button class="close" type="button" onclick="closeCustomDialog()" aria-label="Затвори">×</button></div><div class="custom-section"><h3>1. Избери размер</h3><div class="size-options"><button type="button" class="size-option ${customDraft.loops===20?'active':''}" onclick="setCustomLoops(20)">20 ластика</button><button type="button" class="size-option ${customDraft.loops===40?'active':''}" onclick="setCustomLoops(40)">40 ластика</button></div></div><div class="custom-section"><h3>2. Избери един или повече цветове</h3><div class="color-options">${customColors.map(([name,color])=>`<button type="button" class="color-chip ${customDraft.colors.includes(name)?'active':''}" aria-pressed="${customDraft.colors.includes(name)}" onclick="toggleCustomColor('${name}')"><span class="swatch" style="color:${color}">●</span>${name}</button>`).join('')}</div></div><div class="custom-price"><span>Цена според избора ти</span><strong>${price===null?'Избери цвят':money(price)}</strong></div><p class="custom-help">20 ластика: 1,00 € + 0,20 € за всеки избран цвят. 40 ластика: 1,50 € + 0,40 € за всеки цвят.</p><button type="button" class="cta" ${price===null?'disabled':''} onclick="addCustomToCart()">Добави в количката · ${price===null?'—':money(price)}</button>`}
+    function setCustomLoops(n){if(!customDraft)return;customDraft.loops=n;renderCustomDialog()}
+    function toggleCustomColor(name){if(!customDraft)return;customDraft.colors=customDraft.colors.includes(name)?customDraft.colors.filter(c=>c!==name):[...customDraft.colors,name];renderCustomDialog()}
+    function closeCustomDialog(){document.getElementById('customModal').classList.remove('open');customDraft=null}
+    function addCustomToCart(){const price=customPrice();if(price===null)return;const p=products.find(x=>x.id===customDraft.id);if(!p)return;cart.push({id:p.id,key:`custom-${Date.now()}`,qty:1,custom:{loops:customDraft.loops,colors:[...customDraft.colors],price}});save();renderProducts();closeCustomDialog();toast('Персонализираната гривна е добавена.')}
+    const colorOrder=['Червени','Оранжеви','Жълти','Зелени','Сини','Лилави','Розови','Смесени цветове','Специални модели','Други модели','Аксесоари'];
+    const colorDot={'Червени':'#bd5c55','Оранжеви':'#df8a47','Жълти':'#d5b445','Зелени':'#6f8b59','Сини':'#5479a2','Лилави':'#8966a2','Розови':'#d48ba1','Смесени цветове':'#a78668','Специални модели':'#a78668','Други модели':'#8d674e','Аксесоари':'#79766d'};
+    function productColorGroup(p){if(p.category&&colorOrder.includes(p.category))return p.category;const n=p.name.toLowerCase();if(p.kind==='Аксесоар')return 'Аксесоари';if(n.startsWith('специална'))return 'Специални модели';if(n.startsWith('двойна')||n.startsWith('тройна'))return 'Други модели';if(n.startsWith('смесено'))return 'Смесени цветове';if(n.startsWith('червено'))return 'Червени';if(n.startsWith('оранжево'))return 'Оранжеви';if(n.startsWith('жълто'))return 'Жълти';if(n.includes('зелено'))return 'Зелени';if(n.includes('синьо')||n.startsWith('синьо'))return 'Сини';if(n.includes('лилаво'))return 'Лилави';if(n.startsWith('розово'))return 'Розови';return 'Други модели'}
+    function renderProducts(){const grouped=new Map();products.forEach(p=>{const g=productColorGroup(p);if(!grouped.has(g))grouped.set(g,[]);grouped.get(g).push(p)});const groups=colorOrder.filter(g=>grouped.has(g));document.getElementById('products').innerHTML=groups.map(g=>`<h3 class="color-heading"><span class="bullet" style="color:${colorDot[g]}">●</span>${g}</h3>${grouped.get(g).sort((a,b)=>a.name.localeCompare(b.name,'bg',{numeric:true})).map(p=>`<article><div class="product-photo ${p.photo} ${p.image?'has-image':''}" style="--jewel:${p.id===1?'#a38164':p.id===2?'#9b9a8c':'#bd887b'};${p.image?`background-image:linear-gradient(#0000,#0000),url('${p.image}');background-size:cover;background-position:center`:``}"><span class="badge">${p.badge||'Гривна от ластици'}</span></div><div class="product-info"><div><h3>${esc(p.name)}</h3><p>${esc(p.kind)}${p.stock===null||p.stock===undefined?'':` · ${p.stock>0?'В наличност':'Изчерпана'}`}</p></div><div class="price">${p.custom?'От 1,20 €':Number.isFinite(+p.price)&&+p.price>0?money(+p.price):'Цена предстои'}</div></div><button class="add" ${!p.custom&&(p.price===null||p.price===undefined||+p.price<=0||typeof p.stock==='number'&&p.stock<1)?'disabled':''} onclick="addToCart(${p.id})">${p.custom?'Избери цветове':p.price===null||p.price===undefined?'Очаква цена':typeof p.stock==='number'&&p.stock<1?'Изчерпана':'Добави в количката'}</button></article>`).join('')}`).join('');document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0)}
+    function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+    function toast(t){let x=document.getElementById('toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2400)}
+    function addToCart(id){let p=products.find(x=>x.id===id);if(p?.custom)return openCustomDialog(id);let item=cart.find(x=>x.id===id&&!x.custom);if(!p||p.price===null||p.price===undefined||typeof p.stock==='number'&&p.stock<1)return toast('Този модел временно не е наличен.');if(item)item.qty=typeof p.stock==='number'?Math.min(item.qty+1,p.stock):item.qty+1;else cart.push({id,key:String(id),qty:1});save();renderProducts();toast('Добавено в количката.');}
+    function cartShow(){document.getElementById('overlay').classList.add('open');document.getElementById('drawer').classList.add('open');renderCart()}
+    function cartHide(){document.getElementById('overlay').classList.remove('open');document.getElementById('drawer').classList.remove('open')}
+    function renderCart(){let el=document.getElementById('cartContent'),total=0;let rows=cart.map(i=>{let p=products.find(x=>x.id===i.id);if(!p)return '';const unit=i.custom?i.custom.price:+p.price;const itemName=i.custom?`${p.name} (${i.custom.colors.join(' + ')} · ${i.custom.loops} ластика)`:p.name;const key=i.key||String(i.id);total+=unit*i.qty;return `<div class="cart-row"><div><b>${esc(itemName)}</b><br><small>${money(unit)} · ${i.qty} бр.</small></div><div class="qty"><button onclick="changeQty('${key}',-1)">−</button>${i.qty}<button onclick="changeQty('${key}',1)">+</button></div></div>`}).join('');if(!cart.length){el.innerHTML='<p class="notice" style="padding:24px 0">Количката ти е празна. Разгледай гривните и избери своята.</p>';return}el.innerHTML=`<div class="cart-items">${rows}</div><div class="total"><span>Общо</span><b>${money(total)}</b></div><p class="notice">Доставяме до офис на Еконт в София. Избери удобен офис от списъка:</p><form class="form" id="orderForm"><label>Име<input name="name" required placeholder="Твоето име"></label><label>Телефон<input name="phone" required type="text" autocomplete="tel-national" inputmode="numeric" maxlength="12" pattern="359[0-9]{9}" title="Въведи точно 12 цифри, започващи с 359, например 359881234567" placeholder="359881234567"></label><label>Имейл<input name="email" type="email" autocomplete="email" placeholder="name@example.com"></label><label>Офис на Еконт<select name="office" required><option value="">Избери офис в София</option>${sofiaEcontOffices.map((o,i)=>`<option value="${i}">${esc(o[0])} — ${esc(o[1])}</option>`).join('')}</select></label><label>Бележка (по желание)<textarea name="note" rows="2" placeholder="Допълнителна информация"></textarea></label><button class="cta">Изпрати поръчката</button><div class="notice">С натискането на бутона изпращаш заявка за поръчка. Ще потвърдим наличността и доставката по телефона.</div></form>`;const phoneField=document.querySelector('#orderForm [name=phone]');phoneField.addEventListener('input',()=>{phoneField.value=phoneField.value.replace(/\D/g,'').slice(0,12)});document.getElementById('orderForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),lines=cart.map(i=>{let p=products.find(x=>x.id===i.id),unit=i.custom?i.custom.price:+p.price,itemName=i.custom?`${p.name} (${i.custom.colors.join(' + ')} · ${i.custom.loops} ластика)`:p.name;return `${itemName} × ${i.qty} бр. (${money(unit)} за брой; общо ${money(unit*i.qty)})`});const selected=sofiaEcontOffices[Number(f.get('office'))];const office={name:selected[0],address:selected[1],code:''};const order={number:'N-'+Date.now().toString().slice(-6),name:f.get('name'),phone:normalizeBgPhone(f.get('phone')),email:f.get('email'),address:office.address,office,note:f.get('note'),items:lines.join(', '),total,status:'Нова'};orders.unshift(order);cart=[];save();renderProducts();renderCart();const mailBody=`Нова поръчка ${order.number}\nИме: ${order.name}\nТелефон: ${order.phone}\nИмейл: ${order.email||'не е посочен'}\nОфис на Еконт: ${order.office.name} — ${order.office.address}\nПродукти: ${order.items}\nОбщо: ${money(order.total)}\nБележка: ${order.note||'няма'}`;const mailto=`mailto:dimitargadjev14@gmail.com?subject=${encodeURIComponent('Нова поръчка '+order.number)}&body=${encodeURIComponent(mailBody)}`;document.getElementById('cartContent').innerHTML=`<div style="padding:25px 0"><div class="eyebrow">Поръчката е записана</div><h2 style="font:30px var(--serif);font-weight:400">Благодарим ти!</h2><p class="notice">Номер: <b>${esc(order.number)}</b><br>${esc(order.items)}<br>Общо: ${money(order.total)}<br>Ще потвърдим поръчката по телефона.</p><a class="cta" style="display:block;text-align:center" href="${mailto}">Отвори имейла за изпращане</a><p class="notice" style="margin-top:12px">Натисни бутона и изпрати готовия имейл от пощенското си приложение.</p></div>`;toast('Поръчката е записана.')};}
+    function normalizeBgPhone(value){let digits=String(value).replace(/\D/g,'');if(digits.startsWith('00359'))digits=digits.slice(2);else if(digits.startsWith('359')){}else if(digits.startsWith('0'))digits='359'+digits.slice(1);else digits='359'+digits;return '+'+digits}
+    function changeQty(key,d){let i=cart.find(x=>(x.key||String(x.id))===String(key));if(!i)return;let p=products.find(x=>x.id===i.id);i.qty+=d;if(i.qty<1)cart=cart.filter(x=>(x.key||String(x.id))!==String(key));else if(!i.custom&&typeof p.stock==='number'&&i.qty>p.stock)i.qty=p.stock;save();renderProducts();renderCart()}
+    function showAdmin(){if(!isAdminAuthenticated){document.getElementById('loginError').textContent=firebaseConfigured?'':'Firebase още не е настроен за синхронизация.';document.getElementById('adminPassword').value='';document.getElementById('loginModal').classList.add('open');setTimeout(()=>document.getElementById('adminEmail').focus(),0);return}document.getElementById('admin').classList.add('show');document.getElementById('adminIdentity').textContent='Собственик';renderAdmin()}
+    function renderAdmin(){let root=document.getElementById('adminContent');root.innerHTML=`<div class="eyebrow">Управление на магазина</div><h1>Админ панел</h1><p style="color:var(--muted);line-height:1.7">Добавяй и премахвай гривни, качвай снимки и следи поръчките. Каталогът се синхронизира онлайн между устройствата чрез Firebase.</p><div class="admin-grid"><section class="admin-card"><h3>Добави гривна</h3><form class="form" id="productForm"><label>Име<input name="name" required placeholder="Име на гривната"></label><label>Описание<input name="kind" required placeholder="Материали и размер"></label><label>Цветова група<select name="category" required><option value="">Избери група</option>${colorOrder.map(c=>`<option value="${esc(c)}">• ${esc(c)}</option>`).join('')}</select></label><label>Цена (€)<input name="price" type="number" min="0.01" step="0.01" required placeholder="1,20"></label><label>Наличност<input name="stock" type="number" min="0" required placeholder="5"></label><label>Снимка<input name="image" type="file" accept="image/*"></label><button class="cta">Добави гривна</button></form><h3 style="margin-top:30px">Твоите гривни · ${products.length}</h3>${products.map(p=>`<div class="order"><b>${esc(p.name)}</b> · ${esc(productColorGroup(p))} · ${p.price==null?'Цена предстои':money(+p.price)} · ${p.stock==null?'наличност не е зададена':p.stock+' бр.'}<br><label class="notice">Смени снимката: <input type="file" accept="image/*" onchange="changePhoto(${p.id},this)"></label><br><button class="text-button" onclick="removeProduct(${p.id})">Премахни гривната</button></div>`).join('')}</section><section class="admin-card"><h3>Поръчки · ${orders.length}</h3>${orders.length?orders.map((o,n)=>`<div class="order"><b>${esc(o.number)}</b> · ${esc(o.name)} · ${money(+o.total)}<br><span>${esc(o.phone)} · ${esc(o.address)}<br>${esc(o.items)}${o.note?`<br>Бележка: ${esc(o.note)}`:''}</span><br><select onchange="setStatus(${n},this.value)">${['Нова','Потвърдена','Изпратена','Завършена'].map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}</select><br><button type="button" class="text-button order-delete" onclick="removeOrder(${n})">Изтрий поръчката</button></div>`).join(''):'<p class="notice">Все още няма поръчки.</p>'}</section></div><p class="notice" style="margin-top:26px">Имейл за поръчки: <a href="mailto:dimitargadjev14@gmail.com">dimitargadjev14@gmail.com</a>. При изпращане на поръчка се отваря имейл с попълнените данни за изпращане.</p>`;document.getElementById('productForm').onsubmit=async e=>{e.preventDefault();let f=new FormData(e.target),image=await readImage(f.get('image'));products.push({id:Date.now(),name:f.get('name'),kind:f.get('kind'),category:f.get('category'),price:+f.get('price'),stock:+f.get('stock'),photo:'photo-1',image,badge:'Нова'});save();renderAdmin();renderProducts();toast('Гривната е добавена.')};}
+    function readImage(file){return new Promise(resolve=>{if(!file||!file.size)return resolve('');const reader=new FileReader();reader.onerror=()=>resolve('');reader.onload=()=>{const img=new Image();img.onerror=()=>resolve('');img.onload=()=>{const scale=Math.min(1,800/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/jpeg',0.65))};img.src=reader.result};reader.readAsDataURL(file)})}
+    async function changePhoto(id,input){let image=await readImage(input.files[0]);if(!image)return;let p=products.find(x=>x.id===id);if(p){p.image=image;save();renderAdmin();renderProducts();toast('Снимката е обновена.')}}
+    function removeProduct(id){products=products.filter(p=>p.id!==id);cart=cart.filter(i=>i.id!==id);save();renderAdmin();renderProducts()}
+    function setStatus(n,v){orders[n].status=v;save();toast('Статусът е променен.')}
+    function removeOrder(n){const index=Number(n);if(!Number.isInteger(index)||index<0||index>=orders.length)return;orders.splice(index,1);save();renderAdmin();toast('Поръчката е изтрита.')}
+    document.getElementById('cartOpen').onclick=cartShow;document.getElementById('cartClose').onclick=cartHide;document.getElementById('overlay').onclick=cartHide;document.getElementById('adminOpen').onclick=showAdmin;document.getElementById('adminClose').onclick=()=>document.getElementById('admin').classList.remove('show');document.getElementById('adminLogout').onclick=()=>{isAdminAuthenticated=false;firebaseAuth?.signOut();document.getElementById('admin').classList.remove('show');toast('Излезе от профила.')};document.getElementById('loginClose').onclick=()=>document.getElementById('loginModal').classList.remove('open');document.getElementById('customModal').onclick=e=>{if(e.target.id==='customModal')closeCustomDialog()};document.getElementById('loginForm').onsubmit=async e=>{e.preventDefault();const button=e.currentTarget.querySelector('button.cta');button.disabled=true;try{if(!firebaseConfigured)throw new Error('Firebase не е настроен.');const email=document.getElementById('adminEmail').value.trim().toLowerCase();if(email!==ADMIN_EMAIL)throw new Error('Този имейл няма администраторски достъп.');const credential=await firebaseAuth.signInWithEmailAndPassword(email,document.getElementById('adminPassword').value);if(!credential.user.emailVerified){await credential.user.sendEmailVerification();await firebaseAuth.signOut();throw new Error('Изпратихме писмо за потвърждение. Отвори го и натисни линка, после влез отново.')}isAdminAuthenticated=true;document.getElementById('loginModal').classList.remove('open');showAdmin();if(cloudProductsReady&&cloudProductIds.size===0)await syncProductsToCloud()}catch(err){document.getElementById('loginError').textContent=err.code==='auth/invalid-credential'?'Имейлът или паролата не са правилни.':err.code==='auth/unauthorized-domain'?'Добави домейна на сайта във Firebase Authentication → Settings.':err.message||'Входът не бе успешен.'}finally{button.disabled=false}};
+    if(firebaseAuth)firebaseAuth.onAuthStateChanged(user=>{isAdminAuthenticated=!!user&&user.email===ADMIN_EMAIL;if(isAdminAuthenticated&&cloudProductsReady&&cloudProductIds.size===0)syncProductsToCloud()});
+    initializeAppData();
+  </script>
+</body>
+</html>
