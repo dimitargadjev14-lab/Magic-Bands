@@ -26,6 +26,7 @@ export function useProductEditor(
           images: initial.images,
           variants: initial.variants,
           active: initial.active,
+          customizable: initial.customizable,
         }
       : {
           names: { bg: '', en: '' },
@@ -34,6 +35,7 @@ export function useProductEditor(
           images: [],
           variants: [blankVariant()],
           active: false,
+          customizable: false,
         },
   );
   const [invalid, setInvalid] = useState(false);

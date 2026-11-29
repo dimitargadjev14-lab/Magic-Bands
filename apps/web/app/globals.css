@@ -4,6 +4,7 @@
 @import '../src/shared/styles/storefront.css';
 @import '../src/shared/styles/catalog.css';
 @import '../src/shared/styles/products.css';
+@import '../src/shared/styles/cart.css';
 
 * {
   box-sizing: border-box;

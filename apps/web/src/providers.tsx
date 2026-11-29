@@ -1,4 +1,5 @@
 'use client';
+import { CartProvider } from './features/cart';
 import type { Locale } from '@magic/contracts';
 import { LanguageProvider } from './shared/i18n/language-provider';
 import { useState } from 'react';
@@ -23,7 +24,9 @@ export function Providers({
     <LanguageProvider initialLocale={initialLocale}>
       <QueryClientProvider client={client}>
         <AuthProvider repository={auth}>
-          <CatalogProvider repository={repository}>{children}</CatalogProvider>
+          <CartProvider>
+            <CatalogProvider repository={repository}>{children}</CatalogProvider>
+          </CartProvider>
         </AuthProvider>
       </QueryClientProvider>
     </LanguageProvider>

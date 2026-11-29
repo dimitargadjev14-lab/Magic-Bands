@@ -17,6 +17,7 @@ export function mapManagedProduct(row: Record) {
     category: { bg: row.categoryBg, en: row.categoryEn },
     images: row.images,
     active: row.active,
+    customizable: row.customizable,
     variants: row.variants.map((v) => ({
       sku: v.sku,
       names: { bg: v.nameBg, en: v.nameEn },

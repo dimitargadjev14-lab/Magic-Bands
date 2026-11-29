@@ -18,6 +18,7 @@ model Product {
   categoryEn String @default("Bracelets")
   images String[] @default([])
   variants ProductVariant[]
+  customizable Boolean @default(false)
 
 }
 

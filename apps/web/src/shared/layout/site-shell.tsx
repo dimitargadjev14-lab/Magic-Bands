@@ -23,6 +23,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
           <nav className="site-nav" aria-label={t('navigation')}>
             <a href="/#catalog">{t('collection')}</a>
             <a href="/#story">{t('story')}</a>
+            <a href="/cart">{t('cart')}</a>
             <a href="/account">{t('account')}</a>
           </nav>
           <LanguageSwitcher />

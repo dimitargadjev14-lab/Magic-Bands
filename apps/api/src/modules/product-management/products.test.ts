@@ -80,7 +80,8 @@ function setup() {
     productVariant: {
       updateMany: jest.fn(),
       findUnique: jest.fn().mockResolvedValue(null),
-      upsert: jest.fn(),
+      create: jest.fn(),
+      update: jest.fn(),
     },
   };
   jest
@@ -166,5 +167,16 @@ test('missing legacy translations fall back to original text without inventing d
   expect(mapManagedProduct({ ...productRecord, translations: [] }).descriptions).toEqual({
     bg: '',
     en: '',
+  });
+});
+test('customizable catalog starting price comes from pricing policy and old callers default to standard products', async () => {
+  const { store, tx } = setup();
+  await store.save({ ...productInput, customizable: undefined });
+  expect(tx.product.create).toHaveBeenLastCalledWith({
+    data: expect.objectContaining({ customizable: false, priceCents: 150 }),
+  });
+  await store.save({ ...productInput, customizable: true });
+  expect(tx.product.create).toHaveBeenLastCalledWith({
+    data: expect.objectContaining({ customizable: true, priceCents: 120 }),
   });
 });

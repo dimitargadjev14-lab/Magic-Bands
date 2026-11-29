@@ -1,4 +1,5 @@
 'use client';
+import { AddToCart } from '../../cart';
 import type { ManagedProduct } from '@magic/contracts';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '../../../shared/i18n/use-language';
@@ -59,11 +60,13 @@ export function ProductScreen({ initial }: { initial: ManagedProduct }) {
           </label>
           {variant && (
             <>
-              <p className="product-price">
-                {new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' }).format(
-                  (variant.priceCents ?? 0) / 100,
-                )}
-              </p>
+              {!product.customizable && (
+                <p className="product-price">
+                  {new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' }).format(
+                    (variant.priceCents ?? 0) / 100,
+                  )}
+                </p>
+              )}
               <p>SKU: {variant.sku}</p>
               <p>
                 {variant.fulfillment === 'stock'
@@ -74,7 +77,7 @@ export function ProductScreen({ initial }: { initial: ManagedProduct }) {
               </p>
             </>
           )}
-          <p>{t('purchaseLater')}</p>
+          <AddToCart product={product} sku={variant?.sku ?? ''} />
         </section>
       </div>
     </main>

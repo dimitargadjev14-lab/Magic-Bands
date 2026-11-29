@@ -6,6 +6,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { customStartingPriceCents } from '@magic/contracts';
 import type { ProductInput } from '@magic/contracts';
 import { Prisma } from '@prisma/client';
 import { DatabaseService } from '../../../infrastructure/database.service';
@@ -42,8 +43,11 @@ export class PrismaProductStore extends ProductStore {
           throw new BadRequestException('UNKNOWN_IMAGE');
         const data = {
           name: input.names.bg,
-          priceCents: Math.min(...input.variants.map((v) => v.priceCents ?? 0)),
+          priceCents: input.customizable
+            ? customStartingPriceCents
+            : Math.min(...input.variants.map((v) => v.priceCents ?? 0)),
           active: input.active,
+          customizable: input.customizable ?? false,
           categoryBg: input.category.bg,
           categoryEn: input.category.en,
           images: input.images,
@@ -76,11 +80,11 @@ export class PrismaProductStore extends ProductStore {
             stock: variant.stock,
             active: true,
           };
-          await tx.productVariant.upsert({
-            where: { sku: variant.sku },
-            create: { sku: variant.sku, productId: id, ...fields },
-            update: fields,
-          });
+          if (old) await tx.productVariant.update({ where: { sku: variant.sku }, data: fields });
+          else
+            await tx.productVariant.create({
+              data: { sku: variant.sku, productId: id, ...fields },
+            });
         }
         return mapManagedProduct(
           await tx.product.findUniqueOrThrow({ where: { id }, include: productRelations }),

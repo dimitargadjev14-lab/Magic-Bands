@@ -9,6 +9,7 @@ test('seed is repeatable and uses a stable primary key', async () => {
     priceCents: 120,
     currency: 'EUR',
     active: true,
+    customizable: false,
     revision: 0,
     legacyId: null,
     categoryBg: 'Гривни',

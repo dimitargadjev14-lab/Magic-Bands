@@ -22,7 +22,7 @@ test.each(['https:', 'http:'])(
 );
 test('dictionaries have identical nonempty keys and separate instance state', async () => {
   const resources = createResources();
-  for (const namespace of ['common', 'catalog', 'auth', 'admin', 'products'] as const) {
+  for (const namespace of ['common', 'catalog', 'auth', 'admin', 'products', 'cart'] as const) {
     expect(Object.keys(resources.en[namespace]).sort()).toEqual(
       Object.keys(resources.bg[namespace]).sort(),
     );
