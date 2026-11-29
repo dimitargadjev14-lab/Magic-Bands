@@ -12,12 +12,20 @@ model Product {
   currency   String @default("EUR") @db.VarChar(3)
   active     Boolean @default(true)
   translations ProductTranslation[]
+  revision Int @default(0)
+  legacyId String? @unique
+  categoryBg String @default("Гривни")
+  categoryEn String @default("Bracelets")
+  images String[] @default([])
+  variants ProductVariant[]
+
 }
 
 model ProductTranslation {
   productId String @db.Uuid
   locale String @db.VarChar(2)
   name String
+  description String @default("")
   product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
   @@id([productId, locale])
 }
@@ -72,4 +80,19 @@ model AuthChallenge {
 model StoreSettings {
   id Int @id @default(1)
   contactEmail String?
+}
+model ProductVariant {
+  sku String @id
+  productId String @db.Uuid
+  product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+  nameBg String
+  nameEn String
+  priceCents Int?
+  fulfillment String
+  stock Int?
+  active Boolean @default(true)
+  @@index([productId])
+}
+model ProductMedia {
+  id String @id @db.Uuid
 }

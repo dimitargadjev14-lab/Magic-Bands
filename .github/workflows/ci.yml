@@ -63,6 +63,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
       - run: pnpm build
+      - run: pnpm --filter @magic/media start > /tmp/magic-media.log 2>&1 &
       - run: pnpm test:integration
       - run: pnpm exec playwright install --with-deps chromium firefox webkit
       - run: pnpm e2e

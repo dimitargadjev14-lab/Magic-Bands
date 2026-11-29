@@ -1,3 +1,5 @@
+import { MediaModule } from './modules/media/media.module';
+import { ProductManagementModule } from './modules/product-management/product-management.module';
 import { AdministrationModule } from './modules/administration/administration.module';
 import { APP_GUARD } from '@nestjs/core';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
@@ -11,6 +13,8 @@ import { PrismaCatalogStore } from './modules/catalog/infrastructure/prisma-cata
 
 @Module({
   imports: [
+    MediaModule,
+    ProductManagementModule,
     AdministrationModule,
     DatabaseModule,
     IdentityModule,

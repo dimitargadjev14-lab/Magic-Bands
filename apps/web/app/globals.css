@@ -3,6 +3,7 @@
 @import '../src/shared/styles/admin.css';
 @import '../src/shared/styles/storefront.css';
 @import '../src/shared/styles/catalog.css';
+@import '../src/shared/styles/products.css';
 
 * {
   box-sizing: border-box;

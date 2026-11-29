@@ -7,6 +7,7 @@ import { useCatalog } from '../hooks/use-catalog';
 
 export function CatalogScreen() {
   const { t } = useTranslation('catalog');
+  const { t: productText, i18n } = useTranslation('products');
   const catalog = useCatalog();
   return (
     <main id="main-content" tabIndex={-1}>
@@ -26,6 +27,17 @@ export function CatalogScreen() {
             />
           </label>
         </div>
+        <label className="category-filter">
+          {productText('category')}
+          <select value={catalog.category} onChange={(e) => catalog.setCategory(e.target.value)}>
+            <option value="">{productText('allCategories')}</option>
+            {catalog.categories.map((category) => (
+              <option key={category.bg} value={category.bg}>
+                {i18n.language === 'en' ? category.en : category.bg}
+              </option>
+            ))}
+          </select>
+        </label>
         {catalog.loading && (
           <p className="catalog-state" role="status">
             {t('loading')}

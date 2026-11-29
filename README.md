@@ -2,7 +2,7 @@
 
 E-commerce refactor foundation: Next.js/React, NestJS, PostgreSQL/Prisma, TypeScript.
 The existing `index.html` remains the legacy shop. The new application is under
-`apps/`; it currently offers a read-only catalog smoke workflow, not checkout.
+`apps/`; it offers a bilingual catalog, native accounts and product administration. Checkout is next.
 
 ## Local setup
 
@@ -24,6 +24,9 @@ Open <http://localhost:3100>; the API catalog is <http://localhost:4100/products
 The API loads `apps/api/.env`. The web API URL defaults to localhost; for a different
 backend set `NEXT_PUBLIC_API_URL` in `apps/web/.env.local` **before building**.
 
+The development command also starts local S3-compatible image storage on port 59000,
+with persistent files in ignored `apps/media/.local/`.
+
 Docker binds only localhost: development PostgreSQL uses port 55432 and persistent
 volume `magic-bands_magic-data`; disposable test PostgreSQL uses port 55433 and tmpfs.
 `pnpm db:down` stops both. Seed is idempotent and restricted to named local databases.
@@ -39,16 +42,16 @@ Do not reuse sample credentials outside local development.
 - Database constraints reject negative prices, blank names and unsupported currency.
 - Prisma migrations are committed; schema changes require a new migration.
 
-The first workflow reads a seeded product from PostgreSQL and renders it in the
-catalog, supports local filtering and retries after a connection failure. It does
-not imply that the future checkout/authentication roadmap has been implemented.
+The catalog reads products from PostgreSQL, with category/search filters and detail pages.
+Admins create products, variants and photos through the protected administration panel.
+See [catalog and Firebase import](docs/catalog.md) for data, image storage and migration details.
 
 ## Verification
 
 ```bash
 pnpm verify          # format, lint, types, architecture/size/manifest, 100% unit coverage, build
 pnpm exec playwright install chromium firefox webkit
-pnpm test:integration
+pnpm test:integration # requires local media server; see docs/catalog.md
 pnpm e2e
 # or, after browser installation:
 pnpm verify:full
@@ -132,7 +135,7 @@ The translation migration preserves existing names as Bulgarian translations.
 The current catalog uses the free Frontkit / Ember visual foundation, adapted to our
 state architecture and BG/EN translations. See [integration details](docs/frontkit-integration.md)
 for the pinned upstream source, MIT notice, asset provenance and implemented scope.
-Product illustrations are placeholders until media management in P2.
+Product cards use uploaded photos; products without photos retain a placeholder.
 
 ## Accounts and authentication
 
@@ -145,5 +148,4 @@ for session security, role bootstrap, production SMTP configuration and deferred
 
 Open `/admin` with an admin or superadmin account. Superadmins manage staff roles,
 view role history and set the public contact email displayed in the store footer.
-See [administration setup and permissions](docs/administration.md). Catalog and order
-editing follow their respective roadmap stages.
+See [administration setup and permissions](docs/administration.md). Product editing is available at `/admin/products`; order operations follow checkout.

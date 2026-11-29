@@ -3,6 +3,11 @@ import RootLayout, { generateMetadata } from './layout';
 import sitemap from './sitemap';
 import { cookies } from 'next/headers';
 
+jest.mock('../src/shared/api/browser-client', () => ({
+  createBrowserClient: () => ({
+    listProducts: jest.fn().mockResolvedValue([{ id: 'product-id' }]),
+  }),
+}));
 jest.mock('next/headers', () => ({ cookies: jest.fn() }));
 test.each([undefined, 'en', 'unsupported'])(
   'renders request locale %s without language routes',
@@ -22,9 +27,15 @@ test.each([undefined, 'en', 'unsupported'])(
     expect(metadata.alternates).toEqual({ canonical: '/' });
   },
 );
-test('sitemap contains one canonical URL, not locale aliases', () => {
+test('sitemap contains public product URLs without locale aliases', async () => {
   process.env.SITE_URL = 'https://magic.example';
-  expect(sitemap()).toEqual([{ url: 'https://magic.example/' }]);
+  expect(await sitemap()).toEqual([
+    { url: 'https://magic.example/' },
+    { url: 'https://magic.example/products/product-id' },
+  ]);
   delete process.env.SITE_URL;
-  expect(sitemap()).toEqual([{ url: 'http://localhost:3100/' }]);
+  expect(await sitemap()).toEqual([
+    { url: 'http://localhost:3100/' },
+    { url: 'http://localhost:3100/products/product-id' },
+  ]);
 });

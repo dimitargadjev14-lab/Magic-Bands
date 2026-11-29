@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Role } from '@magic/contracts';
 
-export type AdminSection = 'overview' | 'accounts' | 'audit' | 'settings';
+export type AdminSection = 'products' | 'overview' | 'accounts' | 'audit' | 'settings';
 export function AdminShell({
   section,
   role,
@@ -14,7 +14,9 @@ export function AdminShell({
 }) {
   const { t } = useTranslation('admin');
   const sections: AdminSection[] =
-    role === 'superadmin' ? ['overview', 'accounts', 'audit', 'settings'] : ['overview'];
+    role === 'superadmin'
+      ? ['overview', 'products', 'accounts', 'audit', 'settings']
+      : ['overview', 'products'];
   return (
     <main id="main-content" tabIndex={-1} className="container admin-shell">
       <aside>

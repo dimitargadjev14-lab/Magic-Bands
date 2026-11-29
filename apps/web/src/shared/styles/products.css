@@ -1,0 +1,132 @@
+.product-editor {
+  display: grid;
+  gap: 24px;
+}
+.bilingual-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.product-editor label {
+  display: grid;
+  gap: 8px;
+}
+.product-editor textarea,
+.product-editor select,
+.category-filter select,
+.product-detail select {
+  width: 100%;
+  padding: 12px;
+  font: inherit;
+  border: 1px solid var(--muted-foreground);
+  background: var(--card);
+  color: var(--foreground);
+  border-radius: 4px;
+}
+.product-editor textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+.product-editor .checkbox-label {
+  display: flex;
+  align-items: center;
+}
+.checkbox-label input {
+  width: 20px;
+  min-height: 20px;
+}
+.variant-editor {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  min-width: 0;
+}
+.editor-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.product-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.product-images figure {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.product-images img {
+  object-fit: contain;
+  background: var(--muted);
+}
+.managed-products {
+  display: grid;
+  gap: 16px;
+  margin-block: 24px;
+}
+.managed-products article {
+  border: 1px solid var(--border);
+  padding: 20px;
+  overflow-wrap: anywhere;
+}
+.managed-products h2 {
+  font-size: 24px;
+  margin: 0 0 12px;
+}
+.managed-products button {
+  margin: 4px;
+}
+.product-art.has-image::before,
+.product-art.has-image::after {
+  display: none;
+}
+.product-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.category-filter {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 24px;
+  max-width: 360px;
+}
+.product-detail {
+  padding-block: 48px;
+}
+.product-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  margin-top: 32px;
+}
+.product-detail-photo {
+  width: 100%;
+  height: auto;
+  max-height: 640px;
+  object-fit: contain;
+  background: var(--muted);
+}
+.product-description {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.product-detail h1 {
+  font-size: clamp(32px, 4vw, 56px);
+}
+.product-detail .product-price {
+  font-size: 28px;
+  margin-block: 24px;
+}
+@media (max-width: 800px) {
+  .bilingual-fields,
+  .product-detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.product-detail p {
+  overflow-wrap: anywhere;
+}

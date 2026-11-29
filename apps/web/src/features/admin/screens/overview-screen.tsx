@@ -11,7 +11,7 @@ export function OverviewScreen() {
     <>
       <dl className="admin-stats">
         <div>
-          <dt>{t('products')}</dt>
+          <dt>{t('totalProducts')}</dt>
           <dd>{overview.data.products}</dd>
         </div>
         <div>

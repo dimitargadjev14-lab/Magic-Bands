@@ -202,3 +202,11 @@ test('settings route is available to superadmin and thin routes select the inten
     [OverviewPage(), AccountsPage(), AuditPage(), SettingsPage()].map((page) => page.props.section),
   ).toEqual(['overview', 'accounts', 'audit', 'settings']);
 });
+
+jest.mock('../../shared/api/product-client', () => ({
+  createProductClient: () => ({ list: jest.fn().mockResolvedValue([]) }),
+}));
+test('admin can manage products while staff settings remain restricted', async () => {
+  setup('products', { ...owner, role: 'admin' });
+  expect(await screen.findByRole('button', { name: 'Нов продукт' })).toBeInTheDocument();
+});

@@ -67,3 +67,34 @@ test('provider is mandatory', () => {
   expect(() => renderHook(useCatalogContext)).toThrow('CatalogProvider is required');
   error.mockRestore();
 });
+
+import { LanguageSwitcher } from '../../shared/i18n/language-switcher';
+test('category filters use stable keys across language changes and real images link to detail pages', async () => {
+  const list = jest.fn().mockResolvedValue([
+    { ...product, category: { bg: 'Гривни', en: 'Bracelets' }, imageId: product.id },
+    { ...product, id: '00000000-0000-4000-8000-000000000002', name: 'Друг' },
+  ]);
+  const { rerender } = setup(list);
+  await screen.findByRole('heading', { name: product.name });
+  rerender(
+    <>
+      <LanguageSwitcher />
+      <CatalogScreen />
+    </>,
+  );
+  fireEvent.change(screen.getByLabelText('Категория'), { target: { value: 'Гривни' } });
+  expect(screen.queryByRole('heading', { name: 'Друг' })).not.toBeInTheDocument();
+  expect(screen.getByRole('img')).toHaveAttribute(
+    'src',
+    'http://localhost:4100/media/' + product.id,
+  );
+  expect(screen.getByRole('link', { name: product.name })).toHaveAttribute(
+    'href',
+    '/products/' + product.id,
+  );
+  fireEvent.click(screen.getByRole('button', { name: 'Превключи на English' }));
+  expect(screen.getByLabelText('Category')).toHaveValue('Гривни');
+  expect(screen.getByRole('option', { name: 'Bracelets' })).toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText('Category'), { target: { value: '' } });
+  expect(screen.getByRole('heading', { name: 'Друг' })).toBeInTheDocument();
+});

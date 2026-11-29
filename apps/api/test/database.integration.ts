@@ -21,6 +21,7 @@ void test('migrations, repeatable seed, constraints, transaction rollback and re
   const db = new DatabaseService();
   await db.$connect();
   try {
+    await db.productVariant.deleteMany();
     await db.product.deleteMany();
     await seedCatalog(db, url);
     await seedCatalog(db, url);
@@ -42,6 +43,7 @@ void test('migrations, repeatable seed, constraints, transaction rollback and re
     );
     await assert.rejects(
       db.$transaction(async (tx) => {
+        await tx.productVariant.deleteMany();
         await tx.product.deleteMany();
         throw new Error('rollback');
       }),
@@ -65,6 +67,8 @@ void test('migrations, repeatable seed, constraints, transaction rollback and re
           name: 'Лилава гривна',
           priceCents: 120,
           currency: 'EUR',
+          imageId: null,
+          category: { bg: 'Гривни', en: 'Bracelets' },
           translations: { bg: 'Лилава гривна', en: 'Purple bracelet' },
         },
       ]);
