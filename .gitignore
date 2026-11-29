@@ -12,3 +12,4 @@ test-results/
 !.env.test.example
 !*.env.example
 .DS_Store
+**/next-env.d.ts

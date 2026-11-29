@@ -1,6 +1,6 @@
 # Magic Bands — roadmap за пълния e-commerce рефакторинг
 
-Дата: 2026-11-29. Статус: P0 е реализиран локално; CI и защитата на бранчовете се проверяват.
+Дата: 2026-11-29. Статус: P0 е реализиран и проверен локално и в GitHub CI. Branch protection остава задача за собственика.
 
 Този файл е работният списък за проекта. Отбелязваме задача като завършена само
 след реализация и съответната проверка. Покритието и CI правилата по-долу са
@@ -195,7 +195,7 @@ Feature е готов само когато има приемателни кри
 - [x] Jest, UI test setup, coverage gates и Playwright инфраструктура.
 - [x] Първи реален вертикален smoke scenario: web → facade/query → API → database.
 - [x] CI pipeline и negative fixtures за архитектурните правила.
-- [ ] Първо успешно GitHub CI изпълнение.
+- [x] Първо успешно GitHub CI изпълнение: [run 46271611712](https://github.com/dimitargadjev14-lab/Magic-Bands/actions/runs/46271611712).
 - [ ] Branch protection от собственика — не може да се приложи с наличния Write достъп.
 - [x] Разделени development/test среди и staging/production templates (без deployment).
 
