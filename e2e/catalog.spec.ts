@@ -17,7 +17,12 @@ test('@catalog-real-database product travels from PostgreSQL through API and sta
   });
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Лилава гривна' })).toBeVisible();
-  await expect(page.getByText(/1,20/)).toBeVisible();
+  await expect(
+    page
+      .getByRole('article')
+      .filter({ has: page.getByRole('heading', { name: 'Лилава гривна' }) })
+      .getByText(/1,20/),
+  ).toBeVisible();
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Лилава гривна' })).toBeVisible();
 });

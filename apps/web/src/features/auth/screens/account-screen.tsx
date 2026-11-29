@@ -45,6 +45,7 @@ export function AccountScreen() {
               {t('email')}
               <input
                 type="email"
+                disabled={!auth.ready}
                 autoComplete="email"
                 required
                 value={email}
@@ -56,6 +57,7 @@ export function AccountScreen() {
                 {t('password')}
                 <input
                   type="password"
+                  disabled={!auth.ready}
                   autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
                   minLength={12}
                   maxLength={128}
