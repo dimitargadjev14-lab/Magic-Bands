@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { catalogSchema } from '@magic/contracts';
+import { mapProduct } from './product.mapper';
 import { DatabaseService } from '../../../infrastructure/database.service';
 import { CatalogStore } from '../application/catalog.store';
 
@@ -9,12 +9,17 @@ export class PrismaCatalogStore extends CatalogStore {
     super();
   }
   async list() {
-    return catalogSchema.parse(
-      await this.database.product.findMany({
-        where: { active: true },
-        orderBy: { name: 'asc' },
-        select: { id: true, name: true, priceCents: true, currency: true },
-      }),
-    );
+    const records = await this.database.product.findMany({
+      where: { active: true },
+      orderBy: { name: 'asc' },
+      select: {
+        id: true,
+        name: true,
+        priceCents: true,
+        currency: true,
+        translations: { select: { locale: true, name: true } },
+      },
+    });
+    return records.map(mapProduct);
   }
 }

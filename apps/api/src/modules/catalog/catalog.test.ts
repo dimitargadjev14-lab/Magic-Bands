@@ -23,15 +23,22 @@ test('controller and use case delegate without changing data', async () => {
 });
 test('Prisma store filters active products and validates persistence output', async () => {
   const database = new DatabaseService();
-  const find = jest
-    .spyOn(database.product, 'findMany')
-    .mockResolvedValue([{ ...product, active: true }]);
+  const records = [
+    { ...product, active: true, translations: [{ locale: 'en', name: 'Bracelet' }] },
+  ];
+  const find = jest.spyOn(database.product, 'findMany').mockResolvedValue(records);
   const store = new PrismaCatalogStore(database);
-  await expect(store.list()).resolves.toEqual([product]);
+  await expect(store.list()).resolves.toEqual([{ ...product, translations: { en: 'Bracelet' } }]);
   expect(find).toHaveBeenCalledWith({
     where: { active: true },
     orderBy: { name: 'asc' },
-    select: { id: true, name: true, priceCents: true, currency: true },
+    select: {
+      id: true,
+      name: true,
+      priceCents: true,
+      currency: true,
+      translations: { select: { locale: true, name: true } },
+    },
   });
   find.mockResolvedValueOnce([]);
   await expect(store.list()).resolves.toEqual([]);

@@ -112,3 +112,12 @@ button {
     padding-top: 40px;
   }
 }
+
+.language-switcher {
+  font-size: 14px;
+  white-space: nowrap;
+}
+header {
+  align-items: center;
+  flex-wrap: wrap;
+}
