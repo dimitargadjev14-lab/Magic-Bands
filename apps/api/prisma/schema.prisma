@@ -21,3 +21,50 @@ model ProductTranslation {
   product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
   @@id([productId, locale])
 }
+
+enum Role {
+  customer
+  admin
+  superadmin
+}
+
+model Customer {
+  id String @id @default(uuid()) @db.Uuid
+  email String @unique
+  passwordHash String
+  verifiedAt DateTime?
+  disabled Boolean @default(false)
+  sessions Session[]
+  challenges AuthChallenge[]
+  role Role @default(customer)
+  locale String @default("bg") @db.VarChar(2)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model RoleAudit {
+  id String @id @default(uuid()) @db.Uuid
+  actorId String
+  targetId String @db.Uuid
+  previousRole Role
+  nextRole Role
+  createdAt DateTime @default(now())
+  @@index([targetId, createdAt])
+}
+
+model Session {
+  tokenHash String @id @db.Char(64)
+  customerId String @db.Uuid
+  expiresAt DateTime
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  @@index([customerId])
+  @@index([expiresAt])
+}
+model AuthChallenge {
+  tokenHash String @id @db.Char(64)
+  customerId String @db.Uuid
+  kind String
+  expiresAt DateTime
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  @@unique([customerId, kind])
+}

@@ -1,3 +1,4 @@
+'use client';
 import { useTranslation } from 'react-i18next';
 import type { Locale } from '@magic/contracts';
 import { normalizeLocale, persistLocale } from './locale';

@@ -133,3 +133,10 @@ The current catalog uses the free Frontkit / Ember visual foundation, adapted to
 state architecture and BG/EN translations. See [integration details](docs/frontkit-integration.md)
 for the pinned upstream source, MIT notice, asset provenance and implemented scope.
 Product illustrations are placeholders until media management in P2.
+
+## Accounts and authentication
+
+Authentication now runs entirely in NestJS + PostgreSQL. Start local services with
+`pnpm db:up`, apply migrations and open `/account`. Verification/reset messages are
+captured by [Mailpit](http://localhost:8025). See [authentication setup](docs/authentication.md)
+for session security, role bootstrap, production SMTP configuration and deferred Firebase migration.

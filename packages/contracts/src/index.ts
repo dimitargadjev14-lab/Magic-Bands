@@ -14,3 +14,5 @@ export const productSchema = z.object({
 });
 export const catalogSchema = z.array(productSchema);
 export type Product = z.infer<typeof productSchema>;
+
+export * from './identity';

@@ -4,6 +4,8 @@ import { LanguageProvider } from './shared/i18n/language-provider';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { AuthProvider, createAuthRepository } from './features/auth';
+import { createIdentityClient } from './shared/api/identity-client';
 import { CatalogProvider, createCatalogRepository } from './features/catalog';
 import { createBrowserClient } from './shared/api/browser-client';
 
@@ -16,10 +18,13 @@ export function Providers({
 }) {
   const [client] = useState(() => new QueryClient());
   const [repository] = useState(() => createCatalogRepository(createBrowserClient()));
+  const [auth] = useState(() => createAuthRepository(createIdentityClient()));
   return (
     <LanguageProvider initialLocale={initialLocale}>
       <QueryClientProvider client={client}>
-        <CatalogProvider repository={repository}>{children}</CatalogProvider>
+        <AuthProvider repository={auth}>
+          <CatalogProvider repository={repository}>{children}</CatalogProvider>
+        </AuthProvider>
       </QueryClientProvider>
     </LanguageProvider>
   );

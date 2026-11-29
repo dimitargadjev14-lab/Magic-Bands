@@ -8,6 +8,8 @@ export const foundationScenarios = [
   'language-fallback',
   'storefront-navigation',
   'storefront-states',
+  'auth-lifecycle',
+  'auth-language-recovery',
 ];
 export function manifestErrors(specs: string): string[] {
   return foundationScenarios
