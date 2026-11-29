@@ -19,3 +19,8 @@
   Remember the preference for SSR and future visits; do not introduce /bg or /en routes.
 - Current payment scope is COD only; Stripe and Econt API integration remain deferred.
 - Update roadmap checkboxes only after implementation and verification.
+
+- Frontkit / Ember is the selected storefront theme; integrate its free MIT source only.
+- Build an administrative panel with customer/admin/superadmin roles. Enforce permissions
+  in the API; admin handles catalog/orders, superadmin additionally manages staff roles
+  and system settings. Role management is never available through self-service profiles.
