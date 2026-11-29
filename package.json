@@ -1,0 +1,48 @@
+{
+  "name": "magic-bands",
+  "private": true,
+  "packageManager": "pnpm@10.14.0",
+  "engines": {
+    "node": ">=22.18 <23"
+  },
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "turbo typecheck && tsc -p tsconfig.json --noEmit",
+    "quality": "tsx scripts/quality/run.ts",
+    "test": "jest --runInBand",
+    "test:coverage": "jest --runInBand --coverage",
+    "test:integration": "pnpm --filter @magic/api test:integration",
+    "e2e": "playwright test",
+    "db:up": "docker compose -f infra/compose.yml up -d --wait",
+    "db:down": "docker compose -f infra/compose.yml down",
+    "db:generate": "pnpm --filter @magic/api db:generate",
+    "db:migrate": "pnpm --filter @magic/api db:migrate",
+    "db:seed": "pnpm --filter @magic/api db:seed",
+    "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm quality && pnpm test:coverage && pnpm build",
+    "verify:full": "pnpm verify && pnpm test:integration && pnpm e2e"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "@playwright/test": "1.65.1",
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.0",
+    "@testing-library/user-event": "14.6.1",
+    "@types/jest": "29.5.14",
+    "@types/node": "22.19.11",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "eslint": "9.39.5",
+    "jest": "29.7.0",
+    "jest-environment-jsdom": "29.7.0",
+    "prettier": "3.8.1",
+    "ts-jest": "29.4.15",
+    "tsx": "4.21.0",
+    "turbo": "2.11.13",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0"
+  }
+}

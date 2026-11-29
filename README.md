@@ -1,0 +1,104 @@
+# Magic Bands
+
+E-commerce refactor foundation: Next.js/React, NestJS, PostgreSQL/Prisma, TypeScript.
+The existing `index.html` remains the legacy shop. The new application is under
+`apps/`; it currently offers a read-only catalog smoke workflow, not checkout.
+
+## Local setup
+
+Requirements: Node 22.22.2 (`.nvmrc`), Corepack/pnpm 10.14.0 and a running Docker engine.
+
+```bash
+corepack enable
+pnpm install --frozen-lockfile
+pnpm db:up
+cp .env.example apps/api/.env
+pnpm db:generate
+pnpm db:migrate
+pnpm db:seed
+pnpm exec turbo build --filter='./packages/*'
+pnpm dev
+```
+
+Open <http://localhost:3100>; the API catalog is <http://localhost:4100/products>.
+The API loads `apps/api/.env`. The web API URL defaults to localhost; for a different
+backend set `NEXT_PUBLIC_API_URL` in `apps/web/.env.local` **before building**.
+
+Docker binds only localhost: development PostgreSQL uses port 55432 and persistent
+volume `magic-bands_magic-data`; disposable test PostgreSQL uses port 55433 and tmpfs.
+`pnpm db:down` stops both. Seed is idempotent and restricted to named local databases.
+Do not reuse sample credentials outside local development.
+
+## Architecture
+
+- UI → feature facade → TanStack Query → repository → typed API client → Nest API.
+- Zustand owns local catalog search; API data lives only in the query cache.
+- Providers create state per tree/request, not in shared global server instances.
+- Controller → application use case → store interface → Prisma infrastructure.
+- Product prices are integer cents. Zod contracts validate API results.
+- Database constraints reject negative prices, blank names and unsupported currency.
+- Prisma migrations are committed; schema changes require a new migration.
+
+The first workflow reads a seeded product from PostgreSQL and renders it in the
+catalog, supports local filtering and retries after a connection failure. It does
+not imply that the future checkout/authentication roadmap has been implemented.
+
+## Verification
+
+```bash
+pnpm verify          # format, lint, types, architecture/size/manifest, 100% unit coverage, build
+pnpm exec playwright install chromium firefox webkit
+pnpm test:integration
+pnpm e2e
+# or, after browser installation:
+pnpm verify:full
+```
+
+Integration and E2E use `TEST_DATABASE_URL`, defaulting to the local test database
+shown in `.env.test.example`. They refuse other database names or remote hosts.
+Integration tests reset this isolated database; never point them at a valuable database.
+Playwright starts production builds of the API and web app itself and refuses to
+reuse running servers on their ports. Stop `pnpm dev` before running it.
+
+Jest includes all handwritten runtime code under web, API, shared runtime packages
+and quality scripts, including source files never imported by a test. Static config,
+SQL migrations and CSS are checked by their respective build/integration/browser
+checks; generated code, declarations, fixtures and tests are not unit coverage targets.
+No application layer is excluded. Four metrics must all equal 100%.
+
+Playwright runs the foundation workflow on desktop Chromium, mobile Chromium,
+Firefox and WebKit. Only the deliberately failed first request in the recovery test
+is intercepted; the successful requests use the actual API and PostgreSQL.
+Workflow IDs are checked by the E2E manifest and expand alongside future features.
+CI publishes coverage and browser reports, screenshots and failure traces.
+
+## Git and CI
+
+Feature branches start from `dev` and merge through PRs into `dev`. Only a completed
+release merges `dev` into `main`. CI runs static checks, unit coverage, production
+build, real database integration and all browser workflows. `Required checks` is the
+aggregate merge gate and fails when a dependency fails, is skipped or is cancelled.
+
+The repository owner must enable protection for both `dev` and `main`: require PRs,
+require `Required checks`, require up-to-date branches, resolve conversations, apply
+rules to admins, prohibit force pushes and deletion. The ready API payload is in
+[`docs/branch-protection.json`](docs/branch-protection.json). CI configuration alone
+does not enforce GitHub branch protection. Collaborator Write access cannot change it.
+
+## Environment separation
+
+Development uses local credentials and one database; tests use a separate disposable
+database. Staging and production must each have their own database, origin, secrets
+and media buckets. Templates are in `infra/staging.env.example` and `infra/production.env.example`.
+They are not deployed by this foundation workflow. Provide
+`DATABASE_URL`, `PORT`, `WEB_ORIGIN`, and build-time `NEXT_PUBLIC_API_URL` explicitly.
+Never expose `DATABASE_URL` or future courier/payment secrets via `NEXT_PUBLIC_*`.
+
+## Reference
+
+Lint/architecture/file-size rules and test organization were adapted from the local
+LevelUpMethod project at commit `15f311d0ded67929e74fcaa4c7c5a7e5b7c98ac8`.
+Unlike its narrower coverage configurations, this foundation covers UI and runtime
+wiring too. Jest 29/ts-jest and Prisma 6 are pinned deliberately to the verified
+Node 22 toolchain; dependency upgrades should be isolated and pass the same gates.
+See [`ROADMAP.md`](ROADMAP.md) for the full product plan and planned COD checkout and deferred Stripe/Econt integrations.

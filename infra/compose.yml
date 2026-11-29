@@ -1,0 +1,30 @@
+name: magic-bands
+services:
+  postgres:
+    image: postgres:17-alpine
+    ports: ['127.0.0.1:55432:5432']
+    environment:
+      POSTGRES_USER: magic
+      POSTGRES_PASSWORD: magic_local
+      POSTGRES_DB: magic_bands
+    volumes: [magic-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U magic -d magic_bands']
+      interval: 2s
+      timeout: 5s
+      retries: 30
+  postgres-test:
+    image: postgres:17-alpine
+    ports: ['127.0.0.1:55433:5432']
+    environment:
+      POSTGRES_USER: magic
+      POSTGRES_PASSWORD: magic_test
+      POSTGRES_DB: magic_bands_test
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U magic -d magic_bands_test']
+      interval: 2s
+      timeout: 5s
+      retries: 30
+volumes:
+  magic-data:

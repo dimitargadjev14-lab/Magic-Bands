@@ -1,0 +1,40 @@
+import 'reflect-metadata';
+import { CatalogController } from './api/catalog.controller';
+import { ListProductsService } from './application/list-products.service';
+import { CatalogStore } from './application/catalog.store';
+import { PrismaCatalogStore } from './infrastructure/prisma-catalog.store';
+import { DatabaseService } from '../../infrastructure/database.service';
+
+const product = {
+  id: '00000000-0000-4000-8000-000000000001',
+  name: 'Гривна',
+  priceCents: 120,
+  currency: 'EUR',
+};
+test('controller and use case delegate without changing data', async () => {
+  class MemoryStore extends CatalogStore {
+    list = jest.fn().mockResolvedValue([product]);
+  }
+  const store = new MemoryStore();
+  const controller = new CatalogController(new ListProductsService(store));
+  await expect(controller.list()).resolves.toEqual([product]);
+  store.list.mockRejectedValueOnce(new Error('database unavailable'));
+  await expect(controller.list()).rejects.toThrow('database unavailable');
+});
+test('Prisma store filters active products and validates persistence output', async () => {
+  const database = new DatabaseService();
+  const find = jest
+    .spyOn(database.product, 'findMany')
+    .mockResolvedValue([{ ...product, active: true }]);
+  const store = new PrismaCatalogStore(database);
+  await expect(store.list()).resolves.toEqual([product]);
+  expect(find).toHaveBeenCalledWith({
+    where: { active: true },
+    orderBy: { name: 'asc' },
+    select: { id: true, name: true, priceCents: true, currency: true },
+  });
+  find.mockResolvedValueOnce([]);
+  await expect(store.list()).resolves.toEqual([]);
+  find.mockRejectedValueOnce(new Error('offline'));
+  await expect(store.list()).rejects.toThrow('offline');
+});

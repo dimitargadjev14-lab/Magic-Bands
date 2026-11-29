@@ -1,0 +1,57 @@
+/** @jest-environment jsdom */
+import '@testing-library/jest-dom';
+import { fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import type { ReactNode } from 'react';
+import { CatalogProvider, CatalogScreen, createCatalogRepository } from './index';
+import { useCatalogContext } from './hooks/catalog-provider';
+import { createCatalogStore } from './store/catalog.store';
+
+const product = {
+  id: '00000000-0000-4000-8000-000000000001',
+  name: 'Лилава гривна',
+  priceCents: 120,
+  currency: 'EUR' as const,
+};
+function setup(list = jest.fn().mockResolvedValue([product])) {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
+  const repository = createCatalogRepository({ listProducts: list });
+  const wrapper = ({ children }: { children: ReactNode }) => (
+    <QueryClientProvider client={client}>
+      <CatalogProvider repository={repository}>{children}</CatalogProvider>
+    </QueryClientProvider>
+  );
+  return { ...render(<CatalogScreen />, { wrapper }), list, client };
+}
+test('loads through repository, filters and recovers from empty results', async () => {
+  const { list } = setup();
+  expect(screen.getByRole('status')).toHaveTextContent('Зареждане');
+  expect(await screen.findByRole('heading', { name: product.name })).toBeInTheDocument();
+  expect(list).toHaveBeenCalledWith(expect.any(AbortSignal));
+  expect(screen.getByText(/1,20/)).toBeInTheDocument();
+  fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'несъществуваща' } });
+  expect(screen.getByRole('status')).toHaveTextContent('Няма намерени');
+  fireEvent.change(screen.getByRole('searchbox'), { target: { value: ' ЛИЛАВА ' } });
+  expect(screen.getByRole('heading', { name: product.name })).toBeInTheDocument();
+});
+test('shows failure and retries via query state', async () => {
+  const list = jest.fn().mockRejectedValueOnce(new Error('offline')).mockResolvedValue([product]);
+  setup(list);
+  expect(await screen.findByRole('alert')).toHaveTextContent('Каталогът не може');
+  fireEvent.click(screen.getByRole('button', { name: 'Опитай отново' }));
+  expect(await screen.findByRole('heading', { name: product.name })).toBeInTheDocument();
+  expect(list).toHaveBeenCalledTimes(2);
+});
+test('supports empty catalogs and independent stores', async () => {
+  setup(jest.fn().mockResolvedValue([]));
+  await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Няма намерени'));
+  const first = createCatalogStore();
+  const second = createCatalogStore();
+  first.getState().setSearch('private selection');
+  expect(second.getState().search).toBe('');
+});
+test('provider is mandatory', () => {
+  const error = jest.spyOn(console, 'error').mockImplementation(() => undefined);
+  expect(() => renderHook(useCatalogContext)).toThrow('CatalogProvider is required');
+  error.mockRestore();
+});
