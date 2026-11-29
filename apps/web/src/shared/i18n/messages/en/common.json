@@ -3,5 +3,9 @@
   "description": "Colourful elastic bracelets, made with care.",
   "tagline": "Handmade. Just for you.",
   "footer": "Magic Bands · Made with care",
-  "switchLanguage": "Switch to {{language}}"
+  "switchLanguage": "Switch to {{language}}",
+  "skip": "Skip to content",
+  "navigation": "Main navigation",
+  "collection": "The collection",
+  "story": "Our bracelets"
 }

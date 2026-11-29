@@ -126,3 +126,10 @@ Separate search-indexed pages for each language are deliberately outside this UR
 
 Before previewing existing local data, run `pnpm db:migrate && pnpm db:seed`.
 The translation migration preserves existing names as Bulgarian translations.
+
+## Storefront theme
+
+The current catalog uses the free Frontkit / Ember visual foundation, adapted to our
+state architecture and BG/EN translations. See [integration details](docs/frontkit-integration.md)
+for the pinned upstream source, MIT notice, asset provenance and implemented scope.
+Product illustrations are placeholders until media management in P2.

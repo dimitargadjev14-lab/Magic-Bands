@@ -53,6 +53,9 @@ test('@catalog-keyboard search is keyboard accessible without horizontal overflo
   await expect(page.getByRole('link', { name: 'Magic bands' })).toBeFocused();
   await page.getByRole('button', { name: 'Превключи на English' }).focus();
   await expect(page.getByRole('button', { name: 'Превключи на English' })).toBeFocused();
+  // WebKit follows the OS preference that may skip links during Tab navigation.
+  await page.getByRole('link', { name: 'Разгледай колекцията' }).focus();
+  await expect(page.getByRole('link', { name: 'Разгледай колекцията' })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('searchbox', { name: 'Търси гривна' })).toBeFocused();
   await page.keyboard.type('test');

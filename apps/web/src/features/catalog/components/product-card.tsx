@@ -8,16 +8,18 @@ export function ProductCard({ product }: { product: Product }) {
   const { t } = useTranslation('catalog');
   return (
     <article className="product-card">
-      <div className="bracelet" aria-hidden="true">
-        ✳
+      <div className="product-art">
+        <span className="image-label">{t('illustration')}</span>
       </div>
-      <p className="eyebrow">{t('handmade')}</p>
-      <h2>{productName(product, locale)}</h2>
-      <p>
-        {new Intl.NumberFormat(locale, { style: 'currency', currency: product.currency }).format(
-          product.priceCents / 100,
-        )}
-      </p>
+      <div className="product-meta">
+        <p className="eyebrow">{t('handmade')}</p>
+        <h3>{productName(product, locale)}</h3>
+        <p className="product-price">
+          {new Intl.NumberFormat(locale, { style: 'currency', currency: product.currency }).format(
+            product.priceCents / 100,
+          )}
+        </p>
+      </div>
     </article>
   );
 }

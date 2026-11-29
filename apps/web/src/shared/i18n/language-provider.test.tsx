@@ -22,6 +22,14 @@ test('switches both ways on the same URL, preserves children and updates documen
   fireEvent.click(screen.getByRole('button', { name: 'Превключи на English' }));
   expect(screen.getByText('Handmade. Just for you.')).toBeInTheDocument();
   expect(document.documentElement.lang).toBe('en');
+  expect(screen.getByRole('link', { name: 'Skip to content' })).toHaveAttribute(
+    'href',
+    '#main-content',
+  );
+  expect(screen.getByRole('navigation', { name: 'Main navigation' })).toHaveTextContent(
+    'The collection',
+  );
+  expect(screen.getByRole('link', { name: 'Our bracelets' })).toHaveAttribute('href', '/#story');
   expect(document.title).toContain('handmade');
   expect(document.querySelector('meta')?.content).toContain('Colourful');
   expect(document.cookie).toContain('magic_locale=en');
