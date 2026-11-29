@@ -1,6 +1,6 @@
 # Magic Bands — roadmap за пълния e-commerce рефакторинг
 
-Дата: 2026-11-29. Статус: планиране; новото приложение още не е реализирано.
+Дата: 2026-11-29. Статус: P0 е реализиран локално; CI и защитата на бранчовете се проверяват.
 
 Този файл е работният списък за проекта. Отбелязваме задача като завършена само
 след реализация и съответната проверка. Покритието и CI правилата по-долу са
@@ -53,19 +53,19 @@
 Прегледана локална версия: `15f311d0ded67929e74fcaa4c7c5a7e5b7c98ac8`.
 Източник: `/Users/lyubomirgadzhev/workspace/LevelUpMethod`.
 
-| Източник | Подход за Magic Bands |
-| --- | --- |
-| `packages/eslint-config/base.mjs` | Strict TypeScript, type imports, без explicit any и необработени promises; complexity 15, max-depth 4, max-params 5. |
-| `packages/eslint-config/frontend.mjs` | Забрана на HTTP от UI; разширяване до всички UI и server route файлове. |
-| `packages/eslint-config/backend.mjs` | Controllers не импортират Prisma или infrastructure. |
-| `scripts/quality/validate-architecture.mjs` | Граници между features и слоеве; domain без NestJS/Prisma; публични feature exports. |
-| `scripts/quality/validate-file-size.mjs` | Проверими лимити за размер според ролята на файла. |
-| `.prettierrc.json` | printWidth 100, singleQuote, trailingComma all. |
-| `apps/patient-app/src/features/commerce/` | Facade hooks → query/mutation state → repository → API client. |
-| `apps/patient-app/jest.config.cjs`, `apps/api/jest.config.cjs` | Jest и четири coverage прага от 100%; разширен обхват тук. |
-| `apps/admin-app/jest.config.cjs` | jsdom и UI component tests. |
-| `playwright.config.ts` | Реален build, desktop/mobile сценарии, trace при неуспех. |
-| `.github/workflows/ci.yml`, `package.json` | Отделни lint, typecheck, quality и test стъпки; добавяне на задължителни coverage/E2E gates. |
+| Източник                                                       | Подход за Magic Bands                                                                                                |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `packages/eslint-config/base.mjs`                              | Strict TypeScript, type imports, без explicit any и необработени promises; complexity 15, max-depth 4, max-params 5. |
+| `packages/eslint-config/frontend.mjs`                          | Забрана на HTTP от UI; разширяване до всички UI и server route файлове.                                              |
+| `packages/eslint-config/backend.mjs`                           | Controllers не импортират Prisma или infrastructure.                                                                 |
+| `scripts/quality/validate-architecture.mjs`                    | Граници между features и слоеве; domain без NestJS/Prisma; публични feature exports.                                 |
+| `scripts/quality/validate-file-size.mjs`                       | Проверими лимити за размер според ролята на файла.                                                                   |
+| `.prettierrc.json`                                             | printWidth 100, singleQuote, trailingComma all.                                                                      |
+| `apps/patient-app/src/features/commerce/`                      | Facade hooks → query/mutation state → repository → API client.                                                       |
+| `apps/patient-app/jest.config.cjs`, `apps/api/jest.config.cjs` | Jest и четири coverage прага от 100%; разширен обхват тук.                                                           |
+| `apps/admin-app/jest.config.cjs`                               | jsdom и UI component tests.                                                                                          |
+| `playwright.config.ts`                                         | Реален build, desktop/mobile сценарии, trace при неуспех.                                                            |
+| `.github/workflows/ci.yml`, `package.json`                     | Отделни lint, typecheck, quality и test стъпки; добавяне на задължителни coverage/E2E gates.                         |
 
 Важна разлика: LevelUpMethod изключва част от UI файловете и backend entry/module/DTO
 файловете от coverage, а разгледаният CI пуска unit tests без пълния coverage/E2E gate.
@@ -108,18 +108,18 @@ infra/                           локална инфраструктура и 
 - [ ] Zustand stores за количка, конфигуратор и споделено UI състояние.
 - [ ] TanStack Query за server state: cache, loading/error, invalidation и mutations.
 - [ ] Компонентите използват facade hooks/selectors/actions; не извикват repositories,
-  API client, `fetch`, Axios, Firestore или backend директно.
+      API client, `fetch`, Axios, Firestore или backend директно.
 - [ ] HTTP е само в API transport слоя, достъпен през feature repositories.
 - [ ] Zustand stores не правят HTTP; facade координира local state и query/mutation слоя.
 - [ ] Server state не се дублира в Zustand. Локален `useState` е позволен за
-  краткотрайни полета и визуално поведение, без втори източник на бизнес данни.
+      краткотрайни полета и визуално поведение, без втори източник на бизнес данни.
 - [ ] SSR/SEO зареждането използва отделен feature loader и request-scoped QueryClient
-  за prefetch/hydration; route/component файловете не правят директни заявки.
+      за prefetch/hydration; route/component файловете не правят директни заявки.
 - [ ] Няма глобален server singleton store с клиентски данни между SSR заявки.
 - [ ] Изчистване на потребителски caches при logout/смяна на профил; без локално
-  запазване на администраторски списъци с лични данни.
+      запазване на администраторски списъци с лични данни.
 - [ ] Проверки за imports, включително aliases и относителни paths, забраняват
-  заобикаляне на слоевете; negative fixtures доказват, че забраните работят.
+      заобикаляне на слоевете; negative fixtures доказват, че забраните работят.
 
 ### Backend
 
@@ -133,20 +133,20 @@ infra/                           локална инфраструктура и 
 
 ### Размер и DRY
 
-| Роля | Максимум редове |
-| --- | ---: |
-| Route / screen | 250 |
-| UI component | 200 |
-| Facade hook / Zustand store / query | 180 |
-| Frontend repository | 220 |
-| Controller | 180 |
-| Application service | 220 |
-| Store interface | 150 |
-| Infrastructure store | 280 |
-| Mapper | 180 |
-| DTO | 250 |
-| Test / E2E spec | 500 |
-| Друг ръчно написан source файл | 250 |
+| Роля                                | Максимум редове |
+| ----------------------------------- | --------------: |
+| Route / screen                      |             250 |
+| UI component                        |             200 |
+| Facade hook / Zustand store / query |             180 |
+| Frontend repository                 |             220 |
+| Controller                          |             180 |
+| Application service                 |             220 |
+| Store interface                     |             150 |
+| Infrastructure store                |             280 |
+| Mapper                              |             180 |
+| DTO                                 |             250 |
+| Test / E2E spec                     |             500 |
+| Друг ръчно написан source файл      |             250 |
 
 - [ ] Автоматична проверка на лимитите върху форматирани файлове, включително shared code.
 - [ ] DRY за повтарящи се бизнес правила, форматиране и UI; конкретно именувани модули.
@@ -159,25 +159,25 @@ infra/                           локална инфраструктура и 
 - [ ] Jest unit tests за web, api и всички споделени изпълними packages.
 - [ ] React Testing Library + jsdom за компоненти, hooks, взаимодействия и accessibility states.
 - [ ] Unit coverage 100% за statements, branches, functions и lines във всеки package,
-  с проверка по файл; откриват се и source файлове, които никой тест не импортира.
+      с проверка по файл; откриват се и source файлове, които никой тест не импортира.
 - [ ] В обхвата са компоненти, stores, queries, repositories, controllers, validation,
-  guards, adapters, runtime wiring, server loaders и собствените quality scripts.
+      guards, adapters, runtime wiring, server loaders и собствените quality scripts.
 - [ ] Извън coverage са само тестовете/fixtures, генериран или vendor код,
-  декларации без runtime код и статични assets. Без изключване на ръчно написана
-  логика, `istanbul ignore` или стесняване на glob-овете за достигане на процента.
+      декларации без runtime код и статични assets. Без изключване на ръчно написана
+      логика, `istanbul ignore` или стесняване на glob-овете за достигане на процента.
 - [ ] Старият `index.html` е отделно обозначен legacy артефакт по време на миграцията;
-  не влиза в новото приложение и се премахва от production build преди release.
+      не влиза в новото приложение и се премахва от production build преди release.
 - [ ] Integration tests с изолирана PostgreSQL база за миграции, constraints,
-  транзакции, конкуренция и persistence; те допълват unit coverage.
+      транзакции, конкуренция и persistence; те допълват unit coverage.
 - [ ] Playwright срещу реалните web + API + PostgreSQL, не само mocked API.
 - [ ] Firebase Auth Emulator/изолирана тестова идентичност, тестов mail sink и storage;
-  без production клиенти, имейли, данни и реални куриерски операции.
+      без production клиенти, имейли, данни и реални куриерски операции.
 - [ ] Детерминирани seed/reset fixtures; независими тестове без споделени случайни данни.
 - [ ] Desktop и mobile Chromium, плюс критичните покупки в Firefox и WebKit.
 - [ ] E2E manifest свързва всеки workflow с конкретни test IDs и проверява липсващи сценарии.
 - [ ] Тестове за грешки, права и възстановяване, а не само happy path и snapshots.
 - [ ] CI на PR към `dev`/`main` и push към `dev`: format, lint, typecheck,
-  architecture, file-size, unit coverage, integration, build и Playwright.
+      architecture, file-size, unit coverage, integration, build и Playwright.
 - [ ] Coverage reports, E2E traces и screenshots се пазят като CI artifacts.
 - [ ] Няма тихо пропуснати тестове; повторенията не прикриват нестабилни критични сценарии.
 
@@ -189,18 +189,20 @@ Feature е готов само когато има приемателни кри
 
 ### P0 — основа и quality gates (`codex/project-foundation`)
 
-- [ ] pnpm workspace + Turborepo, Next.js, NestJS, strict TypeScript и lockfile.
-- [ ] Локална PostgreSQL среда, `.env.example`, safe seeds и документация за старт.
-- [ ] Адаптирани lint/format/architecture/file-size правила от LevelUpMethod.
-- [ ] Jest, UI test setup, coverage gates и Playwright инфраструктура.
-- [ ] Първи реален вертикален smoke scenario: web → facade/query → API → database.
-- [ ] CI и branch protection; проверка, че дефектни fixtures действително провалят gates.
-- [ ] Разделени development, test, staging и production конфигурации.
+- [x] pnpm workspace + Turborepo, Next.js, NestJS, strict TypeScript и lockfile.
+- [x] Локална PostgreSQL среда, `.env.example`, safe seeds и документация за старт.
+- [x] Адаптирани lint/format/architecture/file-size правила от LevelUpMethod.
+- [x] Jest, UI test setup, coverage gates и Playwright инфраструктура.
+- [x] Първи реален вертикален smoke scenario: web → facade/query → API → database.
+- [x] CI pipeline и negative fixtures за архитектурните правила.
+- [ ] Първо успешно GitHub CI изпълнение.
+- [ ] Branch protection от собственика — не може да се приложи с наличния Write достъп.
+- [x] Разделени development/test среди и staging/production templates (без deployment).
 
 ### P1 — данни, идентичност и права (`codex/data-auth`)
 
 - [ ] Prisma модел и миграции: products, variants, media, customers, roles, inventory,
-  orders, order items, payments, shipments, order events и audit log.
+      orders, order items, payments, shipments, order events и audit log.
 - [ ] UUID идентификатори и уникален публичен номер на поръчка.
 - [ ] Парични стойности в цели центове + валута; order item snapshots.
 - [ ] Firebase token verification, клиентски профили и роли customer/operator/admin.
@@ -230,13 +232,13 @@ Feature е готов само когато има приемателни кри
 - [ ] Guest и authenticated checkout с имена, телефон, имейл и данни за доставка.
 - [ ] Ръчно обслужвана доставка: конфигурируема зона и тарифа, видими преди потвърждение.
 - [ ] Без зависимост от Еконт API; при доставка до офис данните се проверяват ръчно
-  от оператор, без да представяме статичния списък като актуална API номенклатура.
+      от оператор, без да представяме статичния списък като актуална API номенклатура.
 - [ ] Отделни суми за артикули, доставка и крайно дължимо; само `cash_on_delivery`.
 - [ ] Server-side checkout, idempotency key и транзакционно резервиране на наличност.
 - [ ] Освобождаване на резервации при отказ/изтичане; ясна политика за сроковете.
 - [ ] Отделни order/payment/shipment статуси и проверени допустими преходи.
 - [ ] COD се отбелязва като платен само след потвърдено получаване на парите,
-  с audit trail; доставена поръчка не означава автоматично отчетено плащане.
+      с audit trail; доставена поръчка не означава автоматично отчетено плащане.
 - [ ] Confirmation страница и автоматични имейли чрез надежден outbox/retry механизъм.
 
 ### P5 — обработка на поръчки и профил (`codex/order-management`)
@@ -288,10 +290,14 @@ Feature е готов само когато има приемателни кри
 ## 8. След първата версия — отделни feature бранчове
 
 - [ ] `codex/econt-integration`: номенклатури с реални кодове, тарифи, товарителници,
-  tracking, откази/retry, sandbox tests и съпоставка на наложени платежи.
+      tracking, откази/retry, sandbox tests и съпоставка на наложени платежи.
 - [ ] `codex/stripe-payments`: payment provider adapter, signed webhooks,
-  idempotency, изтекли сесии, възстановявания и sandbox E2E; COD остава наличен.
+      idempotency, изтекли сесии, възстановявания и sandbox E2E; COD остава наличен.
 - [ ] Купони и комплекти с изцяло сървърни правила и тестове.
 - [ ] Любими продукти, ревюта и разширени справки според реалната нужда.
 
-Първият implementation бранч след този roadmap е `codex/project-foundation`.
+Текущ implementation бранч: `codex/project-foundation`. Следващ етап: P1 — данни, идентичност и права.
+
+P0 локална проверка: 65 unit tests; 100% statements/branches/functions/lines;
+интеграционен тест с PostgreSQL; 16 Playwright проверки в desktop/mobile Chromium,
+Firefox и WebKit. Тази матрица покрива текущия каталог, не бъдещите checkout функции.
