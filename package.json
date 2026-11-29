@@ -16,14 +16,18 @@
     "test": "jest --runInBand",
     "test:coverage": "jest --runInBand --coverage",
     "test:integration": "pnpm --filter @magic/api test:integration",
-    "e2e": "playwright test",
+    "e2e": "pnpm e2e:chromium && pnpm e2e:mobile && pnpm e2e:firefox && pnpm e2e:webkit",
     "db:up": "docker compose -f infra/compose.yml up -d --wait",
     "db:down": "docker compose -f infra/compose.yml down",
     "db:generate": "pnpm --filter @magic/api db:generate",
     "db:migrate": "pnpm --filter @magic/api db:migrate",
     "db:seed": "pnpm --filter @magic/api db:seed",
     "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm quality && pnpm test:coverage && pnpm build",
-    "verify:full": "pnpm verify && pnpm test:integration && pnpm e2e"
+    "verify:full": "pnpm verify && pnpm test:integration && pnpm e2e",
+    "e2e:chromium": "E2E_PROJECT=desktop-chromium playwright test",
+    "e2e:mobile": "E2E_PROJECT=mobile-chromium playwright test",
+    "e2e:firefox": "E2E_PROJECT=firefox playwright test",
+    "e2e:webkit": "E2E_PROJECT=webkit playwright test"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",

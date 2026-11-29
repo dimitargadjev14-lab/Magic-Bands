@@ -35,7 +35,8 @@ No Firebase console credentials or API keys are needed.
 - SMTP sends synchronously; delivery failures return a generic retryable error. A user can
   request a new verification/reset link. Durable order-email outbox processing remains P4.
 - Browser state holds only an identity marker. TanStack Query owns the current profile.
-  Identity changes, logout and password reset cancel/remove other queries. Profile polling
+  Identity/role changes, logout and password reset cancel/remove private queries while preserving
+  public catalog/settings caches. Profile polling
   and window focus detect expired sessions; permissions always remain a server decision.
 - Link pages require explicit confirmation and set a no-referrer policy. GET never consumes
   a token, so email scanners do not activate accounts or reset passwords.
@@ -44,7 +45,7 @@ No Firebase console credentials or API keys are needed.
 
 `customer` has no administrative permissions. `admin` manages catalog/orders.
 `superadmin` additionally manages roles and settings. A shared permission guard is ready
-for the later catalog/order/admin endpoints; those workflows are not implemented yet.
+for administration endpoints and later catalog/order mutations.
 Only the superadmin role-change API can change roles. Role changes and audit records are
 one transaction; an advisory lock serializes mutations and one-time bootstrap.
 The final active superadmin cannot be demoted. No role is assigned from a client payload,
@@ -59,7 +60,7 @@ BOOTSTRAP_EMAIL=owner@example.com pnpm --filter @magic/api auth:bootstrap
 
 Bootstrap only promotes an existing verified active account and refuses if an active
 superadmin already exists. It does not create an account or password. No automatic
-superadmin is seeded. Role administration UI follows in P1.5.
+superadmin is seeded. The [administration panel](administration.md) manages subsequent staff roles.
 
 ## Deployment prerequisites
 

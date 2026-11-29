@@ -49,3 +49,5 @@ test('works when a description tag is absent and initial locale is English', () 
   );
   expect(screen.getByText('Handmade. Just for you.')).toBeInTheDocument();
 });
+
+jest.mock('../../features/store-settings', () => ({ ContactLink: () => null }));

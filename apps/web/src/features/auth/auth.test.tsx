@@ -1,4 +1,5 @@
 /** @jest-environment jsdom */
+import type { Profile } from '@magic/contracts';
 import '@testing-library/jest-dom';
 import {
   act,
@@ -20,7 +21,7 @@ const profile = {
   role: 'customer' as const,
   locale: 'bg' as const,
 };
-function setup(element = <AccountScreen />, initial: typeof profile | null = null) {
+function setup(element = <AccountScreen />, initial: Profile | null = null) {
   const api = {
     profile: jest.fn().mockResolvedValue(initial),
     login: jest.fn().mockResolvedValue({}),
@@ -135,4 +136,24 @@ test('provider is required and session stores are request scoped', () => {
   const b = createAuthStore();
   a.getState().setSession('private');
   expect(b.getState().uid).toBeNull();
+});
+
+test('role changes clear private caches even for the same identity and remove the administration link', async () => {
+  const { api, client } = setup(<AccountScreen />, { ...profile, role: 'admin' });
+  expect(await screen.findByRole('link', { name: 'Администрация' })).toHaveAttribute(
+    'href',
+    '/admin',
+  );
+  client.setQueryData(['admin', 'private'], 'sensitive');
+  client.setQueryDefaults(['store-settings'], { gcTime: Infinity });
+  client.setQueryData(['store-settings'], { contactEmail: null });
+  api.profile.mockResolvedValue(profile);
+  await act(async () => {
+    await client.refetchQueries({ queryKey: ['identity'] });
+  });
+  await waitFor(() =>
+    expect(screen.queryByRole('link', { name: 'Администрация' })).not.toBeInTheDocument(),
+  );
+  expect(client.getQueryData(['admin', 'private'])).toBeUndefined();
+  expect(client.getQueryData(['store-settings'])).toEqual({ contactEmail: null });
 });

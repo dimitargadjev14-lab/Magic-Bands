@@ -28,6 +28,6 @@ import { PrismaIdentityStore } from './infrastructure/prisma-identity.store';
     { provide: PasswordCodec, useClass: ScryptPasswordCodec },
     { provide: IdentityMailer, useClass: SmtpIdentityMailer },
   ],
-  exports: [AuthGuard, PermissionGuard, IdentityService],
+  exports: [OriginGuard, AuthGuard, PermissionGuard, IdentityService, SessionService],
 })
 export class IdentityModule {}

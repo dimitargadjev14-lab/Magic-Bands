@@ -28,6 +28,8 @@ export class PrismaIdentityStore extends IdentityStore {
         throw new ForbiddenException();
       const target = await tx.customer.findUnique({ where: { id: targetId } });
       if (!target) throw new NotFoundException();
+      if (role !== 'customer' && (target.disabled || !target.verifiedAt))
+        throw new ConflictException('INACTIVE_ACCOUNT');
       const count = await tx.customer.count({ where: { role: 'superadmin', disabled: false } });
       if (!canDemote(target.role, role, count)) throw new ConflictException('LAST_SUPERADMIN');
       const updated = await tx.customer.update({ where: { id: targetId }, data: { role } });

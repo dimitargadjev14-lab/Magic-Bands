@@ -25,6 +25,7 @@ export function AccountScreen() {
           <>
             <p>{auth.profile.email}</p>
             <p>{t(`role_${auth.profile.role}`)}</p>
+            {auth.profile.role !== 'customer' && <a href="/admin">{t('administration')}</a>}
           </>
           <Button disabled={auth.pending} onClick={() => auth.submit({ kind: 'logout' })}>
             {t('logout')}

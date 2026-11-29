@@ -91,3 +91,20 @@ test.each([null, { ...owner, disabled: true }, { ...owner, verifiedAt: null }])(
     );
   },
 );
+
+test('inactive targets cannot receive privileges but their roles can be removed', async () => {
+  const { tx, store } = setup();
+  for (const target of [
+    { ...owner, disabled: true },
+    { ...owner, verifiedAt: null },
+  ]) {
+    tx.customer.findUnique.mockResolvedValueOnce(owner).mockResolvedValueOnce(target);
+    await expect(store.changeRole(owner.id, owner.id, 'admin')).rejects.toThrow('INACTIVE_ACCOUNT');
+  }
+  tx.customer.findUnique
+    .mockResolvedValueOnce(owner)
+    .mockResolvedValueOnce({ ...owner, disabled: true });
+  await expect(store.changeRole(owner.id, owner.id, 'customer')).resolves.toMatchObject({
+    id: owner.id,
+  });
+});

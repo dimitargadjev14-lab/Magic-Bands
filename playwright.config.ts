@@ -9,13 +9,26 @@ if (
 ) {
   throw new Error('E2E requires the isolated local magic_bands_test database');
 }
+const projects = [
+  { name: 'desktop-chromium', use: { ...devices['Desktop Chrome'] } },
+  { name: 'mobile-chromium', use: { ...devices['Pixel 5'] } },
+  { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+  { name: 'webkit', use: { ...devices['Desktop Safari'] } },
+];
+const selected = process.env.E2E_PROJECT;
+if (selected && !projects.some((project) => project.name === selected))
+  throw new Error('Unknown E2E_PROJECT');
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: 0,
   workers: 2,
-  reporter: [['list'], ['html', { open: 'never' }]],
+  reporter: [
+    ['list'],
+    ['html', { open: 'never', outputFolder: 'playwright-report/' + (selected ?? 'all') }],
+  ],
+  outputDir: 'test-results/' + (selected ?? 'all'),
   use: {
     baseURL: 'http://localhost:3100',
     trace: 'retain-on-failure',
@@ -24,7 +37,7 @@ export default defineConfig({
   webServer: [
     {
       command:
-        'pnpm --filter @magic/api db:migrate && pnpm --filter @magic/api db:seed && pnpm --filter @magic/api start',
+        'pnpm --filter @magic/api db:migrate && pnpm --filter @magic/api db:seed && pnpm --filter @magic/api exec tsx test/admin-fixtures.ts && pnpm --filter @magic/api start',
       url: 'http://localhost:4100/products',
       reuseExistingServer: false,
       timeout: 120_000,
@@ -37,10 +50,5 @@ export default defineConfig({
       timeout: 120_000,
     },
   ],
-  projects: [
-    { name: 'desktop-chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'mobile-chromium', use: { ...devices['Pixel 5'] } },
-    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
-    { name: 'webkit', use: { ...devices['Desktop Safari'] } },
-  ],
+  projects: selected ? projects.filter((project) => project.name === selected) : projects,
 });
