@@ -58,3 +58,12 @@ test('versioned persistence validates untrusted storage and handles unavailable 
   });
   expect(blocked.getState()).toMatchObject({ ready: true, storageError: true });
 });
+test('successful checkout consumes only purchased quantities, preserving later additions and other items', () => {
+  const store = createCartStore();
+  store.getState().add({ ...item, quantity: 3 });
+  store.getState().add({ ...item, sku: 'OTHER' });
+  store.getState().consume([{ ...item, quantity: 1 }]);
+  expect(store.getState().items[0]?.quantity).toBe(2);
+  store.getState().consume([{ ...item, quantity: 2 }]);
+  expect(store.getState().items.map((i) => i.sku)).toEqual(['OTHER']);
+});

@@ -1,0 +1,44 @@
+.container.checkout-screen {
+  max-width: 800px;
+  padding-block: 3rem;
+}
+.checkout-fields {
+  display: grid;
+  gap: 1rem;
+  border: 1px solid var(--border);
+  margin-block: 1.5rem;
+  padding: 1rem;
+}
+.checkout-fields label {
+  display: grid;
+  gap: 0.35rem;
+}
+.checkout-fields input,
+.checkout-fields select {
+  width: 100%;
+  min-width: 0;
+  padding: 0.65rem;
+  font: inherit;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  background: var(--background);
+  color: var(--foreground);
+}
+.checkout-screen button {
+  margin: 0.5rem 0.5rem 0.5rem 0;
+  padding: 0.7rem 1rem;
+  font: inherit;
+  cursor: pointer;
+}
+.checkout-screen button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.checkout-demo {
+  border: 2px solid currentColor;
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+.checkout-screen strong {
+  overflow-wrap: anywhere;
+}

@@ -57,9 +57,10 @@ quantities are returned as explicit line issues. A subtotal is informational;
 The UI rechecks on cart entry, item changes, window focus and explicit retry.
 It reports changed prices and insufficient stock, supports removal even while the
 API is unavailable, and hides the total during requests/errors. A quote does not
-reserve stock and must never be treated as a checkout authorization. P4 must
-re-read and validate inside its inventory/order transaction before accepting an
-order; `QuoteCartService` is exported for that implementation.
+reserve stock and must never be treated as a checkout authorization. The [P4 checkout](checkout.md)
+re-reads and validates inside its inventory/order transaction before accepting an
+order. Successful checkout consumes purchased quantities while preserving other
+cart items and later additions.
 
 ## Verification
 

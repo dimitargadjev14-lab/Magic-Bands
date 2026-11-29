@@ -16,6 +16,10 @@ export const foundationScenarios = [
   'product-permissions',
   'cart-recovery',
   'customizer-cart',
+  'checkout-cod',
+  'checkout-recovery',
+  'checkout-account',
+  'checkout-race',
 ];
 export function manifestErrors(specs: string): string[] {
   return foundationScenarios

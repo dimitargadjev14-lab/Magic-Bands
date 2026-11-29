@@ -11,6 +11,9 @@ async function seed() {
   const db = new DatabaseService();
   await db.$connect();
   try {
+    await db.orderOutbox.deleteMany();
+    await db.shopOrder.deleteMany();
+    await db.checkoutQuote.deleteMany();
     await db.product.updateMany({
       where: { variants: { some: { sku: { startsWith: 'E2E-' } } } },
       data: { active: false },

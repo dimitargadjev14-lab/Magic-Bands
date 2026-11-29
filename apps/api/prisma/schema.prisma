@@ -97,3 +97,40 @@ model ProductVariant {
 model ProductMedia {
   id String @id @db.Uuid
 }
+
+model CheckoutQuote {
+  id String @id @db.Uuid
+  customerId String? @db.Uuid
+  input Json
+  quote Json
+  expiresAt DateTime
+  @@index([expiresAt])
+}
+
+model ShopOrder {
+  id String @id @db.Uuid
+  quoteId String @unique @db.Uuid
+  accessHash String @unique @db.Char(64)
+  customerId String? @db.Uuid
+  input Json
+  quote Json
+  reserved Json
+  status String @default("pending")
+  paymentStatus String @default("unpaid")
+  shipmentStatus String @default("unprepared")
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+  @@index([status, expiresAt])
+  @@index([customerId, createdAt])
+}
+
+model OrderOutbox {
+  id String @id
+  orderId String @db.Uuid
+  event String
+  attempts Int @default(0)
+  availableAt DateTime @default(now())
+  sentAt DateTime?
+  lease String?
+  @@index([sentAt, availableAt])
+}
