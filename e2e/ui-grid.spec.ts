@@ -1,0 +1,48 @@
+import { expect, test } from '@playwright/test';
+test('@ui-grid server paging, filters, sorting, language persistence, role toast and searchable audit work together', async ({
+  page,
+}, info) => {
+  const email = 'superadmin-' + info.project.name + '@example.test';
+  const prefix = 'grid-' + info.project.name;
+  await page.goto('/account');
+  await page.getByLabel('Имейл', { exact: true }).fill(email);
+  await page.getByLabel(/Парола/).fill('Admin fixture password 123');
+  await page.locator('form').getByRole('button').click();
+  await expect(page.getByText(email, { exact: true })).toBeVisible();
+  await page.goto('/admin/accounts');
+  await page.getByLabel('Търси по имейл').fill(prefix);
+  await page.getByRole('combobox', { name: 'Редове', exact: true }).selectOption('10');
+  await expect(page.getByText('Общо: 23', { exact: true })).toBeVisible();
+  await expect(page.getByRole('row')).toHaveCount(11);
+  await expect(page.getByRole('row').nth(1)).toContainText(prefix + '-00@');
+  await page.getByRole('button', { name: 'Следваща', exact: true }).click();
+  await expect(page.getByRole('row').nth(1)).toContainText(prefix + '-10@');
+  await page.getByRole('button', { name: 'Превключи на English' }).click();
+  await expect(page.getByText('Page 2', { exact: true })).toBeVisible();
+  await expect(page.getByLabel('Search by email')).toHaveValue(prefix);
+  await page.getByRole('combobox', { name: 'Sort order', exact: true }).selectOption('desc');
+  await expect(page.getByRole('row').nth(1)).toContainText(prefix + '-22@');
+  await expect(page.getByText('Page 1', { exact: true })).toBeVisible();
+  await page.getByRole('combobox', { name: 'Rows', exact: true }).selectOption('50');
+  await expect(page.getByRole('row')).toHaveCount(24);
+  await page.getByRole('combobox', { name: 'Filter', exact: true }).selectOption('admin');
+  await expect(page.getByText('No results.', { exact: true })).toBeVisible();
+  await page.getByRole('combobox', { name: 'Filter', exact: true }).selectOption('all');
+  const target = prefix + '-22@example.test';
+  const row = page.getByRole('row').filter({ hasText: target });
+  await row.getByRole('combobox').selectOption('admin');
+  await row.getByRole('button', { name: 'Apply', exact: true }).click();
+  await expect(page.getByRole('status')).toContainText('saved');
+  await page.screenshot({ path: info.outputPath('grid-toast.png'), fullPage: true });
+  await page.getByRole('button', { name: 'Dismiss notification' }).click();
+  await expect(page.getByRole('status')).toHaveCount(0);
+  await page.getByRole('combobox', { name: 'Filter', exact: true }).selectOption('admin');
+  await expect(page.getByRole('row')).toHaveCount(2);
+  await expect(page.getByText('Total: 1', { exact: true })).toBeVisible();
+  await page.goto('/admin/audit');
+  await page.getByLabel('Search by email').fill(target);
+  await expect(page.getByRole('row')).toHaveCount(2);
+  await expect(page.getByRole('row').nth(1)).toContainText('Customer → Administrator');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: info.outputPath('audit-grid.png'), fullPage: true });
+});

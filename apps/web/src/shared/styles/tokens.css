@@ -11,7 +11,7 @@
   --border: oklch(0.92 0.008 80);
   --ring: var(--primary);
   --radius: 1rem;
-  --font-sans: Arial, Helvetica, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --page-width: 1280px;
   --gutter: clamp(20px, 4vw, 56px);
 }

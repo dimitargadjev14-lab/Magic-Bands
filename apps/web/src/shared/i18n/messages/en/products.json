@@ -45,5 +45,6 @@
   "noPhoto": "Photo coming soon",
   "notFound": "This product was not found or is unpublished.",
   "customizable": "20/40-band customization",
-  "customHelp": "Customization prices are calculated by the server from band and colour counts. All variants must be made to order before publishing."
+  "customHelp": "Customization prices are calculated by the server from band and colour counts. All variants must be made to order before publishing.",
+  "photos": "Photos"
 }

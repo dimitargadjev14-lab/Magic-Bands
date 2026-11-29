@@ -1,13 +1,14 @@
+import { mediaUrl } from '../../../shared/media/media-url';
 import { useTranslation } from 'react-i18next';
 
-export function CatalogHero() {
+export function CatalogHero({ image }: { image?: string | null }) {
   const { t } = useTranslation('catalog');
   return (
     <>
-      <section className="hero" aria-labelledby="hero-title">
+      <section className={`hero ${image ? 'hero-with-photo' : ''}`} aria-labelledby="hero-title">
         <div
           className="hero-art"
-          style={{ background: "url('/artwork/hero.svg') center / cover" }}
+          style={{ backgroundImage: `url(${image ? mediaUrl(image) : '/artwork/hero.svg'})` }}
           aria-hidden="true"
         />
         <div className="container hero-content">

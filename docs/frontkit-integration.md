@@ -25,12 +25,14 @@ text and original SVG artwork in `apps/web/public/artwork`. These illustrations 
 explicitly labelled and are not presented as photographs of the actual product.
 Product media will replace them in P2. The package lock is unchanged by this integration.
 
-## Current behavior and remaining scope
+## Current behavior and scope
 
-Navigation targets real catalog/story sections. Search and API error recovery retain
-the existing state/query implementation. BG/EN changes do not navigate or reset state.
-There are no fabricated reviews, stock claims, discounts, shipping promises, or demo
-checkout/account/cart actions. Those features follow P1–P5 of the roadmap. Admin and
-superadmin use a custom panel; the paid Frontkit kit is not part of this integration.
+P4.5 extends the foundation into the catalog controls, product gallery, cart rows
+and separate order summary. Native account, checkout and administration screens
+use the same tokens, rounded controls, cards and responsive layouts. Product photos
+come from the store's own imported media. System fonts support Cyrillic and Latin.
 
-The current stage supplies a reusable visual foundation, not every page of the starter.
+Action feedback uses a shared toaster; administrative products/accounts/audit use
+server-paginated grids. See [UI refresh](ui-refresh.md) for behavior and test scope.
+The paid Frontkit kit is not part of this integration. Checkout and administration
+are our own application screens, styled consistently with the free storefront.

@@ -8,7 +8,7 @@ import { useCartQuote } from './use-cart-quote';
 export function useCustomizer(product: ManagedProduct, sku: string) {
   const cart = useCartState();
   const [store] = useState(createCustomizerStore);
-  const { loops, colors, addedKey, setLoops, toggleColor, markAdded } = useStore(store);
+  const { loops, colors, addedKey, addedCount, setLoops, toggleColor, markAdded } = useStore(store);
   const item: CartItem = {
     productId: product.id,
     sku,
@@ -23,6 +23,7 @@ export function useCustomizer(product: ManagedProduct, sku: string) {
   return {
     loops,
     colors,
+    addedCount,
     added: addedKey === cartItemKey(item),
     quote,
     line,

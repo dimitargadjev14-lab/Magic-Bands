@@ -1,4 +1,5 @@
 'use client';
+import { Toast } from '../../../shared/feedback/toast';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@magic/ui';
@@ -79,9 +80,9 @@ export function AccountScreen() {
           </nav>
         </>
       )}
-      {auth.error && <p role="alert">{t('error')}</p>}
+      {auth.error && <Toast error>{t('error')}</Toast>}
       {(auth.result === 'register' || auth.result === 'reset' || auth.result === 'resend') && (
-        <p role="status">{t(auth.result === 'reset' ? 'resetSent' : 'verification')}</p>
+        <Toast>{t(auth.result === 'reset' ? 'resetSent' : 'verification')}</Toast>
       )}
     </main>
   );

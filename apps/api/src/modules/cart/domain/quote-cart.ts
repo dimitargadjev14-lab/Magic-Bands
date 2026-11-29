@@ -43,6 +43,7 @@ function emptyLine(item: CartItem, product: ManagedProduct | undefined): QuoteLi
     key: cartItemKey(item),
     item,
     names: product?.names ?? { bg: item.sku, en: item.sku },
+    imageId: product?.images[0] ?? null,
     variantNames: variant?.names ?? { bg: '', en: '' },
     unitCents: 0,
     available: 0,

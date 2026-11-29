@@ -7,7 +7,8 @@ export function CheckoutSummary({ value }: { value: CheckoutQuote | OrderReceipt
   const money = (cents: number) =>
     new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' }).format(cents / 100);
   return (
-    <section aria-label={t('summary')}>
+    <section className="order-summary" aria-label={t('summary')}>
+      <h2>{t('summary')}</h2>
       {value.mode === 'demo' && (
         <p role="status" className="checkout-demo">
           {t('demo')}

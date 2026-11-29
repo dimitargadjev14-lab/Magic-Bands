@@ -1,5 +1,8 @@
 /** @jest-environment jsdom */
 import '@testing-library/jest-dom';
+import { createGridClient } from '../../shared/api/grid-client';
+import type { GridQuery, ManagedProduct } from '@magic/contracts';
+jest.mock('../../shared/api/grid-client', () => ({ createGridClient: jest.fn() }));
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
@@ -19,6 +22,14 @@ const api = {
   upload: jest.fn(),
 };
 beforeEach(() => {
+  jest.mocked(createGridClient).mockReturnValue((async (q: GridQuery) => {
+    const items = ((await api.list()) as ManagedProduct[]).filter((p) =>
+      (p.names.bg + ' ' + p.names.en + ' ' + p.variants.map((v) => v.sku).join(' '))
+        .toLowerCase()
+        .includes(q.search.toLowerCase()),
+    );
+    return { items, total: items.length, page: q.page };
+  }) as never);
   api.list
     .mockReset()
     .mockResolvedValue([
@@ -51,11 +62,12 @@ test('lists recover, filter by SKU and allow create/cancel, edit and confirmed a
   expect(screen.getByRole('status')).toHaveTextContent('Зареждане');
   await screen.findByRole('alert');
   fireEvent.click(screen.getByRole('button', { name: 'Опитай отново' }));
-  await screen.findByRole('heading', { name: managedProduct.names.bg });
+  await screen.findByText(managedProduct.names.bg);
   change('Търси по име или SKU', 'absent');
-  expect(screen.queryByRole('heading')).not.toBeInTheDocument();
+  await screen.findByText('Няма резултати.');
   change('Търси по име или SKU', 'TEST-20');
-  expect(screen.getAllByRole('heading')).toHaveLength(2);
+  await screen.findByText(managedProduct.names.bg);
+  expect(screen.getAllByRole('button', { name: 'Редактирай' })).toHaveLength(2);
   fireEvent.click(screen.getByRole('button', { name: 'Нов продукт' }));
   fireEvent.click(screen.getByRole('button', { name: 'Отказ' }));
   fireEvent.click(screen.getAllByRole('button', { name: 'Редактирай' })[0] as HTMLElement);

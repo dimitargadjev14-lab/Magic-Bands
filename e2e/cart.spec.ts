@@ -105,6 +105,10 @@ test('@customizer-cart custom colours and sizes survive same-URL language switch
     );
     await expect(shop.getByText('€2.30', { exact: true })).toBeVisible();
     await shop.getByRole('button', { name: 'Add to cart', exact: true }).click();
+    await expect(shop.getByRole('status')).toContainText('Added');
+    await shop.getByRole('button', { name: 'Dismiss notification' }).click();
+    await expect(shop.getByRole('status')).toHaveCount(0);
+    await shop.screenshot({ path: info.outputPath('product.png'), fullPage: true });
     await shop.goto('http://localhost:3100/cart');
     await expect(shop.getByText('40 bands · Red, Blue', { exact: true })).toBeVisible();
     await shop.reload();

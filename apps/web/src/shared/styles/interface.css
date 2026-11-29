@@ -1,0 +1,159 @@
+/* Free Frontkit/Ember control and panel styling; see licenses/frontkit-MIT.txt. */
+button,
+.action-link {
+  border-radius: 999px;
+  font-size: 14px;
+  padding: 10px 20px;
+  transition:
+    background 160ms,
+    box-shadow 160ms;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+button:hover:not(:disabled),
+.action-link:hover {
+  box-shadow: 0 3px 12px #37221716;
+}
+button.button-secondary {
+  background: var(--card);
+  color: var(--foreground);
+  border-color: var(--border);
+}
+input,
+select,
+textarea {
+  font: inherit;
+  font-size: 14px;
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  min-height: 44px;
+  padding: 10px 14px;
+  max-width: 100%;
+}
+select {
+  cursor: pointer;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--primary);
+}
+label {
+  font-size: 13px;
+  font-weight: 600;
+}
+h1 {
+  font-size: clamp(30px, 3.4vw, 46px);
+}
+h2 {
+  font-size: 22px;
+}
+.brand {
+  letter-spacing: -0.055em;
+}
+.header-content {
+  min-height: 76px;
+}
+.language-switcher {
+  border-radius: 999px;
+}
+.site-nav a {
+  font-weight: 500;
+}
+.hero {
+  background: #f0e8dd;
+  color: var(--foreground);
+  margin: 24px auto 0;
+  border-radius: 24px;
+  max-width: calc(var(--page-width) - 48px);
+}
+.hero-art {
+  background-size: cover;
+  background-position: right center;
+}
+.hero-with-photo .hero-art {
+  left: 50%;
+  width: 50%;
+  background-size: cover;
+}
+.hero::after {
+  background: linear-gradient(90deg, #f0e8dd 25%, #f0e8dded 42%, #f0e8dd00 70%);
+}
+.hero-content {
+  min-height: 440px;
+  padding-block: 56px;
+}
+.hero h1 {
+  font-size: clamp(42px, 5.6vw, 72px);
+  max-width: 550px;
+  font-weight: 700;
+}
+.hero .eyebrow {
+  color: var(--primary);
+}
+.hero-description {
+  color: var(--muted-foreground);
+  font-size: 16px;
+  max-width: 340px;
+}
+.hero .action-link {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.hero :focus-visible {
+  outline-color: var(--primary);
+}
+.craft-strip {
+  margin-top: 24px;
+}
+.craft-strip p {
+  color: var(--muted-foreground);
+}
+.catalog-heading h2 {
+  font-size: clamp(28px, 3vw, 40px);
+}
+.catalog-toolbar {
+  display: flex;
+  align-items: end;
+  gap: 16px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+.catalog-toolbar label {
+  display: grid;
+  gap: 6px;
+  min-width: 180px;
+  margin: 0;
+}
+.catalog-toolbar > span {
+  margin-left: auto;
+  color: var(--muted-foreground);
+  font-size: 13px;
+  padding: 10px 0;
+}
+.product-art {
+  border-radius: 16px;
+  background: var(--muted);
+  aspect-ratio: 1;
+}
+.product-art img {
+  object-fit: cover;
+  transition: transform 250ms ease;
+}
+.product-card:hover img {
+  transform: scale(1.035);
+}
+.product-meta h3 {
+  font-weight: 600;
+  font-size: 17px;
+}
+.product-meta h3 a {
+  text-decoration: none;
+}
+.product-price {
+  color: var(--primary);
+}

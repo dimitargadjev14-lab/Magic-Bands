@@ -216,3 +216,30 @@ test('custom products defer price to the selected configuration and do not adver
   expect(document.querySelector('.product-price')).toBeNull();
   expect(JSON.parse(productStructuredData(custom, 'bg')).offers).toEqual([]);
 });
+
+import { ProductGallery } from './components/product-gallery';
+test('gallery switches thumbnails and falls back safely when available photos change', () => {
+  const images = [managedProduct.id, '00000000-0000-4000-8000-000000000002'];
+  const { rerender } = render(
+    <LanguageProvider>
+      <ProductGallery images={images} name="Bracelet" />
+    </LanguageProvider>,
+  );
+  fireEvent.click(screen.getByRole('button', { name: 'Снимки 2' }));
+  expect(screen.getByRole('button', { name: 'Снимки 2' })).toHaveAttribute('aria-pressed', 'true');
+  expect(screen.getByRole('img', { name: 'Bracelet' }).getAttribute('src')).toContain(images[1]);
+  rerender(
+    <LanguageProvider>
+      <ProductGallery images={[managedProduct.id]} name="Bracelet" />
+    </LanguageProvider>,
+  );
+  expect(screen.getByRole('img', { name: 'Bracelet' }).getAttribute('src')).toContain(
+    managedProduct.id,
+  );
+  rerender(
+    <LanguageProvider>
+      <ProductGallery images={[]} name="Bracelet" />
+    </LanguageProvider>,
+  );
+  expect(screen.queryByRole('img')).toBeNull();
+});

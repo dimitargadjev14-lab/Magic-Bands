@@ -48,7 +48,9 @@ test('@auth-lifecycle register, verify, login, reset and logout use real databas
     .getByRole('button', { name: 'Вход' })
     .click();
   await fill(page, email, password);
-  await expect(page.getByRole('main').getByRole('alert')).toContainText('Действието не бе успешно');
+  await expect(page.locator('#notifications').getByRole('alert')).toContainText(
+    'Действието не бе успешно',
+  );
   await page.goto(await mailLink(request, email, 'verify'));
   await page.getByRole('button', { name: 'Потвърди', exact: true }).click();
   await expect(page.getByRole('status')).toHaveText('Готово. Вече можеш да влезеш.');
@@ -111,7 +113,7 @@ test('@auth-lifecycle register, verify, login, reset and logout use real databas
   await expect(page.getByRole('main').getByRole('alert')).toContainText('невалидна или изтекла');
   await page.goto('/account');
   await fill(page, email, password);
-  await expect(page.getByRole('main').getByRole('alert')).toBeVisible();
+  await expect(page.locator('#notifications').getByRole('alert')).toBeVisible();
   await fill(page, email, replacement);
   await expect(page.getByText(email, { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Изход', exact: true }).click();
@@ -127,7 +129,9 @@ test('@auth-language-recovery language preserves form state; network and invalid
   await page.route('**/auth/login', (route) => route.abort(), { times: 1 });
   await page.getByLabel(/Password/).fill('long password 123');
   await page.locator('form').getByRole('button').click();
-  await expect(page.getByRole('main').getByRole('alert')).toContainText('The action failed');
+  await expect(page.locator('#notifications').getByRole('alert')).toContainText(
+    'The action failed',
+  );
   await page.goto(`/account?mode=verify&token=${'a'.repeat(64)}`);
   await page.getByRole('button', { name: 'Confirm', exact: true }).click();
   await expect(page.getByRole('main').getByRole('alert')).toContainText('invalid or expired');

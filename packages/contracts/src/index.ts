@@ -24,3 +24,5 @@ export * from './product-editor';
 export * from './cart';
 export * from './shipping';
 export * from './checkout';
+
+export * from './grid';

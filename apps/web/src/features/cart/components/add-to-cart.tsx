@@ -1,4 +1,5 @@
 'use client';
+import { Toast } from '../../../shared/feedback/toast';
 import { colorSchema } from '@magic/contracts';
 import type { ManagedProduct } from '@magic/contracts';
 import { useTranslation } from 'react-i18next';
@@ -59,9 +60,9 @@ export function AddToCart({ product, sku }: { product: ManagedProduct; sku: stri
         {t('add')}
       </button>
       {state.added && (
-        <p role="status">
+        <Toast key={state.addedCount}>
           {t('added')} <a href="/cart">{t('title')}</a>
-        </p>
+        </Toast>
       )}
     </section>
   );

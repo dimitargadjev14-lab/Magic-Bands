@@ -1,4 +1,6 @@
 /** @jest-environment jsdom */
+import { createGridClient } from '../../shared/api/grid-client';
+import type { GridQuery } from '@magic/contracts';
 import '@testing-library/jest-dom';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -19,6 +21,7 @@ jest.mock('../../shared/api/admin-client', () => ({
   createAdminClient: jest.fn(),
 }));
 jest.mock('../../shared/api/settings-client', () => ({ createSettingsClient: jest.fn() }));
+jest.mock('../../shared/api/grid-client', () => ({ createGridClient: jest.fn() }));
 const owner: Profile = {
   id: '00000000-0000-4000-8000-000000000001',
   email: 'owner@example.test',
@@ -35,6 +38,12 @@ const account = {
 };
 const api = { overview: jest.fn(), accounts: jest.fn(), audit: jest.fn(), changeRole: jest.fn() };
 beforeEach(() => {
+  jest.mocked(createGridClient).mockImplementation(((kind: string) =>
+    async (q: GridQuery, signal: AbortSignal) => {
+      if (kind === 'accounts') return api.accounts(q.search, q.page, signal);
+      const items = kind === 'audit' ? await api.audit(signal) : [];
+      return { items, total: items.length, page: q.page };
+    }) as never);
   api.overview.mockReset().mockResolvedValue({ products: 3, activeProducts: 2 });
   api.accounts.mockReset().mockResolvedValue({ items: [account], total: 21, page: 1 });
   api.audit.mockReset().mockResolvedValue([]);
@@ -190,7 +199,7 @@ test('audit supports errors, recovery, empty list and translated role history', 
     },
   ]);
   await act(async () => {
-    await client.invalidateQueries({ queryKey: ['admin', 'audit'] });
+    await client.invalidateQueries({ queryKey: ['admin', 'grid', 'audit'] });
   });
   expect(await screen.findByText('Клиент → Администратор')).toBeInTheDocument();
   expect(screen.getByText(owner.email)).toBeInTheDocument();

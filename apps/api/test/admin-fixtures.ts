@@ -20,6 +20,22 @@ async function seed() {
     });
     const passwordHash = await new ScryptPasswordCodec().hash('Admin fixture password 123');
     for (const project of ['desktop-chromium', 'mobile-chromium', 'firefox', 'webkit']) {
+      for (let index = 0; index < 23; index++) {
+        const email = `grid-${project}-${String(index).padStart(2, '0')}@example.test`;
+        const data = {
+          role: 'customer' as const,
+          passwordHash,
+          verifiedAt: new Date(),
+          disabled: false,
+        };
+        const account = await db.customer.upsert({
+          where: { email },
+          create: { email, ...data },
+          update: data,
+        });
+        await db.roleAudit.deleteMany({ where: { targetId: account.id } });
+      }
+
       for (const role of ['customer', 'admin', 'superadmin'] as const) {
         const email = role + '-' + project + '@example.test';
         const data = { role, passwordHash, verifiedAt: new Date(), disabled: false };

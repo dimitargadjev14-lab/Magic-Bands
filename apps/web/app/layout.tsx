@@ -13,6 +13,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html lang={locale}>
       <body>
+        <div id="notifications" className="toast-stack" />
         <Providers initialLocale={locale}>
           <SiteShell>{children}</SiteShell>
         </Providers>

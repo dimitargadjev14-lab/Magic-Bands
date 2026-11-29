@@ -9,9 +9,10 @@ export function CatalogScreen() {
   const { t } = useTranslation('catalog');
   const { t: productText, i18n } = useTranslation('products');
   const catalog = useCatalog();
+  const { t: common } = useTranslation('common');
   return (
     <main id="main-content" tabIndex={-1}>
-      <CatalogHero />
+      <CatalogHero image={catalog.heroImage} />
       <section className="container catalog-section" id="catalog" aria-labelledby="catalog-title">
         <div className="catalog-heading">
           <div>
@@ -27,17 +28,31 @@ export function CatalogScreen() {
             />
           </label>
         </div>
-        <label className="category-filter">
-          {productText('category')}
-          <select value={catalog.category} onChange={(e) => catalog.setCategory(e.target.value)}>
-            <option value="">{productText('allCategories')}</option>
-            {catalog.categories.map((category) => (
-              <option key={category.bg} value={category.bg}>
-                {i18n.language === 'en' ? category.en : category.bg}
-              </option>
-            ))}
-          </select>
-        </label>
+        <div className="catalog-toolbar">
+          <label className="category-filter">
+            {productText('category')}
+            <select value={catalog.category} onChange={(e) => catalog.setCategory(e.target.value)}>
+              <option value="">{productText('allCategories')}</option>
+              {catalog.categories.map((category) => (
+                <option key={category.bg} value={category.bg}>
+                  {i18n.language === 'en' ? category.en : category.bg}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="catalog-sort">
+            {common('sort')}
+            <select
+              value={catalog.sort}
+              onChange={(event) => catalog.setSort(event.target.value as typeof catalog.sort)}
+            >
+              <option value="name">{common('sortName')}</option>
+              <option value="priceAsc">{common('sortPrice')} ↑</option>
+              <option value="priceDesc">{common('sortPrice')} ↓</option>
+            </select>
+          </label>
+          <span>{common('total', { count: catalog.total })}</span>
+        </div>
         {catalog.loading && (
           <p className="catalog-state" role="status">
             {t('loading')}
@@ -59,6 +74,18 @@ export function CatalogScreen() {
             <ProductCard key={product.id} product={product} />
           ))}
         </section>
+        <nav className="grid-pagination" aria-label={common('pagination')}>
+          <button disabled={catalog.page === 1} onClick={() => catalog.setPage(catalog.page - 1)}>
+            {common('previous')}
+          </button>
+          <span>{common('page', { page: catalog.page })}</span>
+          <button
+            disabled={catalog.page * 12 >= catalog.total}
+            onClick={() => catalog.setPage(catalog.page + 1)}
+          >
+            {common('next')}
+          </button>
+        </nav>
         <p className="notice">{t('notice')}</p>
       </section>
       <section className="story" id="story" aria-labelledby="story-title">

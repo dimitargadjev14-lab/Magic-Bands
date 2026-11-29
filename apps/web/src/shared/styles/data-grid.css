@@ -1,0 +1,166 @@
+.admin-shell {
+  gap: 28px;
+  grid-template-columns: 200px minmax(0, 1fr);
+}
+.admin-shell aside {
+  border: 0;
+  padding: 16px 12px;
+  background: var(--card);
+  border-radius: 16px;
+  align-self: start;
+}
+.admin-shell aside a[aria-current='page'] {
+  background: var(--muted);
+  color: var(--primary);
+  font-weight: 700;
+}
+.admin-content h1 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+.admin-content > p {
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+.data-grid {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  margin-block: 24px;
+  overflow: hidden;
+}
+.grid-toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: end;
+  padding: 20px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+}
+.grid-toolbar label {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+}
+.grid-toolbar .grid-search {
+  flex: 1;
+  min-width: 180px;
+}
+.grid-toolbar input {
+  min-height: 44px;
+}
+.grid-scroll {
+  overflow: auto;
+  max-width: 100%;
+}
+.grid-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.grid-scroll th,
+.grid-scroll td {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.grid-scroll th {
+  background: var(--muted);
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--muted-foreground);
+}
+.grid-scroll th[aria-sort='ascending']::after {
+  content: ' ↑';
+}
+.grid-scroll th[aria-sort='descending']::after {
+  content: ' ↓';
+}
+.grid-scroll tbody tr:hover {
+  background: var(--muted);
+}
+.grid-scroll td {
+  min-width: 150px;
+  max-width: 360px;
+  overflow-wrap: anywhere;
+}
+.grid-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+  font-size: 12px;
+}
+.grid-pagination > span:first-child {
+  margin-right: auto;
+  color: var(--muted-foreground);
+}
+.grid-pagination label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+.grid-pagination button,
+.grid-actions button,
+.role-editor button {
+  font-size: 12px;
+  padding: 8px 14px;
+}
+.grid-pagination button {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--foreground);
+}
+.grid-state {
+  padding: 32px 20px;
+  text-align: center;
+  margin: 0;
+}
+.grid-actions {
+  display: flex;
+  gap: 8px;
+}
+.status-badge {
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.status-badge.is-active {
+  background: #eaf4eb;
+  color: #285e38;
+}
+.product-editor,
+.admin-form {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+}
+.variant-editor {
+  border-radius: 12px;
+}
+@media (max-width: 800px) {
+  .admin-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .admin-shell aside nav {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .grid-toolbar {
+    padding: 16px;
+  }
+  .grid-toolbar .grid-search {
+    flex-basis: 100%;
+  }
+  .grid-pagination {
+    justify-content: flex-start;
+    padding: 16px;
+  }
+}
