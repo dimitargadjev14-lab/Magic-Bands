@@ -1,0 +1,12 @@
+{
+  "name": "@magic/media",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "mkdir -p .local && s3rver -d .local -a 127.0.0.1 -p 59000",
+    "start": "mkdir -p .local && s3rver -d .local -a 127.0.0.1 -p 59000"
+  },
+  "devDependencies": {
+    "s3rver": "3.7.1"
+  }
+}

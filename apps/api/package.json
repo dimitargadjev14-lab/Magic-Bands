@@ -11,9 +11,11 @@
     "db:migrate": "prisma migrate deploy",
     "db:seed": "tsx src/infrastructure/seed-main.ts",
     "test:integration": "tsx --test --test-concurrency=1 test/*.integration.ts",
-    "auth:bootstrap": "tsx src/infrastructure/bootstrap-superadmin-main.ts"
+    "auth:bootstrap": "tsx src/infrastructure/bootstrap-superadmin-main.ts",
+    "products:import": "tsx src/infrastructure/legacy/import-products-main.ts"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "3.1179.0",
     "@magic/contracts": "workspace:*",
     "@nestjs/common": "11.2.12",
     "@nestjs/core": "11.2.12",
@@ -23,9 +25,13 @@
     "dotenv": "17.3.1",
     "nodemailer": "10.6.1",
     "reflect-metadata": "0.2.2",
-    "rxjs": "7.8.2"
+    "rxjs": "7.8.2",
+    "sharp": "0.35.6",
+    "zod": "3.25.76"
   },
   "devDependencies": {
+    "@types/express": "5.0.6",
+    "@types/multer": "2.3.0",
     "@types/nodemailer": "8.0.2",
     "prisma": "6.19.3"
   }

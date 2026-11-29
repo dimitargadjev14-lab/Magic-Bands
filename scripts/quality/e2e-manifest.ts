@@ -12,6 +12,8 @@ export const foundationScenarios = [
   'auth-language-recovery',
   'admin-roles',
   'admin-settings',
+  'product-management',
+  'product-permissions',
 ];
 export function manifestErrors(specs: string): string[] {
   return foundationScenarios

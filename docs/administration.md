@@ -39,8 +39,9 @@ The migration creates a singleton settings row with no prefilled email.
 
 ## Scope and verification
 
-Catalog editing/media management is P2. Orders, fulfillment and COD reporting are P4/P5.
-Those pages are not yet implemented. Shipping/payment settings will follow checkout.
+[Catalog editing and media management](catalog.md) are available at `/admin/products`
+for admin and superadmin. Orders, fulfillment and COD reporting remain P4/P5.
+Shipping/payment settings will follow checkout.
 
 Unit tests cover state, UI, transports, controllers and persistence mapping.
 PostgreSQL integration tests exercise permissions, current-session revocation,

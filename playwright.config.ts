@@ -36,12 +36,24 @@ export default defineConfig({
   },
   webServer: [
     {
+      command: 'pnpm --filter @magic/media start',
+      url: 'http://127.0.0.1:59000',
+      reuseExistingServer: true,
+      timeout: 30000,
+    },
+
+    {
       command:
         'pnpm --filter @magic/api db:migrate && pnpm --filter @magic/api db:seed && pnpm --filter @magic/api exec tsx test/admin-fixtures.ts && pnpm --filter @magic/api start',
       url: 'http://localhost:4100/products',
       reuseExistingServer: false,
       timeout: 120_000,
-      env: { DATABASE_URL: database, PORT: '4100', WEB_ORIGIN: 'http://localhost:3100' },
+      env: {
+        DATABASE_URL: database,
+        PORT: '4100',
+        WEB_ORIGIN: 'http://localhost:3100',
+        MEDIA_BUCKET: 'magic-media-test',
+      },
     },
     {
       command: 'pnpm --filter @magic/web start',

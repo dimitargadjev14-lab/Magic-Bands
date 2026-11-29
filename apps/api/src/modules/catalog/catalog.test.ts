@@ -26,7 +26,7 @@ test('Prisma store filters active products and validates persistence output', as
   const records = [
     { ...product, active: true, translations: [{ locale: 'en', name: 'Bracelet' }] },
   ];
-  const find = jest.spyOn(database.product, 'findMany').mockResolvedValue(records);
+  const find = jest.spyOn(database.product, 'findMany').mockResolvedValue(records as never);
   const store = new PrismaCatalogStore(database);
   await expect(store.list()).resolves.toEqual([{ ...product, translations: { en: 'Bracelet' } }]);
   expect(find).toHaveBeenCalledWith({
@@ -37,6 +37,9 @@ test('Prisma store filters active products and validates persistence output', as
       name: true,
       priceCents: true,
       currency: true,
+      images: true,
+      categoryBg: true,
+      categoryEn: true,
       translations: { select: { locale: true, name: true } },
     },
   });
@@ -44,4 +47,20 @@ test('Prisma store filters active products and validates persistence output', as
   await expect(store.list()).resolves.toEqual([]);
   find.mockRejectedValueOnce(new Error('offline'));
   await expect(store.list()).rejects.toThrow('offline');
+});
+
+import { mapProduct } from './infrastructure/product.mapper';
+test('catalog mapper includes safe category and optional cover image', () => {
+  const record = {
+    ...product,
+    translations: [],
+    categoryBg: 'Гривни',
+    categoryEn: 'Bracelets',
+    images: [product.id],
+  };
+  expect(mapProduct(record)).toMatchObject({
+    imageId: product.id,
+    category: { bg: 'Гривни', en: 'Bracelets' },
+  });
+  expect(mapProduct({ ...record, images: [] }).imageId).toBeNull();
 });

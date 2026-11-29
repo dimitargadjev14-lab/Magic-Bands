@@ -1,3 +1,5 @@
+import bgProducts from './messages/bg/products.json';
+import enProducts from './messages/en/products.json';
 import bgAdmin from './messages/bg/admin.json';
 import enAdmin from './messages/en/admin.json';
 import bgAuth from './messages/bg/auth.json';
@@ -10,12 +12,14 @@ import enCatalog from './messages/en/catalog.json';
 export function createResources() {
   return {
     bg: {
+      products: { ...bgProducts },
       admin: { ...bgAdmin },
       auth: { ...bgAuth },
       common: { ...bgCommon },
       catalog: { ...bgCatalog },
     },
     en: {
+      products: { ...enProducts },
       admin: { ...enAdmin },
       auth: { ...enAuth },
       common: { ...enCommon },

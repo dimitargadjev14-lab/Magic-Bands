@@ -17,6 +17,9 @@ export class PrismaCatalogStore extends CatalogStore {
         name: true,
         priceCents: true,
         currency: true,
+        images: true,
+        categoryBg: true,
+        categoryEn: true,
         translations: { select: { locale: true, name: true } },
       },
     });

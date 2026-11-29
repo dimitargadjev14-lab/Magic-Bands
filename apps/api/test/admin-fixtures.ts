@@ -11,6 +11,10 @@ async function seed() {
   const db = new DatabaseService();
   await db.$connect();
   try {
+    await db.product.updateMany({
+      where: { variants: { some: { sku: { startsWith: 'E2E-' } } } },
+      data: { active: false },
+    });
     const passwordHash = await new ScryptPasswordCodec().hash('Admin fixture password 123');
     for (const project of ['desktop-chromium', 'mobile-chromium', 'firefox', 'webkit']) {
       for (const role of ['customer', 'admin', 'superadmin'] as const) {

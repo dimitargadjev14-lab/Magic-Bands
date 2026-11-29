@@ -12,7 +12,7 @@
   "retry": "Try again",
   "denied": "You cannot access this page",
   "deniedHelp": "Sign in with an account that has the required administrative permissions.",
-  "products": "Total products",
+  "products": "Products",
   "activeProducts": "Active products",
   "viewCollection": "View the public collection",
   "accountsHelp": "Find an existing account and choose a role. New staff must register and verify their email first.",
@@ -43,5 +43,6 @@
   "contactHelp": "Shown in the store footer. Leave blank to hide it.",
   "save": "Save",
   "saveError": "The setting was not saved. Check your access and try again.",
-  "saved": "The change was saved."
+  "saved": "The change was saved.",
+  "totalProducts": "Total products"
 }

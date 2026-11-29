@@ -11,6 +11,8 @@ test('@catalog-real-database product travels from PostgreSQL through API and sta
     name: 'Лилава гривна',
     priceCents: 120,
     currency: 'EUR',
+    imageId: null,
+    category: { bg: 'Гривни', en: 'Bracelets' },
     translations: { bg: 'Лилава гривна', en: 'Purple bracelet' },
   });
   await page.goto('/');

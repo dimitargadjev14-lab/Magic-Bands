@@ -2,12 +2,18 @@ import { PrismaClient } from '@prisma/client';
 import { seedCatalog } from './seed';
 test('seed is repeatable and uses a stable primary key', async () => {
   const db = new PrismaClient();
+  jest.spyOn(db.product, 'count').mockResolvedValue(0);
   const upsert = jest.spyOn(db.product, 'upsert').mockResolvedValue({
     id: '00000000-0000-4000-8000-000000000001',
     name: 'Лилава гривна',
     priceCents: 120,
     currency: 'EUR',
     active: true,
+    revision: 0,
+    legacyId: null,
+    categoryBg: 'Гривни',
+    categoryEn: 'Bracelets',
+    images: [],
   });
   await seedCatalog(db, 'postgresql://magic:local@127.0.0.1:55432/magic_bands');
   await seedCatalog(db, 'postgresql://magic:local@localhost:55433/magic_bands_test');
@@ -22,5 +28,13 @@ test.each([
   const db = new PrismaClient();
   const upsert = jest.spyOn(db.product, 'upsert');
   await expect(seedCatalog(db, url)).rejects.toThrow();
+  expect(upsert).not.toHaveBeenCalled();
+});
+
+test('demo seed preserves an imported development catalog', async () => {
+  const db = new PrismaClient();
+  jest.spyOn(db.product, 'count').mockResolvedValue(37);
+  const upsert = jest.spyOn(db.product, 'upsert');
+  await seedCatalog(db, 'postgresql://magic@localhost/magic_bands');
   expect(upsert).not.toHaveBeenCalled();
 });
