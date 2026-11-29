@@ -16,7 +16,8 @@ export function useAuth() {
   const client = useQueryClient();
   async function clearPrivateQueries() {
     const filters = {
-      predicate: (query: { queryKey: readonly unknown[] }) => query.queryKey[0] !== 'identity',
+      predicate: (query: { queryKey: readonly unknown[] }) =>
+        !['identity', 'store-settings', 'catalog'].includes(String(query.queryKey[0])),
     };
     await client.cancelQueries(filters);
     client.removeQueries(filters);
@@ -27,7 +28,7 @@ export function useAuth() {
     refetchInterval: 60000,
     queryFn: async ({ signal }) => {
       const current = await repository.profile(signal);
-      const uid = current?.id ?? null;
+      const uid = current ? `${current.id}:${current.role}` : null;
       if (store.getState().uid !== uid) await clearPrivateQueries();
       store.getState().setSession(uid);
       return current;
@@ -64,5 +65,6 @@ export function useAuth() {
     result: action.data,
     submit: action.mutate,
     clearResult: action.reset,
+    refresh: profile.refetch,
   };
 }

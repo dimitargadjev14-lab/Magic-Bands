@@ -1,4 +1,5 @@
 'use client';
+import { ContactLink } from '../../features/store-settings';
 import type { ReactNode } from 'react';
 import { useLanguage } from '../i18n/use-language';
 import { LanguageSwitcher } from '../i18n/language-switcher';
@@ -31,6 +32,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <footer className="container site-footer">
         <span className="brand">Magic bands</span>
         <p>{t('footer')}</p>
+        <ContactLink />
         <a href="/#catalog">{t('collection')}</a>
       </footer>
     </>

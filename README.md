@@ -140,3 +140,10 @@ Authentication now runs entirely in NestJS + PostgreSQL. Start local services wi
 `pnpm db:up`, apply migrations and open `/account`. Verification/reset messages are
 captured by [Mailpit](http://localhost:8025). See [authentication setup](docs/authentication.md)
 for session security, role bootstrap, production SMTP configuration and deferred Firebase migration.
+
+## Administration
+
+Open `/admin` with an admin or superadmin account. Superadmins manage staff roles,
+view role history and set the public contact email displayed in the store footer.
+See [administration setup and permissions](docs/administration.md). Catalog and order
+editing follow their respective roadmap stages.

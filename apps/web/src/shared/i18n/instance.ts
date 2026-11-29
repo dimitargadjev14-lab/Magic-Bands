@@ -9,7 +9,7 @@ export function createLanguageInstance(locale: Locale) {
     supportedLngs: ['bg', 'en'],
     fallbackLng: 'bg',
     resources: createResources(),
-    ns: ['common', 'catalog', 'auth'],
+    ns: ['common', 'catalog', 'auth', 'admin'],
     defaultNS: 'common',
     initAsync: false,
     interpolation: { escapeValue: false },

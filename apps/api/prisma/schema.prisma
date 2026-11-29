@@ -68,3 +68,8 @@ model AuthChallenge {
   customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
   @@unique([customerId, kind])
 }
+
+model StoreSettings {
+  id Int @id @default(1)
+  contactEmail String?
+}

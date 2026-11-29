@@ -1,3 +1,4 @@
+import { AdministrationModule } from './modules/administration/administration.module';
 import { APP_GUARD } from '@nestjs/core';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { IdentityModule } from './modules/identity/identity.module';
@@ -9,7 +10,12 @@ import { ListProductsService } from './modules/catalog/application/list-products
 import { PrismaCatalogStore } from './modules/catalog/infrastructure/prisma-catalog.store';
 
 @Module({
-  imports: [DatabaseModule, IdentityModule, ThrottlerModule.forRoot([{ ttl: 60000, limit: 120 }])],
+  imports: [
+    AdministrationModule,
+    DatabaseModule,
+    IdentityModule,
+    ThrottlerModule.forRoot([{ ttl: 60000, limit: 120 }]),
+  ],
   controllers: [CatalogController],
   providers: [
     { provide: APP_GUARD, useClass: ThrottlerGuard },

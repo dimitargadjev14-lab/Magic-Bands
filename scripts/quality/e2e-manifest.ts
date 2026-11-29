@@ -10,6 +10,8 @@ export const foundationScenarios = [
   'storefront-states',
   'auth-lifecycle',
   'auth-language-recovery',
+  'admin-roles',
+  'admin-settings',
 ];
 export function manifestErrors(specs: string): string[] {
   return foundationScenarios
