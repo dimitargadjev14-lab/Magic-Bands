@@ -1,0 +1,212 @@
+.catalog-section {
+  padding-block: 64px;
+  scroll-margin-top: 10px;
+}
+.catalog-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 32px;
+}
+.catalog-heading h2 {
+  font-size: clamp(32px, 4vw, 48px);
+  margin: 8px 0 0;
+}
+.catalog-heading .eyebrow {
+  color: var(--primary);
+}
+.search {
+  display: grid;
+  gap: 6px;
+  width: min(100%, 340px);
+  flex-shrink: 0;
+  font-size: 14px;
+}
+.products {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+.product-card {
+  min-width: 0;
+}
+.product-art {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #e9e0eb;
+}
+.product-art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/artwork/bracelet.svg') center / cover;
+  transition: transform 300ms ease;
+}
+.product-card:hover .product-art::before {
+  transform: scale(1.04);
+}
+.image-label {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  text-align: center;
+  font-size: 12px;
+  color: #493650;
+  background: #ffffffdf;
+  padding: 4px 8px;
+}
+.product-meta {
+  padding-top: 16px;
+}
+.product-meta .eyebrow {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.product-meta h3 {
+  font-size: 18px;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+}
+.product-price {
+  font-size: 16px;
+  font-weight: 700;
+}
+.catalog-state {
+  padding: 36px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  margin-bottom: 24px;
+  border-radius: 6px;
+}
+.catalog-state[role='alert'] {
+  border-left: 4px solid var(--primary);
+}
+.notice {
+  margin: 32px 0 0;
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+.story {
+  background: var(--muted);
+  border-block: 1px solid var(--border);
+}
+.story-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  padding-block: 64px;
+  align-items: center;
+}
+.story h2 {
+  font-size: clamp(32px, 4vw, 48px);
+  margin: 0;
+}
+.story p {
+  max-width: 520px;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 18px;
+}
+.site-footer {
+  padding-block: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.site-footer p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+.site-footer a {
+  font-size: 14px;
+  padding-block: 12px;
+}
+@media (max-width: 900px) {
+  .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hero h1 {
+    max-width: 550px;
+  }
+}
+@media (max-width: 600px) {
+  .header-content {
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    padding-block: 12px;
+  }
+  .brand {
+    font-size: 22px;
+  }
+  .site-nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    border-top: 1px solid var(--border);
+    gap: 32px;
+  }
+  .hero-content {
+    min-height: 520px;
+    padding-block: 56px;
+  }
+  .hero::after {
+    background: linear-gradient(90deg, #211a24ef, #211a2499);
+  }
+  .hero h1 {
+    font-size: clamp(44px, 11vw, 64px);
+  }
+  .hero-description {
+    font-size: 16px;
+  }
+  .craft-strip .container {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 24px;
+    text-align: center;
+  }
+  .catalog-section {
+    padding-block: 40px;
+  }
+  .catalog-heading {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+  .search {
+    width: 100%;
+  }
+  .products {
+    gap: 24px 16px;
+  }
+  .product-meta h3 {
+    font-size: 16px;
+  }
+  .image-label {
+    font-size: 12px;
+    left: 6px;
+    right: 6px;
+    bottom: 6px;
+  }
+  .story-content {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-block: 40px;
+  }
+  .site-footer {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 360px) {
+  .products {
+    grid-template-columns: 1fr;
+  }
+}

@@ -31,6 +31,15 @@ test('loads through repository, filters and recovers from empty results', async 
   expect(screen.getByRole('status')).toHaveTextContent('Зареждане');
   expect(await screen.findByRole('heading', { name: product.name })).toBeInTheDocument();
   expect(list).toHaveBeenCalledWith(expect.any(AbortSignal));
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Цвят за всеки ден.');
+  expect(screen.getByRole('link', { name: 'Разгледай колекцията' })).toHaveAttribute(
+    'href',
+    '#catalog',
+  );
+  expect(screen.getByText('Илюстрация · снимка предстои')).toBeInTheDocument();
+  expect(
+    screen.getByRole('heading', { name: 'Малки детайли. Твое настроение.' }),
+  ).toBeInTheDocument();
   expect(screen.getByText(/1,20/)).toBeInTheDocument();
   fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'несъществуваща' } });
   expect(screen.getByRole('status')).toHaveTextContent('Няма намерени');

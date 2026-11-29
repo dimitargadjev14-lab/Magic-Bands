@@ -7,13 +7,31 @@ export function SiteShell({ children }: { children: ReactNode }) {
   const { t } = useLanguage();
   return (
     <>
-      <header>
-        <a href="/">Magic bands</a>
-        <span>{t('tagline')}</span>
-        <LanguageSwitcher />
+      <a className="skip-link" href="#main-content">
+        {t('skip')}
+      </a>
+      <p className="announcement">{t('tagline')}</p>
+      <header className="site-header">
+        <div className="container header-content">
+          <a className="brand" href="/" aria-label="Magic bands">
+            <span className="brand-mark" aria-hidden="true">
+              ✳
+            </span>
+            Magic bands
+          </a>
+          <nav className="site-nav" aria-label={t('navigation')}>
+            <a href="/#catalog">{t('collection')}</a>
+            <a href="/#story">{t('story')}</a>
+          </nav>
+          <LanguageSwitcher />
+        </div>
       </header>
       {children}
-      <footer>{t('footer')}</footer>
+      <footer className="container site-footer">
+        <span className="brand">Magic bands</span>
+        <p>{t('footer')}</p>
+        <a href="/#catalog">{t('collection')}</a>
+      </footer>
     </>
   );
 }

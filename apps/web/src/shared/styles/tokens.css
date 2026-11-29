@@ -1,0 +1,17 @@
+/* Adapted from Frontkit / Ember. See licenses/frontkit-MIT.txt. */
+:root {
+  color-scheme: light;
+  --background: oklch(0.982 0.008 80);
+  --foreground: oklch(0.2 0.02 50);
+  --card: #fff;
+  --primary: oklch(0.45 0.23 30);
+  --primary-foreground: oklch(0.98 0.005 60);
+  --muted: oklch(0.96 0.008 80);
+  --muted-foreground: oklch(0.45 0.03 50);
+  --border: oklch(0.92 0.008 80);
+  --ring: var(--primary);
+  --radius: 1rem;
+  --font-sans: Arial, Helvetica, sans-serif;
+  --page-width: 1280px;
+  --gutter: clamp(20px, 4vw, 56px);
+}

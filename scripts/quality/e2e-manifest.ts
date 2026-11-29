@@ -6,6 +6,8 @@ export const foundationScenarios = [
   'language-switch',
   'language-persistence',
   'language-fallback',
+  'storefront-navigation',
+  'storefront-states',
 ];
 export function manifestErrors(specs: string): string[] {
   return foundationScenarios
