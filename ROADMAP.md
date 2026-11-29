@@ -1,0 +1,297 @@
+# Magic Bands — roadmap за пълния e-commerce рефакторинг
+
+Дата: 2026-11-29. Статус: планиране; новото приложение още не е реализирано.
+
+Този файл е работният списък за проекта. Отбелязваме задача като завършена само
+след реализация и съответната проверка. Покритието и CI правилата по-долу са
+изисквания за реализация, а не твърдение, че текущият HTML прототип ги изпълнява.
+
+## 1. Приети решения и обхват
+
+- [x] Next.js + React + TypeScript за магазина и администрацията.
+- [x] NestJS + REST API за бизнес логиката.
+- [x] PostgreSQL + Prisma за данните и миграциите.
+- [x] Feature-based организация, малки файлове, повторно използваеми компоненти и DRY.
+- [x] Frontend state management; без API заявки директно от компоненти.
+- [x] 100% unit coverage: statements, branches, functions и lines на новия изпълним код.
+- [x] Playwright E2E за целия workflow, включително грешки и възстановяване.
+- [x] Първа версия: само наложен платеж (COD).
+- [x] Stripe и API интеграцията с Еконт са отложени за след първата версия.
+- [ ] Уточняване на географския обхват, цената и начина на доставка преди checkout.
+- [ ] Уточняване на готови наличности срещу изработка по поръчка и срокове.
+- [ ] Потвърждаване на реалните Firebase данни, правила и използвани клиентски профили.
+- [ ] Избор на хостинг, object storage и доставчик за транзакционни имейли.
+
+Начална посока за идентичността: запазване на Firebase Auth, валидирано от NestJS,
+с приложни роли в PostgreSQL. Firestore се заменя като източник на търговските данни.
+Окончателният план за профилите се определя след инвентаризацията им.
+
+## 2. Git workflow
+
+- [x] Проверено чисто локално хранилище и актуален `origin/main`.
+- [x] Създаден локален `dev` от `a8a5d34e56cd9cf5e51f75db60c8f468ca61b8da`.
+- [x] Публикуван `dev` в GitHub.
+- [x] Създаден отделен `codex/refactor-roadmap` от `dev` за този документ.
+- [ ] Настройване на branch protection/rulesets и задължителните CI проверки след основата.
+- [ ] Финален release PR от `dev` към `main` след изпълнение на release checklist-а.
+
+Правила:
+
+1. `main` запазва текущия магазин до завършване на рефакторинга.
+2. `dev` е интеграционният бранч за новото приложение.
+3. Всяка функционалност, поправка и инфраструктурна промяна започва от актуален
+   `dev` в собствен `codex/<feature-name>` бранч.
+4. Feature бранчовете се мърджват в `dev`; целта на feature PR е `dev`.
+5. След въвеждане на CI мърджовете минават през PR с всички задължителни проверки.
+6. Roadmap задачите и тестовете се обновяват в същия feature бранч.
+7. Преминаването към `main` е нормален release merge със запазена история,
+   без force push или изтриване на историята.
+8. Production deployment остава отделен от feature/staging deployment.
+
+## 3. Какво взаимстваме от LevelUpMethod
+
+Прегледана локална версия: `15f311d0ded67929e74fcaa4c7c5a7e5b7c98ac8`.
+Източник: `/Users/lyubomirgadzhev/workspace/LevelUpMethod`.
+
+| Източник | Подход за Magic Bands |
+| --- | --- |
+| `packages/eslint-config/base.mjs` | Strict TypeScript, type imports, без explicit any и необработени promises; complexity 15, max-depth 4, max-params 5. |
+| `packages/eslint-config/frontend.mjs` | Забрана на HTTP от UI; разширяване до всички UI и server route файлове. |
+| `packages/eslint-config/backend.mjs` | Controllers не импортират Prisma или infrastructure. |
+| `scripts/quality/validate-architecture.mjs` | Граници между features и слоеве; domain без NestJS/Prisma; публични feature exports. |
+| `scripts/quality/validate-file-size.mjs` | Проверими лимити за размер според ролята на файла. |
+| `.prettierrc.json` | printWidth 100, singleQuote, trailingComma all. |
+| `apps/patient-app/src/features/commerce/` | Facade hooks → query/mutation state → repository → API client. |
+| `apps/patient-app/jest.config.cjs`, `apps/api/jest.config.cjs` | Jest и четири coverage прага от 100%; разширен обхват тук. |
+| `apps/admin-app/jest.config.cjs` | jsdom и UI component tests. |
+| `playwright.config.ts` | Реален build, desktop/mobile сценарии, trace при неуспех. |
+| `.github/workflows/ci.yml`, `package.json` | Отделни lint, typecheck, quality и test стъпки; добавяне на задължителни coverage/E2E gates. |
+
+Важна разлика: LevelUpMethod изключва част от UI файловете и backend entry/module/DTO
+файловете от coverage, а разгледаният CI пуска unit tests без пълния coverage/E2E gate.
+Тези ограничения не се пренасят. Не копираме Expo/mobile или специфичните му бизнес
+скриптове. Адаптираме правилата към Next.js и двата Magic Bands интерфейса.
+
+## 4. Архитектура и state management
+
+```text
+apps/
+  web/
+    app/                         тънки маршрути и layout-и
+    src/features/<feature>/
+      components/                презентационни компоненти
+      screens/                   композиция на feature екрана
+      hooks/                     facade към state и actions
+      store/                     Zustand: локален приложен state
+      queries/                   TanStack Query: server state и mutations
+      api/                       repositories
+      index.ts                   публичен feature интерфейс
+    src/shared/                  конкретни споделени UI и инфраструктурни модули
+  api/src/modules/<feature>/
+    api/                         controllers и DTO
+    application/                 use cases и store/repository interfaces
+    domain/                      бизнес правила
+    infrastructure/              Prisma stores и външни adapters
+packages/
+  contracts/                     споделени API договори и validation schemas
+  api-client/                    един HTTP transport
+  ui/                            използваеми от магазина и админа компоненти
+  eslint-config/
+  typescript-config/
+e2e/                             Playwright workflow тестове и fixtures
+scripts/quality/                 architecture, size и E2E manifest проверки
+infra/                           локална инфраструктура и deployment настройки
+```
+
+### Frontend
+
+- [ ] Zustand stores за количка, конфигуратор и споделено UI състояние.
+- [ ] TanStack Query за server state: cache, loading/error, invalidation и mutations.
+- [ ] Компонентите използват facade hooks/selectors/actions; не извикват repositories,
+  API client, `fetch`, Axios, Firestore или backend директно.
+- [ ] HTTP е само в API transport слоя, достъпен през feature repositories.
+- [ ] Zustand stores не правят HTTP; facade координира local state и query/mutation слоя.
+- [ ] Server state не се дублира в Zustand. Локален `useState` е позволен за
+  краткотрайни полета и визуално поведение, без втори източник на бизнес данни.
+- [ ] SSR/SEO зареждането използва отделен feature loader и request-scoped QueryClient
+  за prefetch/hydration; route/component файловете не правят директни заявки.
+- [ ] Няма глобален server singleton store с клиентски данни между SSR заявки.
+- [ ] Изчистване на потребителски caches при logout/смяна на профил; без локално
+  запазване на администраторски списъци с лични данни.
+- [ ] Проверки за imports, включително aliases и относителни paths, забраняват
+  заобикаляне на слоевете; negative fixtures доказват, че забраните работят.
+
+### Backend
+
+- [ ] Controller → application use case → store interface → Prisma implementation.
+- [ ] Backend store означава persistence abstraction, а не глобален in-memory frontend store.
+- [ ] PostgreSQL е източникът на истина; бизнес state преходите се валидират в domain/application.
+- [ ] Цени, наличности, права и статуси се проверяват на сървъра.
+- [ ] Транзакции и ограничения в базата защитават конкурентни поръчки.
+- [ ] Един ясно определен use case на service; domain не зависи от NestJS/Prisma.
+- [ ] Споделяме договори и чисти функции; не изнасяме database модели към frontend.
+
+### Размер и DRY
+
+| Роля | Максимум редове |
+| --- | ---: |
+| Route / screen | 250 |
+| UI component | 200 |
+| Facade hook / Zustand store / query | 180 |
+| Frontend repository | 220 |
+| Controller | 180 |
+| Application service | 220 |
+| Store interface | 150 |
+| Infrastructure store | 280 |
+| Mapper | 180 |
+| DTO | 250 |
+| Test / E2E spec | 500 |
+| Друг ръчно написан source файл | 250 |
+
+- [ ] Автоматична проверка на лимитите върху форматирани файлове, включително shared code.
+- [ ] DRY за повтарящи се бизнес правила, форматиране и UI; конкретно именувани модули.
+- [ ] Feature dependencies само през публичните interfaces; без циклични зависимости.
+- [ ] Без безразборни `utils.ts`, `helpers.ts` и многофункционални services.
+- [ ] Generated code се отличава от ръчно написания и не се редактира ръчно.
+
+## 5. Тестова политика и Definition of Done
+
+- [ ] Jest unit tests за web, api и всички споделени изпълними packages.
+- [ ] React Testing Library + jsdom за компоненти, hooks, взаимодействия и accessibility states.
+- [ ] Unit coverage 100% за statements, branches, functions и lines във всеки package,
+  с проверка по файл; откриват се и source файлове, които никой тест не импортира.
+- [ ] В обхвата са компоненти, stores, queries, repositories, controllers, validation,
+  guards, adapters, runtime wiring, server loaders и собствените quality scripts.
+- [ ] Извън coverage са само тестовете/fixtures, генериран или vendor код,
+  декларации без runtime код и статични assets. Без изключване на ръчно написана
+  логика, `istanbul ignore` или стесняване на glob-овете за достигане на процента.
+- [ ] Старият `index.html` е отделно обозначен legacy артефакт по време на миграцията;
+  не влиза в новото приложение и се премахва от production build преди release.
+- [ ] Integration tests с изолирана PostgreSQL база за миграции, constraints,
+  транзакции, конкуренция и persistence; те допълват unit coverage.
+- [ ] Playwright срещу реалните web + API + PostgreSQL, не само mocked API.
+- [ ] Firebase Auth Emulator/изолирана тестова идентичност, тестов mail sink и storage;
+  без production клиенти, имейли, данни и реални куриерски операции.
+- [ ] Детерминирани seed/reset fixtures; независими тестове без споделени случайни данни.
+- [ ] Desktop и mobile Chromium, плюс критичните покупки в Firefox и WebKit.
+- [ ] E2E manifest свързва всеки workflow с конкретни test IDs и проверява липсващи сценарии.
+- [ ] Тестове за грешки, права и възстановяване, а не само happy path и snapshots.
+- [ ] CI на PR към `dev`/`main` и push към `dev`: format, lint, typecheck,
+  architecture, file-size, unit coverage, integration, build и Playwright.
+- [ ] Coverage reports, E2E traces и screenshots се пазят като CI artifacts.
+- [ ] Няма тихо пропуснати тестове; повторенията не прикриват нестабилни критични сценарии.
+
+Feature е готов само когато има приемателни критерии, реализация, всички приложими
+проверки са зелени и roadmap-ът е актуализиран. 100% coverage е минимална техническа
+граница; смислените assertions и E2E сценарии проверяват бизнес поведението.
+
+## 6. Етапи на изпълнение
+
+### P0 — основа и quality gates (`codex/project-foundation`)
+
+- [ ] pnpm workspace + Turborepo, Next.js, NestJS, strict TypeScript и lockfile.
+- [ ] Локална PostgreSQL среда, `.env.example`, safe seeds и документация за старт.
+- [ ] Адаптирани lint/format/architecture/file-size правила от LevelUpMethod.
+- [ ] Jest, UI test setup, coverage gates и Playwright инфраструктура.
+- [ ] Първи реален вертикален smoke scenario: web → facade/query → API → database.
+- [ ] CI и branch protection; проверка, че дефектни fixtures действително провалят gates.
+- [ ] Разделени development, test, staging и production конфигурации.
+
+### P1 — данни, идентичност и права (`codex/data-auth`)
+
+- [ ] Prisma модел и миграции: products, variants, media, customers, roles, inventory,
+  orders, order items, payments, shipments, order events и audit log.
+- [ ] UUID идентификатори и уникален публичен номер на поръчка.
+- [ ] Парични стойности в цели центове + валута; order item snapshots.
+- [ ] Firebase token verification, клиентски профили и роли customer/operator/admin.
+- [ ] Login/register/verification/reset-password/logout workflows.
+- [ ] Guest checkout identity и защитено свързване на покупки с профил.
+- [ ] Забрана за достъп до чужда поръчка; rate limits и server validation.
+
+### P2 — каталог и админ продукти (`codex/catalog`)
+
+- [ ] Начална страница, категории, търсене/филтри и индивидуални продуктови страници.
+- [ ] Варианти по размер/цвят, SKU, цени и готова/изработка по поръчка наличност.
+- [ ] Админ CRUD, архивиране вместо разрушаване на историята на продадени продукти.
+- [ ] Object storage uploads с ограничения за тип/размер и оптимизирани изображения.
+- [ ] Store/query слой за каталога; empty/loading/error/retry UI.
+- [ ] SEO metadata, canonical URLs и структурирани продуктови данни.
+
+### P3 — конфигуратор и количка (`codex/customizer-cart`)
+
+- [ ] 20/40 ластика и позволени цветове, със сървърни правила за ценообразуване.
+- [ ] Съхраняване на избраната конфигурация като структурирани данни.
+- [ ] Zustand cart, quantities, remove/update и безопасно възстановяване след refresh.
+- [ ] Сървърно преизчисляване при checkout; уведомяване за променени цени/наличности.
+- [ ] Валидация на изтрит/архивиран продукт, невалиден вариант и подправена цена.
+
+### P4 — checkout и наложен платеж (`codex/checkout-cod`)
+
+- [ ] Guest и authenticated checkout с имена, телефон, имейл и данни за доставка.
+- [ ] Ръчно обслужвана доставка: конфигурируема зона и тарифа, видими преди потвърждение.
+- [ ] Без зависимост от Еконт API; при доставка до офис данните се проверяват ръчно
+  от оператор, без да представяме статичния списък като актуална API номенклатура.
+- [ ] Отделни суми за артикули, доставка и крайно дължимо; само `cash_on_delivery`.
+- [ ] Server-side checkout, idempotency key и транзакционно резервиране на наличност.
+- [ ] Освобождаване на резервации при отказ/изтичане; ясна политика за сроковете.
+- [ ] Отделни order/payment/shipment статуси и проверени допустими преходи.
+- [ ] COD се отбелязва като платен само след потвърдено получаване на парите,
+  с audit trail; доставена поръчка не означава автоматично отчетено плащане.
+- [ ] Confirmation страница и автоматични имейли чрез надежден outbox/retry механизъм.
+
+### P5 — обработка на поръчки и профил (`codex/order-management`)
+
+- [ ] Админ списък, филтри, детайл и история на поръчката.
+- [ ] Потвърждаване, подготовка/изработка, изпращане, доставка, отказ и връщане.
+- [ ] Ръчно въвеждане на куриер/товарителница и проследяване до бъдещата интеграция.
+- [ ] Ръчно отчитане на COD получени суми и възстановявания с права и audit log.
+- [ ] Клиентски профил с история и детайл на собствените поръчки.
+- [ ] Защитен достъп за гост до поръчката; номерът ѝ сам по себе си не е авторизация.
+- [ ] Известия при промяна на статус, без дублиране при повторни опити.
+
+### P6 — миграция и release (`codex/release-readiness`)
+
+- [ ] Експорт и архив на Firestore, профилите и данните само в localStorage/IndexedDB.
+- [ ] Повторяем dry-run importer с legacy IDs, deduplication и отчет за несъответствия.
+- [ ] Запазване на оригиналните текстови legacy order items; без измислени варианти.
+- [ ] Миграция на base64 изображенията към object storage.
+- [ ] Съпоставка на брой записи, суми, статуси, изображения и права след импорта.
+- [ ] Accessibility, mobile UI, performance, sitemap и error pages.
+- [ ] Финални условия, поверителност, доставка и връщане според реалния търговски процес.
+- [ ] Мониторинг, redaction на лични данни в logs, backup и проверен restore.
+- [ ] Пълна E2E матрица и 100% unit coverage на release версията.
+- [ ] Staging приемане на цялата покупка и обработка от администратор.
+- [ ] Cutover план: кратко спиране на legacy записите и финален delta import.
+- [ ] Rollback план, който запазва поръчките, приети след превключването.
+- [ ] Release PR `dev` → `main`, deployment и production smoke проверка.
+
+## 7. Задължителна Playwright workflow матрица
+
+- [ ] Гост: каталог → филтри → продукт → вариант → количка → COD checkout → потвърждение.
+- [ ] Персонализация: размер/цветове → цена → количка → order item snapshot.
+- [ ] Профил: регистрация → потвърждение → вход → поръчка → история → изход.
+- [ ] Възстановяване на парола и изтекла сесия по време на checkout.
+- [ ] Админ: продукт → снимка → цена/наличност → публичен каталог → архивиране.
+- [ ] Админ: нова поръчка → потвърждение → изпращане → доставка → COD отчет.
+- [ ] Отказ/връщане → коректни наличности, статуси и история.
+- [ ] Невалиден телефон/адрес, липсващи полета и неподдържана зона.
+- [ ] Подправена клиентска цена/количество; сървърът отхвърля или пресмята правилно.
+- [ ] Двама клиенти купуват последна бройка; няма overselling.
+- [ ] Двойно изпращане и retry след загубен response; една поръчка и един комплект известия.
+- [ ] Refresh/back navigation и прекъсната мрежа; възстановяване без загуба на изборите.
+- [ ] Промяна на цена, изчерпване или архивиране след добавяне в количката.
+- [ ] Неоторизиран admin достъп и опит за чужда поръчка през UI и API.
+- [ ] Смяна на профил/logout изчиства потребителските данни и caches.
+- [ ] Грешка в API/имейл услугата: коректно състояние и контролиран retry.
+- [ ] Keyboard navigation, focus management и desktop/mobile checkout.
+
+## 8. След първата версия — отделни feature бранчове
+
+- [ ] `codex/econt-integration`: номенклатури с реални кодове, тарифи, товарителници,
+  tracking, откази/retry, sandbox tests и съпоставка на наложени платежи.
+- [ ] `codex/stripe-payments`: payment provider adapter, signed webhooks,
+  idempotency, изтекли сесии, възстановявания и sandbox E2E; COD остава наличен.
+- [ ] Купони и комплекти с изцяло сървърни правила и тестове.
+- [ ] Любими продукти, ревюта и разширени справки според реалната нужда.
+
+Първият implementation бранч след този roadmap е `codex/project-foundation`.
