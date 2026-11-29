@@ -64,6 +64,7 @@ test('@checkout-cod guest reviews Econt COD totals, switches language, submits, 
   await expect(page.getByText(/ТЕСТОВ РЕЖИМ/)).toBeVisible();
   await page.getByRole('button', { name: 'Превключи на English' }).click();
   await expect(page.getByLabel('Full name')).toHaveValue('Checkout Test');
+  await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({ path: info.outputPath('checkout-review.png'), fullPage: true });
   const response = page.waitForResponse((r) => r.url().endsWith('/checkout/orders'));
   await page.getByRole('button', { name: 'Place order with obligation to pay' }).click();

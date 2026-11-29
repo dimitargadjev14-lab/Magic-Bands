@@ -1,4 +1,5 @@
 'use client';
+import { Toast } from '../../../shared/feedback/toast';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@magic/ui';
 import { useStoreSettings } from '../hooks/use-store-settings';
@@ -18,8 +19,8 @@ export function SettingsScreen() {
   return (
     <>
       <SettingsEditor initial={query.data} pending={save.isPending} save={save.mutate} />
-      {save.isError && <p role="alert">{t('saveError')}</p>}
-      {save.isSuccess && <p role="status">{t('saved')}</p>}
+      {save.isError && <Toast error>{t('saveError')}</Toast>}
+      {save.isSuccess && <Toast>{t('saved')}</Toast>}
     </>
   );
 }

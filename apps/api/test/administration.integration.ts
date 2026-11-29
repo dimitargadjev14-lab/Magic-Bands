@@ -66,6 +66,44 @@ void test('administration HTTP permissions, bounded accounts, audited role chang
         'Content-Type': 'application/json',
       });
       const ownerHeaders = headers(owner.token);
+      for (const kind of ['accounts', 'audit', 'products']) {
+        assert.equal((await fetch(base + '/admin/grid/' + kind)).status, 401);
+        assert.equal(
+          (await fetch(base + '/admin/grid/' + kind, { headers: headers(String(1).repeat(64)) }))
+            .status,
+          403,
+        );
+      }
+      assert.equal(
+        (await fetch(base + '/admin/grid/accounts', { headers: headers(staff.token) })).status,
+        403,
+      );
+      assert.equal(
+        (await fetch(base + '/admin/grid/audit', { headers: headers(staff.token) })).status,
+        403,
+      );
+      const gridUrl = base + '/admin/grid/accounts?search=search&size=10&direction=desc';
+      const firstPage = await (await fetch(gridUrl, { headers: ownerHeaders })).json();
+      const secondPage = await (await fetch(gridUrl + '&page=2', { headers: ownerHeaders })).json();
+      assert.equal(firstPage.total, 21);
+      assert.equal(firstPage.items.length, 10);
+      assert.equal(secondPage.items.length, 10);
+      assert.equal(
+        new Set([...firstPage.items, ...secondPage.items].map((row: { id: string }) => row.id))
+          .size,
+        20,
+      );
+      assert.ok(firstPage.items[0].email > firstPage.items[9].email);
+      assert.equal('passwordHash' in firstPage.items[0], false);
+      const rolePage = await (
+        await fetch(base + '/admin/grid/accounts?filter=superadmin', { headers: ownerHeaders })
+      ).json();
+      assert.equal(rolePage.total, 1);
+      assert.equal(
+        (await fetch(base + '/admin/grid/accounts?size=1000', { headers: ownerHeaders })).status,
+        400,
+      );
+
       assert.equal((await fetch(base + '/admin/overview')).status, 401);
       for (const [i, user] of identities.entries()) {
         assert.equal(

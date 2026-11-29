@@ -1,5 +1,6 @@
+import { useDataGrid } from '../../../shared/data-grid/use-data-grid';
 import { useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { ManagedProduct, ProductInput } from '@magic/contracts';
 import { createProductClient } from '../../../shared/api/product-client';
 import { createProductsRepository } from '../api/products.repository';
@@ -8,13 +9,9 @@ export function useProducts() {
   const [repository] = useState(() => createProductsRepository(createProductClient()));
   const client = useQueryClient();
   const [editing, setEditing] = useState<ManagedProduct | 'new' | null>(null);
-  const [search, setSearch] = useState('');
   const [archiveTarget, setArchiveTarget] = useState<ManagedProduct | null>(null);
-  const query = useQuery({
-    queryKey: ['admin', 'products'],
-    queryFn: ({ signal }) => repository.list(signal),
-    retry: false,
-  });
+  const grid = useDataGrid('products');
+  const query = grid.query;
   const refresh = async () => {
     await Promise.all([
       client.invalidateQueries({ queryKey: ['admin'] }),
@@ -56,16 +53,11 @@ export function useProducts() {
     query,
     editing,
     edit,
-    search,
-    setSearch,
+    grid,
     save,
     archive,
     archiveTarget,
     setArchiveTarget,
-    products: (query.data ?? []).filter((p) =>
-      (p.names.bg + ' ' + p.names.en + ' ' + p.variants.map((v) => v.sku).join(' '))
-        .toLowerCase()
-        .includes(search.trim().toLowerCase()),
-    ),
+    products: query.data?.items ?? [],
   };
 }

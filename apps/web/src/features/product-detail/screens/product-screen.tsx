@@ -3,7 +3,7 @@ import { AddToCart } from '../../cart';
 import type { ManagedProduct } from '@magic/contracts';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '../../../shared/i18n/use-language';
-import { mediaUrl } from '../../../shared/media/media-url';
+import { ProductGallery } from '../components/product-gallery';
 import { useProduct } from '../hooks/use-product';
 import { productStructuredData } from '../product-metadata';
 export function ProductScreen({ initial }: { initial: ManagedProduct }) {
@@ -27,23 +27,7 @@ export function ProductScreen({ initial }: { initial: ManagedProduct }) {
         dangerouslySetInnerHTML={{ __html: productStructuredData(product, locale) }}
       />
       <div className="product-detail-grid">
-        <div>
-          {product.images.length === 0 && (
-            <div className="product-art">
-              <span className="image-label">{t('noPhoto')}</span>
-            </div>
-          )}
-          {product.images.map((id) => (
-            <img
-              key={id}
-              className="product-detail-photo"
-              src={mediaUrl(id)}
-              alt={product.names[locale]}
-              width={800}
-              height={800}
-            />
-          ))}
-        </div>
+        <ProductGallery key={product.id} images={product.images} name={product.names[locale]} />
         <section>
           <p className="eyebrow">{product.category[locale]}</p>
           <h1>{product.names[locale]}</h1>

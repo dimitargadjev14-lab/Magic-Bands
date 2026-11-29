@@ -98,3 +98,29 @@ test('category filters use stable keys across language changes and real images l
   fireEvent.change(screen.getByLabelText('Category'), { target: { value: '' } });
   expect(screen.getByRole('heading', { name: 'Друг' })).toBeInTheDocument();
 });
+
+test('catalog sorts the whole collection, paginates and resets page when filters change', async () => {
+  setup(
+    jest.fn().mockResolvedValue(
+      Array.from({ length: 13 }, (_, index) => ({
+        ...product,
+        id: String(index),
+        name: `Bracelet ${String(index).padStart(2, '0')}`,
+        priceCents: index * 100,
+      })),
+    ),
+  );
+  await screen.findByRole('heading', { name: 'Bracelet 00' });
+  expect(screen.queryByRole('heading', { name: 'Bracelet 12' })).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'Следваща' }));
+  expect(screen.getByRole('heading', { name: 'Bracelet 12' })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Предишна' }));
+  fireEvent.change(screen.getByLabelText('Подредба'), { target: { value: 'priceDesc' } });
+  expect(screen.getAllByRole('heading', { level: 3 })[0]).toHaveTextContent('Bracelet 12');
+  fireEvent.change(screen.getByLabelText('Подредба'), { target: { value: 'priceAsc' } });
+  expect(screen.getAllByRole('heading', { level: 3 })[0]).toHaveTextContent('Bracelet 00');
+  fireEvent.click(screen.getByRole('button', { name: 'Следваща' }));
+  fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'Bracelet 00' } });
+  expect(screen.getByText('Страница 1')).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Bracelet 00' })).toBeInTheDocument();
+});

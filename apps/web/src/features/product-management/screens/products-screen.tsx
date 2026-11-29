@@ -1,13 +1,15 @@
 'use client';
+import { Toast } from '../../../shared/feedback/toast';
 import type { ManagedProduct } from '@magic/contracts';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '../../../shared/i18n/use-language';
+import { ProductGrid } from '../components/product-grid';
 import { useProducts } from '../hooks/use-products';
 import { ProductEditor } from '../components/product-editor';
 export function ProductsScreen() {
   const { t } = useTranslation('products');
-  const { locale } = useLanguage();
   const state = useProducts();
+  const { locale } = useLanguage();
   return (
     <>
       {state.editing ? (
@@ -21,35 +23,7 @@ export function ProductsScreen() {
       ) : (
         <>
           <button onClick={() => state.edit('new')}>{t('create')}</button>
-          <label className="search">
-            {t('search')}
-            <input
-              type="search"
-              value={state.search}
-              onChange={(e) => state.setSearch(e.target.value)}
-            />
-          </label>
-          {state.query.isPending && <p role="status">{t('loading')}</p>}
-          {state.query.isError && (
-            <div role="alert">
-              {t('loadError')}
-              <button onClick={() => void state.query.refetch()}>{t('retry')}</button>
-            </div>
-          )}
-          <p>{t('listHelp')}</p>
-          <div className="managed-products">
-            {state.products.map((product) => (
-              <article key={product.id}>
-                <h2>{product.names[locale]}</h2>
-                <p>{product.active ? t('published') : t('draft')}</p>
-                <p>{product.variants.map((v) => v.sku).join(', ')}</p>
-                <button onClick={() => state.edit(product)}>{t('edit')}</button>
-                {product.active && (
-                  <button onClick={() => state.setArchiveTarget(product)}>{t('archive')}</button>
-                )}
-              </article>
-            ))}
-          </div>
+          <ProductGrid state={state} />
           {state.archiveTarget && (
             <div role="group" aria-label={t('archiveConfirm')}>
               <p>
@@ -68,8 +42,8 @@ export function ProductsScreen() {
           )}
         </>
       )}
-      {(state.save.isError || state.archive.isError) && <p role="alert">{t('saveError')}</p>}
-      {(state.save.isSuccess || state.archive.isSuccess) && <p role="status">{t('saved')}</p>}
+      {(state.save.isError || state.archive.isError) && <Toast error>{t('saveError')}</Toast>}
+      {(state.save.isSuccess || state.archive.isSuccess) && <Toast>{t('saved')}</Toast>}
     </>
   );
 }

@@ -181,3 +181,19 @@ test('line caps quantity at 99 and shows invalid configuration without a mislead
   expect(remove).toHaveBeenCalled();
   expect(cartItemKey(item)).toContain(productId);
 });
+
+test('cart thumbnails use the server product snapshot and link to the matching product', () => {
+  const line = quoteLine(item, { ...managedProduct, images: [productId] });
+  render(
+    <LanguageProvider>
+      <CartLine line={line} observed={150} quantity={jest.fn()} remove={jest.fn()} />
+    </LanguageProvider>,
+  );
+  expect(screen.getByRole('img', { name: managedProduct.names.bg }).getAttribute('src')).toContain(
+    productId,
+  );
+  expect(screen.getByRole('link', { name: managedProduct.names.bg })).toHaveAttribute(
+    'href',
+    '/products/' + productId,
+  );
+});

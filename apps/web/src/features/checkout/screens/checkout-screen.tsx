@@ -1,4 +1,5 @@
 'use client';
+import { Toast } from '../../../shared/feedback/toast';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../auth';
 import { useCheckout } from '../hooks/use-checkout';
@@ -26,7 +27,7 @@ export function CheckoutFlow({ owner }: { owner: string }) {
       <CheckoutContent state={state} busy={busy} />
       {busy && <p role="status">{t('working')}</p>}
       {(state.quote.isError || state.place.isError || state.cancel.isError) && (
-        <p role="alert">{t('error')}</p>
+        <Toast error>{t('error')}</Toast>
       )}
     </>
   );

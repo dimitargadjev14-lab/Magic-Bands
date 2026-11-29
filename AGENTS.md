@@ -28,3 +28,8 @@
 - Authentication is native NestJS + PostgreSQL. Do not reintroduce Firebase SDKs.
   Firebase magic-bands is a future legacy export source only; migration strategy is deferred.
 - Auth tests use isolated PostgreSQL and local Mailpit. Never send test emails externally.
+
+- Frontkit P4.5 UI is implemented. Use shared Toast for action results; retain inline
+  validation, blocking recovery and persistent order warnings. Keep BG/EN messages.
+- Administrative lists use the shared DataGrid and server-side filtering, stable sorting
+  and pagination. Reuse these for P5 orders; never filter only a fetched page.

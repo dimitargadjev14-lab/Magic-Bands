@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../shared/i18n/use-language';
-import { matchesProduct } from '../product-label';
+import { productName, matchesProduct } from '../product-label';
 import { useQuery } from '@tanstack/react-query';
 import { useStore } from 'zustand';
 import { catalogQuery } from '../queries/catalog.query';
@@ -12,13 +12,28 @@ export function useCatalog() {
   const setSearch = useStore(store, (state) => state.setSearch);
   const category = useStore(store, (state) => state.category);
   const setCategory = useStore(store, (state) => state.setCategory);
+  const { page, sort, setPage, setSort } = useStore(store);
   const query = useQuery(catalogQuery(repository));
   const products = (query.data ?? []).filter(
     (product) =>
       matchesProduct(product, search, locale) && (!category || product.category?.bg === category),
   );
+  products.sort((a, b) =>
+    sort === 'name'
+      ? productName(a, locale).localeCompare(productName(b, locale), locale)
+      : sort === 'priceAsc'
+        ? a.priceCents - b.priceCents
+        : b.priceCents - a.priceCents,
+  );
+  const currentPage = Math.min(page, Math.max(1, Math.ceil(products.length / 12)));
   return {
-    products,
+    products: products.slice((currentPage - 1) * 12, currentPage * 12),
+    total: products.length,
+    page: currentPage,
+    sort,
+    setPage,
+    setSort,
+    heroImage: query.data?.find((product) => product.imageId)?.imageId,
     category,
     setCategory,
     categories: [

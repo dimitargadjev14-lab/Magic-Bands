@@ -48,6 +48,7 @@ export const quoteLineSchema = z.object({
   key: z.string(),
   item: cartItemSchema,
   names: z.object({ bg: z.string(), en: z.string() }),
+  imageId: z.string().uuid().nullable().optional(),
   variantNames: z.object({ bg: z.string(), en: z.string() }),
   unitCents: z.number().int().nonnegative(),
   available: z.number().int().nonnegative(),

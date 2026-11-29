@@ -54,41 +54,50 @@ function Recovery({ state, busy }: Props) {
 function Form({ state, busy }: Props) {
   const { t } = useTranslation('checkout');
   return (
-    <>
-      <CheckoutForm
-        fields={state.fields}
-        change={state.change}
-        cities={state.cities.data ?? []}
-        offices={state.offices.data ?? []}
-        disabled={!state.ready || busy}
-      />
-      {(state.cities.isError || state.offices.isError) && (
-        <p role="alert">
-          {t('shippingError')}{' '}
-          <button
-            onClick={() => {
-              void state.cities.refetch();
-              void state.offices.refetch();
-            }}
-          >
-            {t('retry')}
-          </button>
-        </p>
+    <div className="checkout-layout">
+      <section className="checkout-details">
+        <CheckoutForm
+          fields={state.fields}
+          change={state.change}
+          cities={state.cities.data ?? []}
+          offices={state.offices.data ?? []}
+          disabled={!state.ready || busy}
+        />
+        {(state.cities.isError || state.offices.isError) && (
+          <p role="alert">
+            {t('shippingError')}{' '}
+            <button
+              onClick={() => {
+                void state.cities.refetch();
+                void state.offices.refetch();
+              }}
+            >
+              {t('retry')}
+            </button>
+          </p>
+        )}
+        <button
+          disabled={!state.ready || !state.valid || busy || state.storageError}
+          onClick={state.review}
+        >
+          {t('review')}
+        </button>
+      </section>
+      {!state.reviewed && (
+        <aside className="order-summary">
+          <h2>{t('summary')}</h2>
+          <p>{t('common:shippingAtCheckout')}</p>
+          <p className="payment-note">{t('cod')}</p>
+        </aside>
       )}
-      <button
-        disabled={!state.ready || !state.valid || busy || state.storageError}
-        onClick={state.review}
-      >
-        {t('review')}
-      </button>
       {state.reviewed && (
-        <>
+        <aside className="checkout-review">
           <CheckoutSummary value={state.reviewed} />
           <button disabled={busy || state.storageError} onClick={() => state.place.mutate()}>
             {t('place')}
           </button>
-        </>
+        </aside>
       )}
-    </>
+    </div>
   );
 }
