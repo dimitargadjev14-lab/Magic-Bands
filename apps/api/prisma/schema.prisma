@@ -118,6 +118,9 @@ model ShopOrder {
   status String @default("pending")
   paymentStatus String @default("unpaid")
   shipmentStatus String @default("unprepared")
+  revision Int @default(0)
+  shipmentNumber String? @unique
+  tracking Json?
   createdAt DateTime @default(now())
   expiresAt DateTime
   @@index([status, expiresAt])
@@ -133,4 +136,15 @@ model OrderOutbox {
   sentAt DateTime?
   lease String?
   @@index([sentAt, availableAt])
+}
+
+model OrderAudit {
+  id String @id @db.Uuid
+  orderId String @db.Uuid
+  actorId String @db.Uuid
+  command Json
+  action String
+  note String
+  createdAt DateTime @default(now())
+  @@index([orderId, createdAt])
 }

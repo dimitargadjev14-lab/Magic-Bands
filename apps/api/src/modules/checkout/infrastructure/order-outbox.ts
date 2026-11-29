@@ -23,7 +23,19 @@ export async function claimMail(db: DatabaseService): Promise<MailJob | null> {
     id: row.id,
     lease,
     attempts: row.attempts + 1,
-    event: z.enum(['created', 'cancelled', 'expired']).parse(row.event),
+    event: z
+      .enum([
+        'created',
+        'pending',
+        'confirmed',
+        'preparing',
+        'shipped',
+        'delivered',
+        'returned',
+        'cancelled',
+        'expired',
+      ])
+      .parse(row.event),
     input: checkoutInputSchema.parse(order.input),
     receipt: orderReceipt(order),
   };

@@ -21,6 +21,7 @@ export const foundationScenarios = [
   'checkout-account',
   'checkout-race',
   'ui-grid',
+  'orders',
 ];
 export function manifestErrors(specs: string): string[] {
   return foundationScenarios

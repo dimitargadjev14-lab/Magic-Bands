@@ -63,3 +63,19 @@ test('HTTP, timeout, malformed JSON and invalid provider data return only a safe
   request.mockRejectedValueOnce(new Error('timeout with sensitive provider data'));
   await expect(client.calculate({}, z.object({}))).rejects.toThrow('SHIPPING_UNAVAILABLE');
 });
+
+test('explicit shipment creation sends create mode once and validates the shipment number', async () => {
+  const request = jest
+    .spyOn(globalThis, 'fetch')
+    .mockResolvedValue(new Response(JSON.stringify({ label: { shipmentNumber: '123456' } })));
+  const result = await new EcontClient(econtConfig({})).create(
+    { orderNumber: 'order-id' },
+    z.object({ label: z.object({ shipmentNumber: z.string() }) }),
+  );
+  expect(result.label.shipmentNumber).toBe('123456');
+  expect(request).toHaveBeenCalledTimes(1);
+  expect(request).toHaveBeenCalledWith(
+    expect.stringContaining('LabelService.createLabel'),
+    expect.objectContaining({ body: '{"label":{"orderNumber":"order-id"},"mode":"create"}' }),
+  );
+});

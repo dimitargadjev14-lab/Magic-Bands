@@ -31,6 +31,9 @@ export const orderRow = {
   status: 'pending',
   paymentStatus: 'unpaid',
   shipmentStatus: 'unprepared',
+  revision: 0,
+  shipmentNumber: null,
+  tracking: null,
   createdAt: new Date(),
   expiresAt: new Date(Date.now() + 86400000),
 };

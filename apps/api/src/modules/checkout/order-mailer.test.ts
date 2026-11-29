@@ -36,10 +36,14 @@ test('outbox emails have stable message IDs, BG/EN totals, demo labels and bound
   expect(transport.sendMail).toHaveBeenLastCalledWith(
     expect.objectContaining({
       subject: 'Magic Bands — order',
-      text: expect.stringContaining('Cash on delivery — unpaid.'),
+      text: expect.stringContaining('Payment by cash on delivery.'),
     }),
+  );
+  await mailer.send({ ...job, event: 'delivered' });
+  expect(transport.sendMail).toHaveBeenLastCalledWith(
+    expect.objectContaining({ text: expect.not.stringContaining('Резервация до') }),
   );
   transport.sendMail.mockRejectedValueOnce(new Error('temporary failure'));
   await expect(mailer.send(job)).rejects.toThrow('temporary failure');
-  expect(transport.close).toHaveBeenCalledTimes(3);
+  expect(transport.close).toHaveBeenCalledTimes(4);
 });

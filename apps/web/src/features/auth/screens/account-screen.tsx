@@ -25,6 +25,7 @@ export function AccountScreen() {
         <>
           <>
             <p>{auth.profile.email}</p>
+            <a href="/account/orders">{t('orders:title')}</a>
             <p>{t(`role_${auth.profile.role}`)}</p>
             {auth.profile.role !== 'customer' && <a href="/admin">{t('administration')}</a>}
           </>

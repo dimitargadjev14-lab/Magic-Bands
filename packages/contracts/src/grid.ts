@@ -10,7 +10,24 @@ export const gridQuerySchema = z
       .refine((value) => [10, 20, 50].includes(value))
       .default(20),
     direction: z.enum(['asc', 'desc']).default('asc'),
-    filter: z.enum(['all', 'published', 'draft', 'customer', 'admin', 'superadmin']).default('all'),
+    filter: z
+      .enum([
+        'all',
+        'published',
+        'draft',
+        'customer',
+        'admin',
+        'superadmin',
+        'pending',
+        'confirmed',
+        'preparing',
+        'shipped',
+        'delivered',
+        'cancelled',
+        'expired',
+        'returned',
+      ])
+      .default('all'),
   })
   .strict();
 const page = { total: z.number().int().nonnegative(), page: z.number().int().positive() };

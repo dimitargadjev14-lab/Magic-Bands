@@ -1,3 +1,4 @@
+'use client';
 import type { CheckoutQuote, OrderReceipt } from '@magic/contracts';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '../../../shared/i18n/use-language';

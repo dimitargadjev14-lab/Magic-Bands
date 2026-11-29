@@ -1,3 +1,4 @@
+import { EcontClient } from '../src/modules/shipping/infrastructure/econt-client';
 // Deterministic external-carrier fixture for isolated browser tests only.
 import 'reflect-metadata';
 import assert from 'node:assert/strict';
@@ -8,6 +9,21 @@ async function start() {
   const target = new URL(process.env.DATABASE_URL ?? '');
   assert.equal(target.pathname, '/magic_bands_test');
   assert.ok(['localhost', '127.0.0.1'].includes(target.hostname));
+  let shipment = 10000000;
+  EcontClient.prototype.create = async (_label, schema) =>
+    schema.parse({ label: { shipmentNumber: String(++shipment) } });
+  EcontClient.prototype.read = async (_method, payload, schema) =>
+    schema.parse({
+      shipmentStatuses: [
+        {
+          status: {
+            shipmentNumber: (payload as { shipmentNumbers: string[] }).shipmentNumbers[0],
+            shortDeliveryStatus: 'Доставена',
+            shortDeliveryStatusEn: 'Delivered',
+          },
+        },
+      ],
+    });
   const app = await bootstrap(4100, 'http://localhost:3100');
   const gateway = app.get(ShippingGateway);
   gateway.cities = async () => [{ id: 41, name: 'София', nameEn: 'Sofia', postCode: '1000' }];
