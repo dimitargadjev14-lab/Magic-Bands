@@ -1,0 +1,45 @@
+import { z } from 'zod';
+import { cartRequestSchema, quoteLineSchema } from './cart';
+import { deliverySchema, shippingQuoteSchema } from './shipping';
+import { emailSchema } from './identity';
+
+export const checkoutInputSchema = z
+  .object({
+    cart: cartRequestSchema,
+    delivery: deliverySchema,
+    contact: z
+      .object({
+        name: z.string().trim().min(3).max(120),
+        email: emailSchema,
+        phone: z.string().regex(/^(?:\+359|0)[0-9]{9}$/),
+      })
+      .strict(),
+    locale: z.enum(['bg', 'en']),
+  })
+  .strict();
+export type CheckoutInput = z.infer<typeof checkoutInputSchema>;
+export const checkoutQuoteSchema = shippingQuoteSchema.extend({
+  id: z.string().uuid(),
+  expiresAt: z.string().datetime(),
+  lines: z.array(quoteLineSchema),
+});
+export type CheckoutQuote = z.infer<typeof checkoutQuoteSchema>;
+export const placeOrderSchema = z
+  .object({ quoteId: z.string().uuid(), key: z.string().uuid() })
+  .strict();
+export type PlaceOrder = z.infer<typeof placeOrderSchema>;
+export const orderAccessSchema = z.object({ key: z.string().uuid() }).strict();
+export const orderReceiptSchema = shippingQuoteSchema.extend({
+  id: z.string().uuid(),
+  createdAt: z.string().datetime(),
+  expiresAt: z.string().datetime(),
+  status: z.enum(['pending', 'confirmed', 'cancelled', 'expired']),
+  paymentStatus: z.literal('unpaid'),
+  shipmentStatus: z.literal('unprepared'),
+  paymentMethod: z.literal('cash_on_delivery'),
+  lines: z.array(quoteLineSchema),
+});
+export type OrderReceipt = z.infer<typeof orderReceiptSchema>;
+
+export const checkoutAttemptSchema = placeOrderSchema.extend({ completed: z.boolean() });
+export type CheckoutAttempt = z.infer<typeof checkoutAttemptSchema>;

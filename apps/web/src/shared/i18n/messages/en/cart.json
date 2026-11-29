@@ -32,5 +32,6 @@
   "empty": "Your cart is empty.",
   "subtotal": "Product subtotal",
   "checkoutLater": "Checkout will be available in the next stage. Delivery is not included.",
-  "notReserved": "Adding items to the cart does not reserve stock."
+  "notReserved": "Adding items to the cart does not reserve stock.",
+  "checkout": "Checkout"
 }

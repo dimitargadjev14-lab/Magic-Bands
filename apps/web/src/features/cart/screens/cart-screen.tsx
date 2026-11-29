@@ -50,7 +50,11 @@ export function CartScreen() {
               )}
             </p>
           )}
-          <p>{t('checkoutLater')}</p>
+          {state.quote.data?.valid && (
+            <a className="button" href="/checkout">
+              {t('checkout')}
+            </a>
+          )}
           <p>{t('notReserved')}</p>
         </>
       )}

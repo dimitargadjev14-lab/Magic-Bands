@@ -17,7 +17,7 @@
   Extend the shared tokens/components and preserve both languages in each new feature.
 - BG/EN share the same URLs. Switching language must not navigate, reload or reset feature state.
   Remember the preference for SSR and future visits; do not introduce /bg or /en routes.
-- Current payment scope is COD only; Stripe and Econt API integration remain deferred.
+- Current payment scope is COD only; Stripe remains deferred. Econt JSON API is now approved for P4/P5: Bulgaria, office/address, recipient pays, 100 g per packed bracelet; demo until merchant account is configured.
 - Update roadmap checkboxes only after implementation and verification.
 
 - Frontkit / Ember is the selected storefront theme; integrate its free MIT source only.

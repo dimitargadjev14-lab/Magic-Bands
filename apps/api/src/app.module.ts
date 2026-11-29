@@ -1,4 +1,6 @@
 import { CartModule } from './modules/cart/cart.module';
+import { ShippingModule } from './modules/shipping/shipping.module';
+import { CheckoutModule } from './modules/checkout/checkout.module';
 import { MediaModule } from './modules/media/media.module';
 import { ProductManagementModule } from './modules/product-management/product-management.module';
 import { AdministrationModule } from './modules/administration/administration.module';
@@ -14,6 +16,8 @@ import { PrismaCatalogStore } from './modules/catalog/infrastructure/prisma-cata
 
 @Module({
   imports: [
+    CheckoutModule,
+    ShippingModule,
     CartModule,
     MediaModule,
     ProductManagementModule,

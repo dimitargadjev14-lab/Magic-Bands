@@ -1,6 +1,6 @@
 import { createStore } from 'zustand/vanilla';
 import { cartItemKey, savedCartSchema } from '@magic/contracts';
-import type { SavedCartItem } from '@magic/contracts';
+import type { SavedCartItem, CartItem } from '@magic/contracts';
 export const cartStorageKey = 'magic-cart-v1';
 type State = {
   items: SavedCartItem[];
@@ -9,12 +9,24 @@ type State = {
   add: (item: SavedCartItem) => void;
   quantity: (key: string, quantity: number) => void;
   remove: (key: string) => void;
+  consume: (items: CartItem[]) => void;
 };
 export function createCartStore() {
   return createStore<State>((set) => ({
     items: [],
     ready: false,
     storageError: false,
+    consume: (items) =>
+      set((state) => ({
+        items: state.items
+          .map((item) => ({
+            ...item,
+            quantity:
+              item.quantity -
+              (items.find((row) => cartItemKey(row) === cartItemKey(item))?.quantity ?? 0),
+          }))
+          .filter((item) => item.quantity > 0),
+      })),
     add: (item) =>
       set((state) => {
         const key = cartItemKey(item);

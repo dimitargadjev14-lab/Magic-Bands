@@ -1,4 +1,6 @@
 import bgCart from './messages/bg/cart.json';
+import bgCheckout from './messages/bg/checkout.json';
+import enCheckout from './messages/en/checkout.json';
 import enCart from './messages/en/cart.json';
 import bgProducts from './messages/bg/products.json';
 import enProducts from './messages/en/products.json';
@@ -14,6 +16,7 @@ import enCatalog from './messages/en/catalog.json';
 export function createResources() {
   return {
     bg: {
+      checkout: { ...bgCheckout },
       cart: { ...bgCart },
       products: { ...bgProducts },
       admin: { ...bgAdmin },
@@ -22,6 +25,7 @@ export function createResources() {
       catalog: { ...bgCatalog },
     },
     en: {
+      checkout: { ...enCheckout },
       cart: { ...enCart },
       products: { ...enProducts },
       admin: { ...enAdmin },

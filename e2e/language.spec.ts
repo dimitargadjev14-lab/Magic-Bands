@@ -38,7 +38,12 @@ test('@language-persistence reload and server rendering respect the saved cookie
   const response = await page.goto('/');
   expect(await response?.text()).toContain('lang="en"');
   await expect(page.getByRole('heading', { name: 'Purple bracelet' })).toBeVisible();
-  await expect(page.getByText(/€1.20/)).toBeVisible();
+  await expect(
+    page
+      .getByRole('article')
+      .filter({ has: page.getByRole('heading', { name: 'Purple bracelet', exact: true }) })
+      .getByText(/€1.20/),
+  ).toBeVisible();
   await page.reload();
   await expect(page.getByRole('searchbox', { name: 'Search bracelets' })).toBeVisible();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(

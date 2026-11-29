@@ -44,7 +44,7 @@ export default defineConfig({
 
     {
       command:
-        'pnpm --filter @magic/api db:migrate && pnpm --filter @magic/api db:seed && pnpm --filter @magic/api exec tsx test/admin-fixtures.ts && pnpm --filter @magic/api start',
+        'pnpm --filter @magic/api db:migrate && pnpm --filter @magic/api db:seed && pnpm --filter @magic/api exec tsx test/admin-fixtures.ts && pnpm --filter @magic/api exec tsx test/e2e-server.ts',
       url: 'http://localhost:4100/products',
       reuseExistingServer: false,
       timeout: 120_000,

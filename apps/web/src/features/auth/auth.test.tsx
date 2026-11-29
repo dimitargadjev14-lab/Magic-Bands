@@ -52,7 +52,11 @@ function submit() {
 test('register/reset/resend flows and mode switches use facade actions without exposing passwords after submit', async () => {
   const { api } = setup();
   expect(screen.getByRole('status')).toHaveTextContent('Проверка');
+  expect(screen.getByLabelText('Имейл')).toBeDisabled();
+  expect(screen.getByLabelText(/Парола/)).toBeDisabled();
   await waitFor(() => expect(screen.queryByRole('status')).not.toBeInTheDocument());
+  expect(screen.getByLabelText('Имейл')).toBeEnabled();
+  expect(screen.getByLabelText(/Парола/)).toBeEnabled();
   fireEvent.click(
     within(screen.getByRole('navigation')).getByRole('button', { name: 'Регистрация' }),
   );
