@@ -12,7 +12,7 @@ test('outbox emails have stable message IDs, BG/EN totals, demo labels and bound
   jest.mocked(createTransport).mockReturnValue(transport as never);
   const mailer = new SmtpOrderMailer();
   const job = {
-    id: 'event',
+    id: 'order:created',
     lease: 'lease',
     attempts: 1,
     event: 'created' as const,
@@ -22,7 +22,7 @@ test('outbox emails have stable message IDs, BG/EN totals, demo labels and bound
   await mailer.send(job);
   expect(transport.sendMail).toHaveBeenCalledWith(
     expect.objectContaining({
-      messageId: '<event@magic-bands.local>',
+      messageId: '<order-created@magic-bands.local>',
       text: expect.stringContaining('4.50 EUR'),
     }),
   );

@@ -24,7 +24,7 @@ export class SmtpOrderMailer extends OrderMailer {
       await transport.sendMail({
         from: process.env.MAIL_FROM ?? 'Magic Bands <no-reply@magic.test>',
         to: job.input.contact.email,
-        messageId: `<${job.id}@magic-bands.local>`,
+        messageId: `<${job.id.replace(':', '-')}@magic-bands.local>`,
         subject: bg ? 'Magic Bands — поръчка' : 'Magic Bands — order',
         text: [
           job.receipt.mode === 'demo' ? 'DEMO — TEST ORDER' : 'Magic Bands',
