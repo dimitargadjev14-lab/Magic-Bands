@@ -1,0 +1,65 @@
+import { z } from 'zod';
+import { EcontClient } from './infrastructure/econt-client';
+import { econtConfig } from './infrastructure/econt-config';
+
+afterEach(() => jest.restoreAllMocks());
+
+test('read requests use fixed HTTPS endpoints, bounded timeout and no credential-bearing redirects', async () => {
+  const request = jest
+    .spyOn(globalThis, 'fetch')
+    .mockResolvedValue(new Response(JSON.stringify({ cities: [{ id: 41 }] })));
+  const client = new EcontClient(econtConfig({}));
+  const schema = z.object({ cities: z.array(z.object({ id: z.number() })) });
+  await expect(
+    client.read('Nomenclatures/NomenclaturesService.getCities', { countryCode: 'BGR' }, schema),
+  ).resolves.toEqual({ cities: [{ id: 41 }] });
+  expect(request).toHaveBeenCalledWith(
+    'https://demo.econt.com/ee/services/Nomenclatures/NomenclaturesService.getCities.json',
+    expect.objectContaining({
+      method: 'POST',
+      redirect: 'error',
+      signal: expect.any(AbortSignal),
+      body: '{"countryCode":"BGR"}',
+      headers: expect.objectContaining({
+        Authorization: `Basic ${Buffer.from('iasp-dev:1Asp-dev').toString('base64')}`,
+      }),
+    }),
+  );
+});
+
+test('calculation cannot create a waybill and validates the returned data', async () => {
+  const request = jest
+    .spyOn(globalThis, 'fetch')
+    .mockResolvedValue(
+      new Response(JSON.stringify({ label: { totalPrice: 5.64, currency: 'EUR' } })),
+    );
+  const schema = z.object({
+    label: z.object({ totalPrice: z.number(), currency: z.literal('EUR') }),
+  });
+  await expect(
+    new EcontClient(econtConfig({})).calculate({ weight: 0.1 }, schema),
+  ).resolves.toEqual({
+    label: { totalPrice: 5.64, currency: 'EUR' },
+  });
+  expect(request).toHaveBeenCalledWith(
+    'https://demo.econt.com/ee/services/Shipments/LabelService.createLabel.json',
+    expect.objectContaining({ body: '{"label":{"weight":0.1},"mode":"calculate"}' }),
+  );
+});
+
+test('HTTP, timeout, malformed JSON and invalid provider data return only a safe retryable error', async () => {
+  const request = jest.spyOn(globalThis, 'fetch');
+  const client = new EcontClient(econtConfig({}));
+  for (const response of [
+    new Response('private information', { status: 401 }),
+    new Response('not json'),
+    new Response('{"currency":"BGN"}'),
+  ]) {
+    request.mockResolvedValueOnce(response);
+    await expect(client.calculate({}, z.object({ currency: z.literal('EUR') }))).rejects.toThrow(
+      'SHIPPING_UNAVAILABLE',
+    );
+  }
+  request.mockRejectedValueOnce(new Error('timeout with sensitive provider data'));
+  await expect(client.calculate({}, z.object({}))).rejects.toThrow('SHIPPING_UNAVAILABLE');
+});
