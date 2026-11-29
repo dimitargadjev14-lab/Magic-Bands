@@ -3,6 +3,7 @@ import '@testing-library/jest-dom';
 import { fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
+import { LanguageProvider } from '../../shared/i18n/language-provider';
 import { CatalogProvider, CatalogScreen, createCatalogRepository } from './index';
 import { useCatalogContext } from './hooks/catalog-provider';
 import { createCatalogStore } from './store/catalog.store';
@@ -17,9 +18,11 @@ function setup(list = jest.fn().mockResolvedValue([product])) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
   const repository = createCatalogRepository({ listProducts: list });
   const wrapper = ({ children }: { children: ReactNode }) => (
-    <QueryClientProvider client={client}>
-      <CatalogProvider repository={repository}>{children}</CatalogProvider>
-    </QueryClientProvider>
+    <LanguageProvider>
+      <QueryClientProvider client={client}>
+        <CatalogProvider repository={repository}>{children}</CatalogProvider>
+      </QueryClientProvider>
+    </LanguageProvider>
   );
   return { ...render(<CatalogScreen />, { wrapper }), list, client };
 }

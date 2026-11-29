@@ -65,6 +65,7 @@ void test('migrations, repeatable seed, constraints, transaction rollback and re
           name: 'Лилава гривна',
           priceCents: 120,
           currency: 'EUR',
+          translations: { bg: 'Лилава гривна', en: 'Purple bracelet' },
         },
       ]);
     } finally {

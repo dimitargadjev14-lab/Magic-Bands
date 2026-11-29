@@ -11,6 +11,7 @@ test('@catalog-real-database product travels from PostgreSQL through API and sta
     name: 'Лилава гривна',
     priceCents: 120,
     currency: 'EUR',
+    translations: { bg: 'Лилава гривна', en: 'Purple bracelet' },
   });
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Лилава гривна' })).toBeVisible();
@@ -50,6 +51,8 @@ test('@catalog-keyboard search is keyboard accessible without horizontal overflo
   await expect(page.getByRole('heading', { name: 'Лилава гривна' })).toBeVisible();
   await page.getByRole('link', { name: 'Magic bands' }).focus();
   await expect(page.getByRole('link', { name: 'Magic bands' })).toBeFocused();
+  await page.getByRole('button', { name: 'Превключи на English' }).focus();
+  await expect(page.getByRole('button', { name: 'Превключи на English' })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('searchbox', { name: 'Търси гривна' })).toBeFocused();
   await page.keyboard.type('test');

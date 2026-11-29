@@ -1,22 +1,21 @@
-import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { Providers } from '../src/providers';
+import { SiteShell } from '../src/shared/layout/site-shell';
+import { requestLocale } from '../src/shared/i18n/request-locale';
+import { localizedMetadata } from '../src/shared/i18n/site-metadata';
 import './globals.css';
 
-export const metadata: Metadata = {
-  title: 'Magic Bands — ръчно изработени гривни',
-  description: 'Цветни гривни от ластици, създадени с грижа.',
-};
-export default function RootLayout({ children }: { children: ReactNode }) {
+export async function generateMetadata() {
+  return localizedMetadata(await requestLocale());
+}
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const locale = await requestLocale();
   return (
-    <html lang="bg">
+    <html lang={locale}>
       <body>
-        <header>
-          <a href="/">Magic bands</a>
-          <span>Ръчно изработено. За теб.</span>
-        </header>
-        <Providers>{children}</Providers>
-        <footer>Magic Bands · Създадени с грижа</footer>
+        <Providers initialLocale={locale}>
+          <SiteShell>{children}</SiteShell>
+        </Providers>
       </body>
     </html>
   );

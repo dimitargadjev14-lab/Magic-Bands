@@ -102,3 +102,27 @@ Unlike its narrower coverage configurations, this foundation covers UI and runti
 wiring too. Jest 29/ts-jest and Prisma 6 are pinned deliberately to the verified
 Node 22 toolchain; dependency upgrades should be isolated and pass the same gates.
 See [`ROADMAP.md`](ROADMAP.md) for the full product plan and planned COD checkout and deferred Stripe/Econt integrations.
+
+## Languages
+
+The storefront uses i18next/react-i18next with Bulgarian as default and English as
+an alternative. The language button updates the current page without navigation
+or resetting feature state. `magic_locale` stores the preference for a year;
+server rendering reads it, while unsupported values fall back to Bulgarian.
+Each provider has an isolated instance; no global request language is shared.
+
+UI dictionaries live in `apps/web/src/shared/i18n/messages/<locale>/<namespace>.json`.
+Unit tests require matching nonempty keys. Products use a normalized
+`ProductTranslation` table. Both translations travel in one catalog payload,
+so changing language needs no HTTP request and retains the query cache. Missing
+product translations fall back to the source name. Future descriptions/categories
+can extend this pattern; a future locale-specific API must include locale in its cache key.
+
+Set server-side `SITE_URL` in the web deployment environment before building
+(the default is localhost). Metadata uses the request language and the client
+updates title/description and document language after switching. There is one
+canonical URL and sitemap entry per page, with no locale-specific hreflang targets.
+Separate search-indexed pages for each language are deliberately outside this URL strategy.
+
+Before previewing existing local data, run `pnpm db:migrate && pnpm db:seed`.
+The translation migration preserves existing names as Bulgarian translations.

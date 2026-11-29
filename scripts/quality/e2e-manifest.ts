@@ -3,6 +3,9 @@ export const foundationScenarios = [
   'catalog-filter',
   'catalog-recovery',
   'catalog-keyboard',
+  'language-switch',
+  'language-persistence',
+  'language-fallback',
 ];
 export function manifestErrors(specs: string): string[] {
   return foundationScenarios

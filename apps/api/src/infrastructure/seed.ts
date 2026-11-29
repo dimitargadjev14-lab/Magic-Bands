@@ -15,5 +15,22 @@ export async function seedCatalog(database: PrismaClient, url: string) {
     currency: 'EUR',
     active: true,
   };
-  await database.product.upsert({ where: { id: product.id }, create: product, update: product });
+  const translations = [
+    { locale: 'bg', name: product.name },
+    { locale: 'en', name: 'Purple bracelet' },
+  ];
+  await database.product.upsert({
+    where: { id: product.id },
+    create: { ...product, translations: { create: translations } },
+    update: {
+      ...product,
+      translations: {
+        upsert: translations.map((translation) => ({
+          where: { productId_locale: { productId: product.id, locale: translation.locale } },
+          create: translation,
+          update: translation,
+        })),
+      },
+    },
+  });
 }

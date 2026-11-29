@@ -9,13 +9,15 @@
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
-    "@magic/contracts": "workspace:*",
     "@magic/api-client": "workspace:*",
+    "@magic/contracts": "workspace:*",
     "@magic/ui": "workspace:*",
     "@tanstack/react-query": "5.108.4",
+    "i18next": "27.2.10",
     "next": "16.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "react-i18next": "18.0.3",
     "zustand": "5.1.0"
   }
 }

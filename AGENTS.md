@@ -15,5 +15,7 @@
 - Never run test resets or seeds against production. Use `magic_bands_test` for tests.
 - The application must support Bulgarian and English. The next planned stage is P0.5:
   i18n foundation, followed by a free commercially licensed theme integrated through shared UI.
+- BG/EN share the same URLs. Switching language must not navigate, reload or reset feature state.
+  Remember the preference for SSR and future visits; do not introduce /bg or /en routes.
 - Current payment scope is COD only; Stripe and Econt API integration remain deferred.
 - Update roadmap checkboxes only after implementation and verification.
