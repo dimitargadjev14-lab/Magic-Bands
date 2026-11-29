@@ -7,6 +7,12 @@ import type { MailJob } from '../application/order.store';
 export class SmtpOrderMailer extends OrderMailer {
   async send(job: MailJob) {
     const eventLabels = {
+      pending: { bg: 'Непотвърдена поръчка', en: 'Pending order' },
+      confirmed: { bg: 'Потвърдена поръчка', en: 'Order confirmed' },
+      preparing: { bg: 'Подготвяме поръчката', en: 'Preparing order' },
+      shipped: { bg: 'Изпратена поръчка', en: 'Order shipped' },
+      delivered: { bg: 'Доставена поръчка', en: 'Order delivered' },
+      returned: { bg: 'Върната поръчка', en: 'Order returned' },
       created: { bg: 'Приета поръчка', en: 'Order received' },
       cancelled: { bg: 'Отказана поръчка', en: 'Order cancelled' },
       expired: {
@@ -31,8 +37,10 @@ export class SmtpOrderMailer extends OrderMailer {
           job.receipt.id,
           eventLabels[job.event][job.input.locale],
           `${bg ? 'Общо с доставка' : 'Total including delivery'}: ${(job.receipt.totalCents / 100).toFixed(2)} EUR`,
-          bg ? 'Наложен платеж — неплатена.' : 'Cash on delivery — unpaid.',
-          `${bg ? 'Резервация до' : 'Reservation until'}: ${job.receipt.expiresAt}`,
+          bg ? 'Плащане с наложен платеж.' : 'Payment by cash on delivery.',
+          ...(job.event === 'created'
+            ? [`${bg ? 'Резервация до' : 'Reservation until'}: ${job.receipt.expiresAt}`]
+            : []),
         ].join('\n'),
       });
     } finally {

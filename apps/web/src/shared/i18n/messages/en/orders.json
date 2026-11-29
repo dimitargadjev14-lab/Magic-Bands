@@ -1,0 +1,53 @@
+{
+  "title": "Orders",
+  "detail": "Order details",
+  "search": "Number, name or email",
+  "date": "Date",
+  "number": "Number",
+  "statusLabel": "Status",
+  "total": "Total",
+  "action": "Action",
+  "choose": "Choose an action",
+  "note": "Note / reference",
+  "shipmentNumber": "Shipment number",
+  "restock": "Returned items have been inspected and are sellable — restore stock",
+  "moneyHelp": "Record the full goods amount: {{amount}} EUR. Enter the reason and document reference. This action does not transfer money.",
+  "apply": "Apply action",
+  "uncertain": "Shipment creation has an uncertain result. Check this order in e-Econt and enter the number of the existing shipment. Do not create another one.",
+  "error": "The action is not confirmed. Check the current order state before trying again.",
+  "saved": "Action recorded.",
+  "city": "City (code)",
+  "office": "Office (code)",
+  "history": "Action history",
+  "login": "Sign in to your account",
+  "status": {
+    "pending": "Pending",
+    "confirmed": "Confirmed",
+    "preparing": "Preparing",
+    "shipped": "Shipped",
+    "delivered": "Delivered",
+    "cancelled": "Cancelled",
+    "expired": "Reservation expired",
+    "returned": "Returned"
+  },
+  "payment": {
+    "unpaid": "Unpaid",
+    "paid": "COD received",
+    "refunded": "Refunded"
+  },
+  "actions": {
+    "confirm": "Confirm",
+    "prepare": "Start preparation",
+    "ship": "Mark shipped",
+    "deliver": "Mark delivered",
+    "cancel": "Cancel",
+    "return": "Mark returned",
+    "paid": "Record COD received",
+    "refund": "Record refund",
+    "label": "Create shipping label",
+    "reconcile": "Link verified shipment",
+    "track": "Refresh tracking",
+    "clear_label": "Confirm no shipment exists"
+  },
+  "clearLabelHelp": "Only after checking e-Econt or confirming with Econt that no shipment exists. Record the verification reference. A new creation attempt will then be allowed."
+}

@@ -26,3 +26,5 @@ export * from './shipping';
 export * from './checkout';
 
 export * from './grid';
+
+export * from './orders';

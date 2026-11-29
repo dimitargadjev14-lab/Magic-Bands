@@ -5,7 +5,8 @@ import type { econtConfig } from './econt-config';
 type ReadMethod =
   | 'Nomenclatures/NomenclaturesService.getCities'
   | 'Nomenclatures/NomenclaturesService.getOffices'
-  | 'Nomenclatures/AddressService.validateAddress';
+  | 'Nomenclatures/AddressService.validateAddress'
+  | 'Shipments/ShipmentService.getShipmentStatuses';
 
 export class EcontClient {
   constructor(private readonly config: ReturnType<typeof econtConfig>) {}
@@ -16,6 +17,10 @@ export class EcontClient {
 
   calculate<T>(label: object, schema: z.ZodType<T>) {
     return this.request('Shipments/LabelService.createLabel', { label, mode: 'calculate' }, schema);
+  }
+
+  create<T>(label: object, schema: z.ZodType<T>) {
+    return this.request('Shipments/LabelService.createLabel', { label, mode: 'create' }, schema);
   }
 
   private async request<T>(method: string, payload: unknown, schema: z.ZodType<T>): Promise<T> {

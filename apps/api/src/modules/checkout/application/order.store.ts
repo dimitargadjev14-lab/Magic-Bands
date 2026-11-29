@@ -4,7 +4,7 @@ export type MailJob = {
   id: string;
   lease: string;
   attempts: number;
-  event: 'created' | 'cancelled' | 'expired';
+  event: 'created' | OrderReceipt['status'];
   input: CheckoutInput;
   receipt: OrderReceipt;
 };

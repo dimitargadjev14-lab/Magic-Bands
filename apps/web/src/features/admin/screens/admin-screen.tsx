@@ -1,4 +1,5 @@
 'use client';
+import { OrdersScreen } from '../../orders/index';
 import { ProductsScreen } from '../../product-management/index';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../auth/index';
@@ -22,7 +23,7 @@ export function AdminScreen({ section }: { section: AdminSection }) {
   if (
     !auth.profile ||
     auth.profile.role === 'customer' ||
-    (!['overview', 'products'].includes(section) && auth.profile.role !== 'superadmin')
+    (!['overview', 'products', 'orders'].includes(section) && auth.profile.role !== 'superadmin')
   )
     return (
       <main className="container account" id="main-content">
@@ -34,6 +35,7 @@ export function AdminScreen({ section }: { section: AdminSection }) {
   return (
     <AdminShell section={section} role={auth.profile.role}>
       {section === 'overview' && <OverviewScreen />}
+      {section === 'orders' && <OrdersScreen admin />}
       {section === 'products' && <ProductsScreen />}
       {section === 'accounts' && <AccountsScreen />}
       {section === 'audit' && <AuditScreen />}

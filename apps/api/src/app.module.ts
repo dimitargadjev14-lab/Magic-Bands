@@ -1,3 +1,4 @@
+import { OrdersModule } from './modules/orders/orders.module';
 import { GridModule } from './modules/data-grid/grid.module';
 import { CartModule } from './modules/cart/cart.module';
 import { ShippingModule } from './modules/shipping/shipping.module';
@@ -18,6 +19,7 @@ import { PrismaCatalogStore } from './modules/catalog/infrastructure/prisma-cata
 @Module({
   imports: [
     GridModule,
+    OrdersModule,
     CheckoutModule,
     ShippingModule,
     CartModule,

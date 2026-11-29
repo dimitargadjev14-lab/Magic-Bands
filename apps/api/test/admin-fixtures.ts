@@ -1,3 +1,4 @@
+import { orderFixtures } from './order-fixtures';
 // Local, isolated E2E identities only. Never imported into the application.
 import 'reflect-metadata';
 import assert from 'node:assert/strict';
@@ -11,6 +12,7 @@ async function seed() {
   const db = new DatabaseService();
   await db.$connect();
   try {
+    await db.orderAudit.deleteMany();
     await db.orderOutbox.deleteMany();
     await db.shopOrder.deleteMany();
     await db.checkoutQuote.deleteMany();
@@ -48,6 +50,7 @@ async function seed() {
           where: { OR: [{ actorId: account.id }, { targetId: account.id }] },
         });
         await db.session.deleteMany({ where: { customerId: account.id } });
+        if (role === 'customer') await orderFixtures(db, project, account.id);
       }
     }
   } finally {

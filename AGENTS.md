@@ -33,3 +33,9 @@
   validation, blocking recovery and persistent order warnings. Keep BG/EN messages.
 - Administrative lists use the shared DataGrid and server-side filtering, stable sorting
   and pagination. Reuse these for P5 orders; never filter only a fetched page.
+
+- P5 order management is implemented. Preserve revision checks, row locks, inventory release
+  semantics and per-command idempotency. Never automatically retry shipment creation
+  after an ambiguous result. Manual reconciliation/absence checks require an audit note.
+- COD received/refunded are manual accounting entries for the full goods subtotal;
+  they never initiate money transfers. See docs/order-management.md for release limits.

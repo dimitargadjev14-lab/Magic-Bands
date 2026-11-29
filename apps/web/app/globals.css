@@ -12,3 +12,5 @@
 @import '../src/shared/styles/commerce.css';
 @import '../src/shared/styles/data-grid.css';
 @import '../src/shared/styles/toast.css';
+
+@import '../src/shared/styles/orders.css';

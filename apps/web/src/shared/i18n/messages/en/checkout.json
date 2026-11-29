@@ -23,10 +23,14 @@
   "confirmation": "Order received",
   "order": "Order number",
   "status": {
-    "pending": "Awaiting confirmation",
+    "pending": "Pending",
     "confirmed": "Confirmed",
     "cancelled": "Cancelled",
-    "expired": "Reservation expired — order cancelled"
+    "expired": "Reservation expired",
+    "preparing": "Preparing",
+    "shipped": "Shipped",
+    "delivered": "Delivered",
+    "returned": "Returned"
   },
   "cancel": "Cancel order",
   "newOrder": "New order",
