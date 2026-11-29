@@ -17,7 +17,7 @@ export default defineConfig({
   workers: 2,
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
-    baseURL: 'http://127.0.0.1:3100',
+    baseURL: 'http://localhost:3100',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
@@ -28,11 +28,11 @@ export default defineConfig({
       url: 'http://localhost:4100/products',
       reuseExistingServer: false,
       timeout: 120_000,
-      env: { DATABASE_URL: database, PORT: '4100', WEB_ORIGIN: 'http://127.0.0.1:3100' },
+      env: { DATABASE_URL: database, PORT: '4100', WEB_ORIGIN: 'http://localhost:3100' },
     },
     {
       command: 'pnpm --filter @magic/web start',
-      url: 'http://127.0.0.1:3100',
+      url: 'http://localhost:3100',
       reuseExistingServer: false,
       timeout: 120_000,
     },

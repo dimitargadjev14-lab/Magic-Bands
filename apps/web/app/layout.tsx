@@ -6,7 +6,7 @@ import { localizedMetadata } from '../src/shared/i18n/site-metadata';
 import './globals.css';
 
 export async function generateMetadata() {
-  return localizedMetadata(await requestLocale());
+  return { ...localizedMetadata(await requestLocale()), referrer: 'no-referrer' as const };
 }
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const locale = await requestLocale();

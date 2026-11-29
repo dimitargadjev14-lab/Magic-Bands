@@ -34,7 +34,7 @@ test('@language-persistence reload and server rendering respect the saved cookie
   page,
   context,
 }) => {
-  await context.addCookies([{ name: 'magic_locale', value: 'en', url: 'http://127.0.0.1:3100' }]);
+  await context.addCookies([{ name: 'magic_locale', value: 'en', url: 'http://localhost:3100' }]);
   const response = await page.goto('/');
   expect(await response?.text()).toContain('lang="en"');
   await expect(page.getByRole('heading', { name: 'Purple bracelet' })).toBeVisible();
@@ -51,7 +51,7 @@ test('@language-fallback invalid preference falls back and error/empty states tr
   page,
   context,
 }) => {
-  await context.addCookies([{ name: 'magic_locale', value: 'de', url: 'http://127.0.0.1:3100' }]);
+  await context.addCookies([{ name: 'magic_locale', value: 'de', url: 'http://localhost:3100' }]);
   await page.route('**/products', (route) => route.abort(), { times: 1 });
   await page.goto('/');
   await expect(page.getByRole('main').getByRole('alert')).toContainText('Каталогът');

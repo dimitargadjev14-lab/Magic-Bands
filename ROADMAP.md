@@ -25,9 +25,12 @@
 - [ ] Потвърждаване на реалните Firebase данни, правила и използвани клиентски профили.
 - [ ] Избор на хостинг, object storage и доставчик за транзакционни имейли.
 
-Начална посока за идентичността: запазване на Firebase Auth, валидирано от NestJS,
-с приложни роли в PostgreSQL. Firestore се заменя като източник на търговските данни.
-Окончателният план за профилите се определя след инвентаризацията им.
+Решение от 2026-11-29: новата автентикация е изцяло NestJS + PostgreSQL, без Firebase.
+Профилите, password hashes, роли, еднократни токени и сесии се управляват от новото API.
+Firebase остава само източник за бъдеща миграция на legacy данните и профилите.
+Потребителят посочи [конзолата на magic-bands](https://console.firebase.google.com/project/magic-bands/overview)
+и наличен администраторски достъп за експорта; правата още не са проверени от агента.
+Методът за прехвърляне на профилите и паролите ще се уточни при миграцията.
 
 ## 2. Git workflow
 
@@ -173,7 +176,7 @@ infra/                           локална инфраструктура и 
 - [ ] Integration tests с изолирана PostgreSQL база за миграции, constraints,
       транзакции, конкуренция и persistence; те допълват unit coverage.
 - [ ] Playwright срещу реалните web + API + PostgreSQL, не само mocked API.
-- [ ] Firebase Auth Emulator/изолирана тестова идентичност, тестов mail sink и storage;
+- [ ] Изолирани PostgreSQL тестови профили, локален Mailpit mail sink и тестов storage;
       без production клиенти, имейли, данни и реални куриерски операции.
 - [ ] Детерминирани seed/reset fixtures; независими тестове без споделени случайни данни.
 - [ ] Desktop и mobile Chromium, плюс критичните покупки в Firefox и WebKit.
@@ -224,7 +227,8 @@ Feature е готов само когато има приемателни кри
       само един език, неговите query keys задължително включват locale.
 - [x] Локализирани title/description и `html lang`; един canonical URL и sitemap запис.
       Няма hreflang към дублирани URL-и: езиците не са отделни индексирани страници.
-- [ ] Подготовка на locale в профила/поръчката за бъдещи клиентски имейли и документи.
+- [x] Locale в профила и BG/EN имейли за потвърждение/reset.
+- [ ] Locale snapshot в поръчката при P4.
 - [x] Финална проверка: 100% unit coverage и Playwright за двата езика,
       същия URL, превключване, refresh, fallback и еднакво поведение на каталога.
 
@@ -254,16 +258,20 @@ Feature е готов само когато има приемателни кри
       orders, order items, payments, shipments, order events и audit log.
 - [ ] UUID идентификатори и уникален публичен номер на поръчка.
 - [ ] Парични стойности в цели центове + валута; order item snapshots.
-- [ ] Firebase token verification, клиентски профили и роли `customer`, `admin`, `superadmin`.
-- [ ] Сървърна permission матрица и guards: `admin` управлява каталог, наличности и поръчки;
+- [x] Собствена NestJS + PostgreSQL автентикация: профили, scrypt password hashes, роли `customer`, `admin`, `superadmin`.
+- [x] Сървърни сесии с хеширан токен, HttpOnly/SameSite cookie и Secure в production; Origin защита за записващи заявки.
+- [x] Еднократни 30-минутни линкове за потвърждение/reset; reset отнема всички сесии. Локални имейли през Mailpit.
+- [ ] Конфигуриране и проверка на реален SMTP доставчик преди deployment.
+- [x] Сървърна permission матрица и guards: `admin` управлява каталог, наличности и поръчки;
       `superadmin` има тези права плюс управление на административни акаунти, роли и системни настройки.
-- [ ] Само `superadmin` може да дава/отнема административни права; без самоповишаване
+- [x] Само `superadmin` може да дава/отнема административни права; без самоповишаване
       чрез регистрация, профил или подправена API заявка.
-- [ ] Контролирано първоначално създаване на superadmin, защита на последния активен
+- [x] Контролирано първоначално създаване на superadmin, защита на последния активен
       superadmin и audit log за промени на роли/права. Промените важат и за активни сесии.
-- [ ] Login/register/verification/reset-password/logout workflows.
+- [x] Login/register/verification/reset-password/logout workflows.
 - [ ] Guest checkout identity и защитено свързване на покупки с профил.
-- [ ] Забрана за достъп до чужда поръчка; rate limits и server validation.
+- [x] Rate limits и server validation за auth/profile endpoints; регистрацията не приема роли.
+- [ ] Забрана за достъп до чужда поръчка при реализацията на P4/P5.
 
 ### P1.5 — административен панел (`codex/admin-panel`)
 
@@ -318,7 +326,9 @@ Feature е готов само когато има приемателни кри
 
 ### P6 — миграция и release (`codex/release-readiness`)
 
-- [ ] Експорт и архив на Firestore, профилите и данните само в localStorage/IndexedDB.
+- [ ] Експорт и архив на Firestore, Firebase Auth профилите и данните само в localStorage/IndexedDB.
+- [ ] Отделен план за миграция на legacy профилите към native auth след проверка на експорта;
+      без автоматичен импорт на административни права или допускане за съвместими password hashes.
 - [ ] Повторяем dry-run importer с legacy IDs, deduplication и отчет за несъответствия.
 - [ ] Запазване на оригиналните текстови legacy order items; без измислени варианти.
 - [ ] Миграция на base64 изображенията към object storage.
@@ -375,3 +385,7 @@ P0.5 i18n локална проверка: 78 unit tests, 100% statements/branch
 PostgreSQL integration и 28 Playwright проверки; Frontkit е избран.
 Frontkit проверка: 78 unit tests, четирите coverage метрики 100%, build и PostgreSQL integration;
 36 Playwright проверки, визуален desktop/mobile преглед с реалния локален каталог.
+
+Native auth проверка: `pnpm verify:full` — 113 unit tests, 100% за четирите coverage метрики,
+PostgreSQL integration и 44 Playwright проверки през реални PostgreSQL и Mailpit.
+Административният UI и търговските модели/операции остават в следващите етапи.

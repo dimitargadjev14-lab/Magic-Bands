@@ -24,3 +24,7 @@
 - Build an administrative panel with customer/admin/superadmin roles. Enforce permissions
   in the API; admin handles catalog/orders, superadmin additionally manages staff roles
   and system settings. Role management is never available through self-service profiles.
+
+- Authentication is native NestJS + PostgreSQL. Do not reintroduce Firebase SDKs.
+  Firebase magic-bands is a future legacy export source only; migration strategy is deferred.
+- Auth tests use isolated PostgreSQL and local Mailpit. Never send test emails externally.

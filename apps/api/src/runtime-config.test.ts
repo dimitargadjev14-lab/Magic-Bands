@@ -17,3 +17,17 @@ test('rejects invalid origin and absent database', () => {
   );
   expect(() => runtimeConfig({})).toThrow('DATABASE_URL');
 });
+
+test('production fails closed without explicit environment, HTTPS and TLS mail configuration', () => {
+  const base = { DATABASE_URL: 'db', NODE_ENV: 'production' };
+  expect(() => runtimeConfig(base)).toThrow('APP_ENV');
+  expect(runtimeConfig({ ...base, APP_ENV: 'test' })).toHaveProperty('port', 4100);
+  expect(() => runtimeConfig({ ...base, APP_ENV: 'production' })).toThrow('HTTPS');
+  const prod = { ...base, APP_ENV: 'production', WEB_ORIGIN: 'https://shop.example' };
+  expect(() => runtimeConfig(prod)).toThrow('SMTP_URL');
+  expect(() => runtimeConfig({ ...prod, SMTP_URL: 'smtp://mail.example' })).toThrow('SMTP_URL');
+  expect(() => runtimeConfig({ ...prod, SMTP_URL: 'smtps://mail.example' })).toThrow('MAIL_FROM');
+  expect(
+    runtimeConfig({ ...prod, SMTP_URL: 'smtps://mail.example', MAIL_FROM: 'store@example.test' }),
+  ).toHaveProperty('origin', 'https://shop.example');
+});
