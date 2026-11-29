@@ -31,6 +31,7 @@ export const productInputSchema = z
       .strict(),
     category: bilingualSchema,
     active: z.boolean(),
+    customizable: z.boolean().optional(),
     images: z.array(z.string().uuid()).max(8),
     variants: z.array(variantInputSchema).min(1).max(30),
   })
@@ -46,7 +47,12 @@ export const productInputSchema = z
   .refine((p) => !p.active || p.variants.every((v) => v.fulfillment !== 'unspecified'), {
     message: 'Published products require fulfillment',
     path: ['active'],
-  });
+  })
+  .refine(
+    (p) =>
+      !p.active || !p.customizable || p.variants.every((v) => v.fulfillment === 'made_to_order'),
+    { message: 'Custom products require made-to-order fulfillment', path: ['variants'] },
+  );
 export const managedProductSchema = z.object({
   id: z.string().uuid(),
   revision: z.number().int().nonnegative(),
@@ -54,6 +60,7 @@ export const managedProductSchema = z.object({
   descriptions: z.object({ bg: z.string(), en: z.string() }),
   category: bilingualSchema,
   active: z.boolean(),
+  customizable: z.boolean().optional(),
   images: z.array(z.string().uuid()),
   variants: z.array(variantInputSchema),
   legacyId: z.string().nullable(),

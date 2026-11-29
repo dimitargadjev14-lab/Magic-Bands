@@ -19,7 +19,9 @@ export function productStructuredData(product: ManagedProduct, locale: Locale) {
     name: product.names[locale],
     description: product.descriptions[locale],
     offers: product.variants
-      .filter((v) => v.priceCents !== null && v.fulfillment !== 'unspecified')
+      .filter(
+        (v) => !product.customizable && v.priceCents !== null && v.fulfillment !== 'unspecified',
+      )
       .map((v) => ({
         '@type': 'Offer',
         sku: v.sku,

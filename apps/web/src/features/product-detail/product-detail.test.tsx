@@ -1,5 +1,6 @@
 /** @jest-environment jsdom */
 import '@testing-library/jest-dom';
+jest.mock('../cart', () => ({ AddToCart: () => null }));
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { LanguageProvider } from '../../shared/i18n/language-provider';
@@ -206,4 +207,12 @@ test('missing product pages remain bilingual and link back to the collection', (
   expect(screen.getByText('Продуктът не е намерен или не е публикуван.')).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'Превключи на English' }));
   expect(screen.getByText('This product was not found or is unpublished.')).toBeInTheDocument();
+});
+test('custom products defer price to the selected configuration and do not advertise fixed variant offers', async () => {
+  const custom = { ...managedProduct, customizable: true };
+  detail.mockResolvedValue(custom);
+  setup(custom);
+  await screen.findByRole('heading', { name: custom.names.bg });
+  expect(document.querySelector('.product-price')).toBeNull();
+  expect(JSON.parse(productStructuredData(custom, 'bg')).offers).toEqual([]);
 });

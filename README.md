@@ -2,7 +2,7 @@
 
 E-commerce refactor foundation: Next.js/React, NestJS, PostgreSQL/Prisma, TypeScript.
 The existing `index.html` remains the legacy shop. The new application is under
-`apps/`; it offers a bilingual catalog, native accounts and product administration. Checkout is next.
+`apps/`; it offers a bilingual catalog, native accounts, product administration, customization and a persistent cart. Checkout is next.
 
 ## Local setup
 
@@ -35,7 +35,7 @@ Do not reuse sample credentials outside local development.
 ## Architecture
 
 - UI → feature facade → TanStack Query → repository → typed API client → Nest API.
-- Zustand owns local catalog search; API data lives only in the query cache.
+- Zustand owns local catalog filters and the persistent browser cart; API data lives only in the query cache.
 - Providers create state per tree/request, not in shared global server instances.
 - Controller → application use case → store interface → Prisma infrastructure.
 - Product prices are integer cents. Zod contracts validate API results.
@@ -45,6 +45,7 @@ Do not reuse sample credentials outside local development.
 The catalog reads products from PostgreSQL, with category/search filters and detail pages.
 Admins create products, variants and photos through the protected administration panel.
 See [catalog and Firebase import](docs/catalog.md) for data, image storage and migration details.
+See [configurator and cart](docs/cart.md) for pricing, persistence and server quote rules.
 
 ## Verification
 

@@ -47,6 +47,15 @@ export function ProductEditor({
         {t('published')}
       </label>
       <p>{t('draftHelp')}</p>
+      <label className="checkbox-label">
+        <input
+          type="checkbox"
+          checked={Boolean(draft.customizable)}
+          onChange={(e) => patch({ customizable: e.target.checked })}
+        />
+        {t('customizable')}
+      </label>
+      <p>{t('customHelp')}</p>
       <div className="product-images">
         {draft.images.map((id, index) => (
           <figure key={id}>

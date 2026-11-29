@@ -21,3 +21,4 @@ export * from './identity';
 export * from './administration';
 
 export * from './product-editor';
+export * from './cart';

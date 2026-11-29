@@ -6,6 +6,7 @@ export const productInput: ProductInput = {
   descriptions: { bg: 'Ръчна изработка', en: 'Handmade' },
   category: { bg: 'Гривни', en: 'Bracelets' },
   active: true,
+  customizable: false,
   images: [],
   variants: [
     {
@@ -29,6 +30,7 @@ export const productRecord = {
   priceCents: 150,
   currency: 'EUR',
   active: true,
+  customizable: false,
   revision: 0,
   legacyId: null,
   images: [],

@@ -223,3 +223,13 @@ test('upload pending state and collection limits are explicit', async () => {
   expect(screen.getByLabelText(/Качи снимка/)).toBeDisabled();
   expect(screen.getByRole('button', { name: 'Добави вариант' })).toBeDisabled();
 });
+test('admin opts into customization and must explicitly select made-to-order fulfillment before publishing', () => {
+  const save = jest.fn();
+  setup(<ProductEditor initial={productInput} pending={false} save={save} cancel={jest.fn()} />);
+  fireEvent.click(screen.getByLabelText('Персонализация 20/40 ластика'));
+  submit();
+  expect(save).not.toHaveBeenCalled();
+  change('Начин на изпълнение', 'made_to_order');
+  submit();
+  expect(save).toHaveBeenCalledWith(expect.objectContaining({ customizable: true }));
+});
