@@ -38,6 +38,7 @@ enum Role {
 }
 
 model Customer {
+  legacyFirebaseUid String? @unique
   id String @id @default(uuid()) @db.Uuid
   email String @unique
   passwordHash String

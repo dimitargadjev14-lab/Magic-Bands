@@ -3,6 +3,7 @@ import { DatabaseService } from '../../../infrastructure/database.service';
 import { PrismaSessionStore } from './prisma-session.store';
 
 const account = {
+  legacyFirebaseUid: null,
   id: '00000000-0000-4000-8000-000000000001',
   email: 'a@example.test',
   role: 'customer' as const,
