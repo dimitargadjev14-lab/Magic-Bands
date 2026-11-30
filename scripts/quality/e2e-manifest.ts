@@ -12,6 +12,7 @@ export const foundationScenarios = [
   'accessibility',
   'accessibility-commerce',
   'auth-lifecycle',
+  'account-layout',
   'auth-language-recovery',
   'admin-roles',
   'admin-settings',
