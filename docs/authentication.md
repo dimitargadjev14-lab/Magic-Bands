@@ -2,7 +2,8 @@
 
 Firebase is not used by the new application. The legacy `magic-bands` project remains
 unchanged and will be exported separately when account migration is planned.
-The owner reports admin access; access and export contents have not been verified here.
+Owner access and a read-only Auth/Firestore export were verified on 2026-11-30; see
+[the legacy migration inventory and plan](legacy-account-order-migration.md).
 
 ## Local development
 
@@ -72,10 +73,10 @@ Never point local tests at production.
 Choose and verify a mail provider and sender domain before launch. Add scheduled deletion
 of expired sessions/challenges and a retention policy for role audit records before release.
 
-## Migration (deferred)
+## Migration (export complete; import deferred)
 
 Source: https://console.firebase.google.com/project/magic-bands/overview.
-Inventory/export Firebase Auth and Firestore separately with the owner's access.
-Decide identity mapping, verified-email handling, deduplication and a password transition
-only after inspecting the export; existing passwords are not assumed compatible.
-This implementation neither exports nor modifies the live Firebase project.
+A separate read-only export contains five Auth profiles (three verified) and one legacy
+order. The private archive remains outside Git. See [the migration plan](legacy-account-order-migration.md)
+for UID mapping, account conflicts, password reset and read-only historical orders.
+No legacy accounts or orders have been imported; Firebase remains unchanged.
