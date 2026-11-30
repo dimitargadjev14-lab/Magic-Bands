@@ -45,7 +45,7 @@ export function orderShipping(order: OrderDetail) {
             cdPayOptions: { method: 'office', officeCode: '1171', client: config.sender },
           },
         },
-        z.object({ label: statusSchema }),
+        z.object({ label: z.object({ shipmentNumber: statusSchema.shape.shipmentNumber }) }),
       );
       return result.label.shipmentNumber;
     },

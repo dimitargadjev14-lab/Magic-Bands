@@ -42,3 +42,24 @@ test('builds recipient-paid COD labels with the original quote, office/address a
     orderShipping({ ...order, receipt: { ...order.receipt, mode: 'production' } }),
   ).toThrow('SHIPMENT_MODE_MISMATCH');
 });
+
+test('accepts a created label when optional delivery statuses are null but requires a valid number', async () => {
+  process.env.ECONT_MODE = 'demo';
+  process.env.APP_ENV = 'test';
+  jest.spyOn(EcontClient.prototype, 'create').mockImplementation(async (_label, schema) =>
+    schema.parse({
+      label: {
+        shipmentNumber: '1051604519503',
+        shortDeliveryStatus: null,
+        shortDeliveryStatusEn: null,
+      },
+    }),
+  );
+  expect(await orderShipping(order).create()).toBe('1051604519503');
+  jest
+    .spyOn(EcontClient.prototype, 'create')
+    .mockImplementation(async (_label, schema) =>
+      schema.parse({ label: { shipmentNumber: null } }),
+    );
+  await expect(orderShipping(order).create()).rejects.toThrow();
+});
