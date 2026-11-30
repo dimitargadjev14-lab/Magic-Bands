@@ -416,8 +416,9 @@ Production Еконт credentials/подател и товарителницит
 - [x] Защитен staging режим: HTTPS/Secure cookies, demo-only Еконт, private media,
       отделна web парола и проверена Playwright матрица за достъпа.
 
-- [ ] Railway: отделни web/API/PostgreSQL услуги; Cloudflare: DNS и R2 за снимките.
-      Конфигурациите и ограниченията са описани в `docs/hosting.md`; deployment още няма.
+- [x] Railway staging: отделни web/API/PostgreSQL и private Mailpit услуги; R2 за снимките.
+      Защитен HTTPS адрес и проверка са описани в `docs/hosting.md`.
+- [ ] Собствен production домейн и Cloudflare DNS след закупуване.
 - [x] Експорт и локален архив на Firestore `products`, оригинални снимки и SHA-256 manifest.
 - [ ] Експорт на останалите Firestore колекции, Firebase Auth профили и данни само в localStorage/IndexedDB.
 - [ ] Отделен план за миграция на legacy профилите към native auth след проверка на експорта;
@@ -430,7 +431,7 @@ Production Еконт credentials/подател и товарителницит
       обратно изтегляне и проверка на размер/SHA-256 — `docs/r2-staging-manifest.json`.
 - [x] Ограничени R2 credentials и проверена HTTP връзка на NestJS media модула с R2;
       ключът е валиден до 30 декември 2026 г. — `docs/hosting.md`.
-- [ ] Инжектиране на R2 credentials в Railway staging API и публична HTTPS проверка.
+- [x] Инжектиране на R2 credentials в Railway staging API и публична HTTPS проверка на 5/5 SHA-256.
 - [ ] Прехвърляне и проверка на снимките в избрания production object storage.
 - [ ] Съпоставка на брой записи, суми, статуси, изображения и права след импорта.
 - [ ] Accessibility, mobile UI, performance, sitemap и error pages.

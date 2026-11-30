@@ -153,3 +153,35 @@ Production запазва изискването за TLS SMTP и още ням�
 - [Railway cost control](https://docs.railway.com/pricing/cost-control)
 - [Cloudflare workers.dev](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/)
 - [R2 S3 API](https://developers.cloudflare.com/r2/api/s3/api/)
+
+## Работещ Railway staging — 30 ноември 2026
+
+Адрес: https://web-staging-7f27df2a.up.railway.app . Проект `Magic Bands`, среда
+`staging`; web, API, PostgreSQL 17 и Mailpit са стартирани. Само web има публичен
+домейн. API, базата и Mailpit използват частната мрежа. Няма production deployment.
+
+Достъпът е в локалния файл `~/.local/share/magic-bands/secrets/railway-staging.json`
+с права `0600`, извън Git: `STAGING_USERNAME`/`STAGING_PASSWORD` за външната защита,
+`ADMIN_EMAIL`/`ADMIN_PASSWORD` за отделния native superadmin профил. Паролите са
+различни. Профилът е потвърден през прихванато писмо и повишен с `auth:bootstrap`.
+Защитената тестова поща е на `/test-mail/`; не изпраща писма навън.
+
+Каталогът е копиран транзакционно само в празната staging база, със запазени IDs:
+38 продукта (37 legacy и 1 локален непубликуван), 4 активни, 38 варианта,
+76 превода и 5 media записа. Потребители и поръчки не са мигрирани.
+Проверени през публичния HTTPS адрес: отказ 401 без staging credentials,
+health 204, API readiness 200, регистрация и потвърждение през Mailpit,
+superadmin вход/изход, Secure/HttpOnly session cookie, admin overview,
+страниците admin/checkout и всичките 5 R2 изображения със съвпадащ SHA-256.
+Това е smoke проверка; цялостното staging приемане на покупка/обработка остава отворено.
+
+Локално: 270 unit теста с 100% по четирите coverage метрики, 7 integration
+сценария и 104 Playwright проверки. Web clean build изисква `pnpm db:generate`
+преди Turbo, понеже type-check обхваща тестови зависимости към API моделите.
+Успешният Railway build потвърждава тази стъпка в чиста среда.
+
+Услугите са качени с Railway CLI от `codex/railway-staging`; няма автоматичен
+GitHub deployment. `infra/railway-services.json` записва приложените настройки.
+RAM/CPU лимитите ограничават ресурсите, но не са месечен разходен таван.
+Общият workspace лимит е непроменен; $10 е цел, която трябва да се наблюдава.
+R2 ключът трябва да се подмени преди 30 декември 2026 г.

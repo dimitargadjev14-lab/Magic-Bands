@@ -18,7 +18,7 @@
   "web": {
     "settings": {
       "builder": "RAILPACK",
-      "buildCommand": "pnpm exec turbo build --filter=@magic/web...",
+      "buildCommand": "pnpm db:generate && pnpm exec turbo build --filter=@magic/web...",
       "startCommand": "pnpm --filter @magic/web exec next start --hostname 0.0.0.0",
       "healthcheckPath": "/health/live",
       "healthcheckTimeout": 120,
