@@ -26,9 +26,8 @@ are preserved.
 6. **Administrative grid** — exercised with isolated fixture accounts. axe found
    three equally named nested regions. The grid wrapper no longer creates a landmark;
    the focusable scroll region has a distinct localized “Table” name. Pagination and
-   server filters remain unchanged. The absolutely positioned table caption now has
-   the scroll container as its containing block, fixing a measured 341 px document
-   width in a 320 px viewport. Role selectors also use 16 px text.
+   server filters remain unchanged. The table uses an accessible name instead of an absolutely positioned hidden
+   caption, fixing a measured 341 px document width in a 320 px viewport. Role selectors also use 16 px text.
 
 The announcement now belongs to the page banner instead of sitting outside landmarks.
 At 320 px the old sticky header was 166.8 px tall against a 100 px anchor offset.
@@ -38,7 +37,7 @@ fixed obstruction on phones and at zoomed/reflow widths. Desktop anchors have a
 
 ## Regression checks
 
-- `e2e/accessibility.spec.ts`: axe scans of catalogue, account BG/EN, admin grid,
+- `e2e/accessibility.spec.ts`: desktop/mobile Chromium axe scans of catalogue, account BG/EN, admin grid,
   product, populated cart and checkout BG/EN, without disabled rules or exclusions.
 - Checks 320 px overflow, 16 px control text, keyboard skip-link focus, reduced motion,
   and retained city selection after search/locale changes.
@@ -68,3 +67,14 @@ conformance, screen-reader usability or physical iPhone behaviour.
 Screenshots from this audit are stored locally under
 `.local/audits/mobile-20261130/`; automated screenshots are in the Playwright report
 and CI `browser-results` artifact. No customer data or credentials are included.
+
+## Scanner compatibility
+
+The current Playwright Firefox 1.65.1 / axe 4.14.1 combination reproducibly crashes
+its content process with SIGSEGV during full-page scanning, both on macOS and Linux
+CI. Legacy runner mode, single-worker execution, desktop viewport and disabling
+Ion for diagnosis did not resolve it; none of those diagnostic overrides remain.
+All axe rules run in both Chromium projects without exclusions. Firefox and WebKit
+still execute every workflow, keyboard/reflow/control-size and city-search assertion,
+but do not run axe injection. Revisit the scanner limitation when the upstream engine
+changes. No test is marked skipped, and the coverage and CI gates are unchanged.

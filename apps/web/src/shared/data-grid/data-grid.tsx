@@ -70,8 +70,7 @@ export function DataGrid<T>(props: Props<T>) {
           role="region"
           aria-label={t('tableRegion', { title: props.title })}
         >
-          <table>
-            <caption className="sr-only">{props.title}</caption>
+          <table aria-label={props.title}>
             <thead>
               <tr>
                 {props.columns.map((column, index) => (
