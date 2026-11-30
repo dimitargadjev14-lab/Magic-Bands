@@ -23,6 +23,8 @@ export const foundationScenarios = [
   'checkout-recovery',
   'checkout-account',
   'checkout-race',
+  'checkout-session',
+  'checkout-validation',
   'ui-grid',
   'orders',
 ];

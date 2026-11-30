@@ -56,4 +56,16 @@ test('@orders admin processes a COD order and customer sees only their orders', 
   await expect(page.getByRole('combobox', { name: 'Действие', exact: true })).toHaveCount(0);
   await page.goto('/admin/orders');
   await expect(page.getByRole('heading', { name: 'Нямаш достъп до тази страница' })).toBeVisible();
+  expect((await page.request.get('http://localhost:4100/admin/orders/' + id)).status()).toBe(403);
+  await page.goto('/account');
+  await page.getByRole('button', { name: 'Изход', exact: true }).click();
+  await expect(page.locator('form')).toBeVisible();
+  expect((await page.request.get('http://localhost:4100/orders/' + id)).status()).toBe(401);
+  await login('admin');
+  // Staff privileges do not turn another customer's purchase into a personal order.
+  expect((await page.request.get('http://localhost:4100/orders/' + id)).status()).toBe(404);
+  await page.getByRole('link', { name: 'Поръчки', exact: true }).click();
+  await page.getByLabel('Номер, име или имейл').fill(id);
+  await expect(page.getByText('Общо: 0', { exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: id, exact: true })).toHaveCount(0);
 });

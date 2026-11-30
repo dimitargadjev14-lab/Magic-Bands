@@ -53,6 +53,77 @@ async function setup(page: Page, project: string, custom = false) {
   await page.getByRole('combobox', { name: 'Офис на Еконт', exact: true }).selectOption('1171');
   return product;
 }
+test('@checkout-session revoked session blocks review; signing in restores checkout without losing the cart', async ({
+  page,
+}, info) => {
+  await setup(page, info.project.name, true);
+  const cookies = await page.context().cookies();
+  const session = cookies.find((cookie) => cookie.name === 'magic_session');
+  expect(session).toBeDefined();
+  expect((await page.request.post('http://localhost:4100/auth/logout', { headers })).ok()).toBe(
+    true,
+  );
+  // Keep the revoked token to exercise server expiry/revocation, not just a missing cookie.
+  await page.context().addCookies(cookies);
+  const rejected = page.waitForResponse((response) => response.url().endsWith('/checkout/quote'));
+  await page.getByRole('button', { name: 'Провери цена и доставка' }).click();
+  expect((await rejected).status()).toBe(401);
+  await expect(page.getByText(/Действието не завърши/)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Поръчай със задължение за плащане' })).toHaveCount(
+    0,
+  );
+  expect(
+    (
+      await page.request.post('http://localhost:4100/auth/login', {
+        headers,
+        data: {
+          email: 'customer-' + info.project.name + '@example.test',
+          password: 'Admin fixture password 123',
+        },
+      })
+    ).ok(),
+  ).toBe(true);
+  await expect(page.getByLabel('Име и фамилия')).toHaveValue('Checkout Test');
+  await expect(page.getByLabel('Телефон')).toHaveValue('0888123456');
+  await page.getByRole('button', { name: 'Провери цена и доставка' }).click();
+  await expect(
+    page.getByRole('button', { name: 'Поръчай със задължение за плащане' }),
+  ).toBeVisible();
+  await page.goto('/cart');
+  await expect(page.getByText('40 ластика · Червено', { exact: true })).toBeVisible();
+});
+test('@checkout-validation API rejects invalid contact, delivery, quantity and client prices', async ({
+  page,
+}, info) => {
+  const product = await setup(page, info.project.name);
+  const input = {
+    cart: { items: [{ productId: product.id, sku: product.variants[0]?.sku, quantity: 1 }] },
+    contact: { name: 'Validation Buyer', email: 'validation@example.test', phone: '0888123456' },
+    delivery: { kind: 'office', cityId: 41, officeCode: '1171' },
+    locale: 'bg',
+  };
+  const invalid = [
+    { ...input, contact: { ...input.contact, phone: 'invalid' } },
+    { ...input, contact: { ...input.contact, name: '' } },
+    { ...input, delivery: { kind: 'address', cityId: 41, street: '', number: '' } },
+    { ...input, delivery: { ...input.delivery, cityId: 999999 } },
+    { ...input, delivery: { ...input.delivery, officeCode: 'invalid' } },
+    { ...input, cart: { items: input.cart.items.map((item) => ({ ...item, quantity: 0 })) } },
+    { ...input, cart: { items: input.cart.items.map((item) => ({ ...item, priceCents: 1 })) } },
+    { ...input, totalCents: 1 },
+  ];
+  for (const data of invalid) {
+    expect(
+      (await page.request.post('http://localhost:4100/checkout/quote', { headers, data })).status(),
+    ).toBe(400);
+  }
+  const valid = await page.request.post('http://localhost:4100/checkout/quote', {
+    headers,
+    data: input,
+  });
+  expect(valid.status()).toBe(201);
+  expect((await valid.json()).totalCents).toBe(450);
+});
 test('@checkout-cod guest reviews Econt COD totals, switches language, submits, reloads receipt and cancels', async ({
   page,
 }, info) => {
@@ -150,6 +221,13 @@ test('@checkout-account authenticated custom order preserves its configuration a
     .toBe(true);
   await page.getByRole('button', { name: 'Откажи поръчката', exact: true }).click();
   await expect(page.getByText('Отказана', { exact: true })).toBeVisible();
+  await page.goto('/account/orders');
+  await page.getByLabel('Номер, име или имейл').fill(receipt.id);
+  await expect(page.getByText('Общо: 1', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: receipt.id, exact: true }).click();
+  await expect(
+    page.getByRole('heading', { name: `Детайли за поръчка ${receipt.id}` }),
+  ).toBeVisible();
 });
 
 test('@checkout-race independent guests compete for the last unit and replay the winning request safely', async ({
