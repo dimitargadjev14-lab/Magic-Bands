@@ -243,3 +243,10 @@ test('gallery switches thumbnails and falls back safely when available photos ch
   );
   expect(screen.queryByRole('img')).toBeNull();
 });
+
+test('sharing metadata includes actual product images and canonical product URL', () => {
+  expect(productMetadata({ ...managedProduct, images: [imageId] }, 'en').openGraph).toMatchObject({
+    url: '/products/' + productId,
+    images: [{ url: '/api/media/' + imageId, alt: managedProduct.names.en }],
+  });
+});

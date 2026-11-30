@@ -1,4 +1,5 @@
 export const foundationScenarios = [
+  'seo',
   'catalog-real-database',
   'catalog-filter',
   'catalog-recovery',

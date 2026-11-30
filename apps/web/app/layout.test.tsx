@@ -24,7 +24,8 @@ test.each([undefined, 'en', 'unsupported'])(
     expect(html).toContain('Magic bands');
     const metadata = await generateMetadata();
     expect(metadata.title).toContain(locale === 'en' ? 'handmade' : 'ръчно');
-    expect(metadata.alternates).toEqual({ canonical: '/' });
+    expect(metadata.alternates).toBeUndefined();
+    expect(metadata.robots).toEqual({ index: false, follow: true });
   },
 );
 test('sitemap contains public product URLs without locale aliases', async () => {

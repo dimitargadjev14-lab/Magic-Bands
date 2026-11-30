@@ -11,6 +11,13 @@ export function localizedMetadata(locale: Locale): Metadata {
     title: messages.title,
     description: messages.description,
     metadataBase: new URL(siteUrl()),
-    alternates: { canonical: '/' },
+    robots: { index: process.env.APP_ENV === 'production', follow: true },
+    openGraph: {
+      title: messages.title,
+      description: messages.description,
+      siteName: 'Magic Bands',
+      type: 'website',
+      locale: locale === 'bg' ? 'bg_BG' : 'en_GB',
+    },
   };
 }

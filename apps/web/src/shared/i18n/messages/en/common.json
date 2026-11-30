@@ -35,5 +35,10 @@
   "sortName": "Name",
   "sortPrice": "Price",
   "viewProduct": "View product",
-  "tableRegion": "Table: {{title}}"
+  "tableRegion": "Table: {{title}}",
+  "pageMissing": "Page not found",
+  "pageMissingHelp": "The address may have changed or this page may no longer exist.",
+  "unexpectedError": "Something went wrong",
+  "unexpectedErrorHelp": "This page could not load. Try again or return to the store.",
+  "backToStore": "Back to the store"
 }
