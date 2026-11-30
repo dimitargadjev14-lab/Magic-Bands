@@ -1,0 +1,38 @@
+{
+  "bucket": "magic-bands-staging-media",
+  "publicAccess": false,
+  "verifiedAt": "2026-11-30",
+  "verification": "Downloaded all objects through authenticated Cloudflare dashboard; compared byte length and SHA-256 against local API export.",
+  "objects": [
+    {
+      "key": "1afda4b9-88fc-447a-9c11-f6a09bffa967.webp",
+      "bytes": 23966,
+      "sha256": "3c1d6a97e7a389b2887ecfaadedd264260648018f4b038ae2695fc9cdff06957",
+      "remoteVerified": true
+    },
+    {
+      "key": "552eb30a-cae1-4fe4-846d-dbccb7c86bdc.webp",
+      "bytes": 34058,
+      "sha256": "b186d61e64cf8a3b2eea01bceaf390f5a00bc53c47b9826e02bfbdcc53c52da7",
+      "remoteVerified": true
+    },
+    {
+      "key": "7b786be5-c353-4bda-84f1-ad6de82e406a.webp",
+      "bytes": 21730,
+      "sha256": "f877ab28593209856b70ec810ea192bff2c94912c2895b76dce08a71f581cf6e",
+      "remoteVerified": true
+    },
+    {
+      "key": "bd6e34c7-b2fe-4992-a618-de747204f140.webp",
+      "bytes": 32960,
+      "sha256": "dd1be7f881331f7c88e65ff6d901b9f593e73e0b4e02e054192033fc078735f6",
+      "remoteVerified": true
+    },
+    {
+      "key": "dc008327-b7cc-446f-93ed-c8f44c00912c.webp",
+      "bytes": 10630,
+      "sha256": "7a9b74a11f30edcf8f6cc35a6db6625afd76be52afe328b0ef86f0dc3cabbcbe",
+      "remoteVerified": true
+    }
+  ]
+}

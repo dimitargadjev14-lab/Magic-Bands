@@ -424,6 +424,9 @@ Production Еконт credentials/подател и товарителницит
 - [ ] Importers и отчет за несъответствия за останалите legacy данни.
 - [ ] Запазване на оригиналните текстови legacy order items; без измислени варианти.
 - [x] Миграция на 5 продуктови base64 изображения към локален S3 object storage.
+- [x] Частен staging R2 bucket и копие на 5 изображения със запазени keys;
+      обратно изтегляне и проверка на размер/SHA-256 — `docs/r2-staging-manifest.json`.
+- [ ] Ограничени R2 credentials и свързване на staging API с bucket-а.
 - [ ] Прехвърляне и проверка на снимките в избрания production object storage.
 - [ ] Съпоставка на брой записи, суми, статуси, изображения и права след импорта.
 - [ ] Accessibility, mobile UI, performance, sitemap и error pages.
