@@ -7,6 +7,7 @@ import {
 const env = { STAGING_USERNAME: 'reviewer', STAGING_PASSWORD: 'long-isolated-staging-password' };
 const now = 1_800_000_000_000;
 test('signed staging session expires without sliding and rotates with credentials', () => {
+  expect(() => createStagingSession({})).toThrow('Missing staging signing key');
   const token = createStagingSession(env, now);
   expect(validStagingSession(token, env, now)).toBe(true);
   expect(validStagingSession(token, env, now + stagingSessionSeconds * 1000)).toBe(false);

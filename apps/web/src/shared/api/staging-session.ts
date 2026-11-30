@@ -5,7 +5,8 @@ export const stagingSessionSeconds = 8 * 60 * 60;
 type Environment = Record<string, string | undefined>;
 
 function signature(expires: string, env: Environment) {
-  return createHmac('sha256', env.STAGING_PASSWORD!)
+  if (!env.STAGING_PASSWORD) throw new Error('Missing staging signing key');
+  return createHmac('sha256', env.STAGING_PASSWORD)
     .update(JSON.stringify(['magic-staging-v1', env.STAGING_USERNAME, expires]))
     .digest('hex');
 }

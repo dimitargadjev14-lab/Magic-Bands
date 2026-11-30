@@ -66,7 +66,8 @@ test('staging session survives missing Basic auth, stays private and is never se
       headers: { authorization: auth(config.STAGING_PASSWORD) },
     }),
   );
-  const cookie = first.cookies.get('magic_staging_access')!;
+  const cookie = first.cookies.get('magic_staging_access');
+  if (!cookie) throw new Error('Missing staging cookie');
   expect(cookie).toMatchObject({
     httpOnly: true,
     secure: true,
