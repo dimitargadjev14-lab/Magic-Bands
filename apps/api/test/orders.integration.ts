@@ -185,14 +185,14 @@ void test('orders enforce roles and ownership, serialize actions, recover ambigu
     assert.equal(customer.receipt.status, 'returned');
     assert.equal(JSON.stringify(customer).includes('accessHash'), false);
     await checkOrderInventory(db, orders, stockProduct, admin.cookie, request);
-    const cancelling = orders[2];
+    const cancelling = orders[4];
     assert.ok(cancelling);
     await db.shopOrder.update({
       where: { id: cancelling },
       data: {
         status: 'preparing',
         shipmentStatus: 'ready',
-        shipmentNumber: '123456789',
+        shipmentNumber: '987654321',
       },
     });
     let cancellationCalls = 0;
