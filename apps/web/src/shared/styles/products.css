@@ -18,6 +18,7 @@
   width: 100%;
   padding: 12px;
   font: inherit;
+  font-size: 16px;
   border: 1px solid var(--muted-foreground);
   background: var(--card);
   color: var(--foreground);

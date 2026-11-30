@@ -65,7 +65,7 @@ test('@catalog-keyboard search is keyboard accessible without horizontal overflo
   await expect(page.getByRole('link', { name: 'Разгледай колекцията' })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('searchbox', { name: 'Търси гривна' })).toBeFocused();
-  await page.keyboard.type('test');
+  await page.keyboard.type('no-matching-keyboard-product-761af2');
   await expect(page.getByRole('status')).toHaveText('Няма намерени гривни.');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
     true,

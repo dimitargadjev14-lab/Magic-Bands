@@ -50,6 +50,7 @@
   min-height: 44px;
 }
 .grid-scroll {
+  position: relative;
   overflow: auto;
   max-width: 100%;
 }

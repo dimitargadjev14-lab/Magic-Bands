@@ -42,5 +42,7 @@
   "review": "Check price and shipping",
   "place": "Place order with obligation to pay",
   "working": "Processing…",
-  "error": "The action did not complete. Sign in again if your session expired. Review again if prices or stock changed."
+  "error": "The action did not complete. Sign in again if your session expired. Review again if prices or stock changed.",
+  "citySearch": "Search city or postcode",
+  "cityMatches": "Matches: {{count}}. Up to 50 matches and your selected city are shown. Refine your search if your city is missing."
 }

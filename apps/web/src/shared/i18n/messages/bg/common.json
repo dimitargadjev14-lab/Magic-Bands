@@ -34,5 +34,6 @@
   "secureOrder": "Плащане при получаване",
   "sortName": "Име",
   "sortPrice": "Цена",
-  "viewProduct": "Разгледай"
+  "viewProduct": "Разгледай",
+  "tableRegion": "Таблица: {{title}}"
 }

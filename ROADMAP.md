@@ -434,7 +434,8 @@ Production Еконт credentials/подател и товарителницит
 - [x] Инжектиране на R2 credentials в Railway staging API и публична HTTPS проверка на 5/5 SHA-256.
 - [ ] Прехвърляне и проверка на снимките в избрания production object storage.
 - [ ] Съпоставка на брой записи, суми, статуси, изображения и права след импорта.
-- [ ] Accessibility, mobile UI, performance, sitemap и error pages.
+- [x] Начален mobile/accessibility одит: 320/390 px, четими полета, уникални landmarks, grid overflow и търсене сред населени места с ограничен DOM (`docs/mobile-accessibility-performance.md`).
+- [ ] Финален accessibility/mobile приемателен тест с реални устройства и screen reader; production performance, sitemap и error pages.
 - [ ] Финални условия, поверителност, доставка и връщане според реалния търговски процес.
 - [x] Staging: ежедневен шифрован PostgreSQL архив в R2, обратно изтегляне и проверен restore с еднакво съдържание на 14 таблици (`docs/operations.md`).
 - [x] Staging: периодични HTTPS health/access проверки, безопасни API logs и проверени Railway email/in-app настройки за сривове.

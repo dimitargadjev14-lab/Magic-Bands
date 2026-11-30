@@ -11,8 +11,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <a className="skip-link" href="#main-content">
         {t('skip')}
       </a>
-      <p className="announcement">{t('tagline')}</p>
       <header className="site-header">
+        <p className="announcement">{t('tagline')}</p>
         <div className="container header-content">
           <a className="brand" href="/" aria-label="Magic bands">
             <span className="brand-mark" aria-hidden="true">

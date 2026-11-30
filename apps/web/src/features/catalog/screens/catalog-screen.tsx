@@ -69,11 +69,11 @@ export function CatalogScreen() {
             {t('empty')}
           </p>
         )}
-        <section className="products" aria-label={t('products')}>
+        <div className="products">
           {catalog.products.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
-        </section>
+        </div>
         <nav className="grid-pagination" aria-label={common('pagination')}>
           <button disabled={catalog.page === 1} onClick={() => catalog.setPage(catalog.page - 1)}>
             {common('previous')}

@@ -93,6 +93,7 @@
 .role-editor select {
   min-height: 44px;
   font: inherit;
+  font-size: 16px;
   padding: 8px;
   background: var(--card);
   color: var(--foreground);

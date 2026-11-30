@@ -19,6 +19,7 @@
   min-width: 0;
   padding: 0.65rem;
   font: inherit;
+  font-size: 16px;
   border: 1px solid var(--border);
   border-radius: 0.4rem;
   background: var(--background);
@@ -41,4 +42,10 @@
 }
 .checkout-screen strong {
   overflow-wrap: anywhere;
+}
+
+.city-search-hint {
+  font-size: 14px;
+  color: var(--muted-foreground);
+  margin: 0;
 }
