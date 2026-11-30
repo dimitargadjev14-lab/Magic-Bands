@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@magic/ui';
 import { useAuth } from '../hooks/use-auth';
+import { AccountProfile } from '../components/account-profile';
 
 export function AccountScreen({ children }: { children?: ReactNode }) {
   const { t } = useTranslation('auth');
@@ -23,17 +24,11 @@ export function AccountScreen({ children }: { children?: ReactNode }) {
       {auth.loading && <p role="status">{t('loading')}</p>}
       {auth.failed && <p role="alert">{t('sessionError')}</p>}
       {auth.profile ? (
-        <>
-          <>
-            <p>{auth.profile.email}</p>
-            <a href="/account/orders">{t('orders:title')}</a>
-            <p>{t(`role_${auth.profile.role}`)}</p>
-            {auth.profile.role !== 'customer' && <a href="/admin">{t('administration')}</a>}
-          </>
-          <Button disabled={auth.pending} onClick={() => auth.submit({ kind: 'logout' })}>
-            {t('logout')}
-          </Button>
-        </>
+        <AccountProfile
+          profile={auth.profile}
+          pending={auth.pending}
+          onLogout={() => auth.submit({ kind: 'logout' })}
+        />
       ) : (
         <>
           <h2>{t(mode)}</h2>
