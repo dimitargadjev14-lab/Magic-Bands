@@ -25,7 +25,7 @@ input,
 select,
 textarea {
   font: inherit;
-  font-size: 14px;
+  font-size: 16px;
   color: var(--foreground);
   border: 1px solid var(--border);
   border-radius: 10px;

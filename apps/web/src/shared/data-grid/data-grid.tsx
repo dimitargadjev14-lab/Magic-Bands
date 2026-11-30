@@ -20,7 +20,7 @@ export function DataGrid<T>(props: Props<T>) {
   const { t } = useTranslation('common');
   const { input, change } = props;
   return (
-    <section className="data-grid" aria-label={props.title}>
+    <div className="data-grid">
       <div className="grid-toolbar">
         <label className="grid-search">
           {props.searchLabel}
@@ -64,7 +64,12 @@ export function DataGrid<T>(props: Props<T>) {
           {t('loadError')} <button onClick={props.retry}>{t('retry')}</button>
         </div>
       ) : (
-        <div className="grid-scroll" tabIndex={0} role="region" aria-label={props.title}>
+        <div
+          className="grid-scroll"
+          tabIndex={0}
+          role="region"
+          aria-label={t('tableRegion', { title: props.title })}
+        >
           <table>
             <caption className="sr-only">{props.title}</caption>
             <thead>
@@ -123,6 +128,6 @@ export function DataGrid<T>(props: Props<T>) {
           {t('next')}
         </button>
       </nav>
-    </section>
+    </div>
   );
 }

@@ -34,5 +34,6 @@
   "secureOrder": "Payment on delivery",
   "sortName": "Name",
   "sortPrice": "Price",
-  "viewProduct": "View product"
+  "viewProduct": "View product",
+  "tableRegion": "Table: {{title}}"
 }

@@ -8,6 +8,8 @@ export const foundationScenarios = [
   'language-fallback',
   'storefront-navigation',
   'storefront-states',
+  'accessibility',
+  'accessibility-commerce',
   'auth-lifecycle',
   'auth-language-recovery',
   'admin-roles',

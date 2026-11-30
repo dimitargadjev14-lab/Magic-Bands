@@ -1,3 +1,4 @@
+import { ShippingCitySelect } from './shipping-city-select';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '../../../shared/i18n/use-language';
 import type { ShippingCity, ShippingOffice } from '@magic/contracts';
@@ -32,20 +33,11 @@ export function CheckoutForm({
           />
         </label>
       ))}
-      <label>
-        {t('city')}
-        <select
-          value={fields.cityId}
-          onChange={(e) => change({ cityId: Number(e.target.value), officeCode: '' })}
-        >
-          <option value={0}>{t('choose')}</option>
-          {cities.map((city) => (
-            <option key={city.id} value={city.id}>
-              {locale === 'bg' ? city.name : city.nameEn} ({city.postCode})
-            </option>
-          ))}
-        </select>
-      </label>
+      <ShippingCitySelect
+        cities={cities}
+        value={fields.cityId}
+        onChange={(cityId) => change({ cityId, officeCode: '' })}
+      />
       <label>
         {t('delivery')}
         <select

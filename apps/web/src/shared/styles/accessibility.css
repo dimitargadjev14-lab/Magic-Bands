@@ -1,0 +1,8 @@
+@media (max-width: 900px) {
+  .site-header {
+    position: static;
+  }
+  html {
+    scroll-padding-top: 16px;
+  }
+}
