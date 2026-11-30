@@ -19,7 +19,12 @@ test('test mailbox proxy is opt-in and staging-only', async () => {
   delete process.env.TEST_MAIL_ORIGIN;
   expect(await apiRewrites()).toHaveLength(1);
   process.env.TEST_MAIL_ORIGIN = 'http://mailpit.railway.internal:8025';
-  expect(await apiRewrites()).toContainEqual({
+  const routes = await apiRewrites();
+  expect(routes[1]).toEqual({
+    source: '/test-mail',
+    destination: 'http://mailpit.railway.internal:8025/test-mail/',
+  });
+  expect(routes[2]).toEqual({
     source: '/test-mail/:path*',
     destination: 'http://mailpit.railway.internal:8025/test-mail/:path*',
   });

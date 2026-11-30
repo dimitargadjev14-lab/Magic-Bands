@@ -12,9 +12,11 @@ export default defineConfig({
     index === servers.length - 1
       ? {
           ...server,
+          command: 'pnpm --filter @magic/web build && pnpm --filter @magic/web start',
           url: 'http://localhost:3100/health/live',
           env: {
             APP_ENV: 'staging',
+            TEST_MAIL_ORIGIN: 'http://127.0.0.1:8026',
             STAGING_USERNAME: 'reviewer',
             STAGING_PASSWORD: 'isolated-e2e-staging-access-password',
           },

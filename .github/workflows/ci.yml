@@ -47,6 +47,11 @@ jobs:
       mailpit:
         image: axllent/mailpit:v1.27.10
         ports: ['1025:1025', '8025:8025']
+      mailpit-webroot:
+        image: axllent/mailpit:v1.27.10
+        ports: ['8026:8025']
+        env:
+          MP_WEBROOT: test-mail
       postgres:
         image: postgres:17-alpine
         env:

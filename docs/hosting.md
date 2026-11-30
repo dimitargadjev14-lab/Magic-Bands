@@ -142,6 +142,10 @@ workspace с целеви бюджет $10 без гарантиран тава�
 който допуска само `smtp://mailpit.railway.internal:1025` и само `APP_ENV=staging`.
 Mailpit няма SMTP relay/forwarding или публичен домейн; web proxy `/test-mail/`
 е зад staging паролата. `TEST_MAIL_ORIGIN` и `APP_ENV` участват в web build cache key.
+Коренът `/test-mail` се proxy-ва изрично към upstream `/test-mail/`, за да няма
+цикъл между Next.js canonical redirect и Mailpit webroot redirect. Staging E2E
+прави отделен web build и проверява двата URL варианта, UI, assets и API срещу
+локален Mailpit с `MP_WEBROOT=test-mail` на порт 8026, включително защитата им.
 Писмата са временни: до 100 писма, максимум 24 часа, без persistent volume.
 Production запазва изискването за TLS SMTP и още няма избран доставчик.
 
