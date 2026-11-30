@@ -10,15 +10,15 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { accountListQuerySchema, storeSettingsSchema } from '@magic/contracts';
-import { AuthGuard } from '../../identity/api/auth.guard';
-import { OriginGuard } from '../../identity/api/origin.guard';
-import { PermissionGuard, RequirePermission } from '../../identity/api/permission.guard';
-import { AdministrationService } from '../application/administration.service';
+import { AuthGuard } from '../../identity/public';
+import { OriginGuard } from '../../identity/public';
+import { PermissionGuard, RequirePermission } from '../../identity/public';
+import { AdministrationFacade } from '../application/administration.facade';
 
 @Controller('admin')
 @UseGuards(OriginGuard, AuthGuard, PermissionGuard)
 export class AdministrationController {
-  constructor(@Inject(AdministrationService) private readonly service: AdministrationService) {}
+  constructor(@Inject(AdministrationFacade) private readonly service: AdministrationFacade) {}
   @Get('overview')
   @Header('Cache-Control', 'no-store')
   @RequirePermission('catalog:manage')

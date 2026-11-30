@@ -1,7 +1,7 @@
 import 'reflect-metadata';
 import type { ExecutionContext } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { IdentityService } from './application/identity.service';
+import { IdentityFacade } from './application/identity.facade';
 import { IdentityStore } from './application/identity.store';
 import { IdentityController } from './api/identity.controller';
 import { PermissionGuard } from './api/permission.guard';
@@ -22,7 +22,7 @@ class Store extends IdentityStore {
 }
 function setup() {
   const store = new Store();
-  return { store, service: new IdentityService(store) };
+  return { store, service: new IdentityFacade(store) };
 }
 function context(request: unknown): ExecutionContext {
   return {

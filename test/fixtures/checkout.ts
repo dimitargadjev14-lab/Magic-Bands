@@ -21,6 +21,7 @@ export const checkoutQuote: CheckoutQuote = {
   weightGrams: 100,
 };
 export const orderRow = {
+  number: 1,
   id: orderId,
   quoteId: checkoutId,
   accessHash: tokenDigest(checkoutKey),

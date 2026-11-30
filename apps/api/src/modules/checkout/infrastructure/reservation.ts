@@ -3,11 +3,11 @@ import { checkoutQuoteSchema } from '@magic/contracts';
 import type { CheckoutInput, CheckoutQuote } from '@magic/contracts';
 import type { Prisma } from '@prisma/client';
 import { z } from 'zod';
-import { quoteCart } from '../../cart/domain/quote-cart';
+import { quoteCart } from '../../cart/public';
 import {
   mapManagedProduct,
   productRelations,
-} from '../../product-management/infrastructure/managed-product.mapper';
+} from '../../product-management/public-infrastructure';
 export const reservedSchema = z.array(
   z.object({ sku: z.string(), productId: z.string(), quantity: z.number().int().positive() }),
 );

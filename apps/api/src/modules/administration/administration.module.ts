@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common';
 import { DatabaseModule } from '../../infrastructure/database.module';
-import { IdentityModule } from '../identity/identity.module';
+import { IdentityModule } from '../identity/public-module';
 import { AdministrationController } from './api/administration.controller';
 import { StoreSettingsController } from './api/store-settings.controller';
-import { AdministrationService } from './application/administration.service';
+import { AdministrationFacade } from './application/administration.facade';
 import { AdministrationStore } from './application/administration.store';
 import { PrismaAdministrationStore } from './infrastructure/prisma-administration.store';
 
@@ -11,7 +11,7 @@ import { PrismaAdministrationStore } from './infrastructure/prisma-administratio
   imports: [DatabaseModule, IdentityModule],
   controllers: [AdministrationController, StoreSettingsController],
   providers: [
-    AdministrationService,
+    AdministrationFacade,
     { provide: AdministrationStore, useClass: PrismaAdministrationStore },
   ],
 })

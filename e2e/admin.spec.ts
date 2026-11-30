@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures/test';
 import type { Page } from '@playwright/test';
 
 async function login(page: Page, email: string) {
@@ -104,4 +104,39 @@ test('@admin-settings authorized email save updates public footer and language s
   expect(await (await page.request.get('http://localhost:4100/store-settings')).json()).toEqual({
     contactEmail: 'support@example.test',
   });
+});
+
+test('@last-superadmin final active owner cannot remove their role through UI or API', async ({
+  page,
+}, info) => {
+  const email = 'superadmin-' + info.project.name + '@example.test';
+  await login(page, email);
+  expect(
+    (
+      await page.request.post('http://localhost:4100/__test/last-owner', {
+        headers: { 'X-Magic-Test': 'isolated-local-e2e' },
+      })
+    ).ok(),
+  ).toBe(true);
+  const profile = await (await page.request.get('http://localhost:4100/identity/me')).json();
+  await page.goto('/admin/accounts');
+  await page.getByLabel('Търси по имейл').fill(email);
+  await page.getByLabel('Роля за ' + email).selectOption('customer');
+  const result = page.waitForResponse(
+    (r) => r.url().includes('/identity/roles/') && r.request().method() === 'PATCH',
+  );
+  await page.getByRole('button', { name: 'Приложи', exact: true }).click();
+  expect((await result).status()).toBe(409);
+  await expect(page.locator('#notifications').getByRole('alert')).toBeVisible();
+  expect(
+    (
+      await page.request.patch('http://localhost:4100/identity/roles/' + profile.id, {
+        headers: { Origin: 'http://localhost:3100' },
+        data: { role: 'admin' },
+      })
+    ).status(),
+  ).toBe(409);
+  expect((await (await page.request.get('http://localhost:4100/identity/me')).json()).role).toBe(
+    'superadmin',
+  );
 });

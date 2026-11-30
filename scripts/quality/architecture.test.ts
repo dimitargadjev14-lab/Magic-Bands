@@ -28,6 +28,18 @@ test.each([
   ['apps/api/src/modules/catalog/domain/price.ts', 'import x from "@nestjs/common"'],
   ['apps/api/src/modules/catalog/domain/price.ts', 'import x from "../infrastructure/db"'],
   ['apps/web/src/utils.ts', 'export const x = 1'],
+  [
+    'apps/api/src/modules/orders/application/service.ts',
+    'import x from "../../identity/public-module"',
+  ],
+  [
+    'apps/api/src/modules/orders/application/service.ts',
+    'import x from "../../identity/application/session.facade"',
+  ],
+  [
+    'apps/api/src/modules/orders/application/service.ts',
+    'import x from "../../checkout/public-infrastructure"',
+  ],
 ])('rejects architecture violation in %s: %s', (path, source) => {
   expect(architectureErrors(path, source).length).toBeGreaterThan(0);
 });
@@ -40,6 +52,13 @@ test.each([
   ['apps/web/src/features/catalog/card.test.ts', 'fetch("/api")'],
   ['apps/web/src/shared/api/browser-client.ts', 'globalThis.fetch("/api")'],
   ['packages/api-client/src/index.ts', 'fetch("/api")'],
+  ['apps/api/src/modules/orders/orders.module.ts', 'import x from "../identity/public-module"'],
+  ['apps/api/src/modules/orders/application/service.ts', 'import x from "../../identity/public"'],
+  [
+    'apps/api/src/modules/orders/infrastructure/store.ts',
+    'import x from "../../checkout/public-infrastructure"',
+  ],
+  ['apps/api/src/modules/orders/application/service.ts', 'import x from "./order.store"'],
 ])('allows valid dependency in %s', (path, source) => {
   expect(architectureErrors(path, source)).toEqual([]);
 });
@@ -64,4 +83,12 @@ test('file sizes enforce role limits and default fallback', () => {
 test('manifest requires every implemented foundation workflow', () => {
   expect(manifestErrors('')).toHaveLength(foundationScenarios.length);
   expect(manifestErrors(foundationScenarios.map((id) => `@${id}`).join(' '))).toEqual([]);
+});
+
+test('application facades and use cases retain the service size limit', () => {
+  for (const name of ['feature.facade.ts', 'feature.use-cases.ts']) {
+    expect(
+      fileSizeErrors('apps/api/src/modules/example/application/' + name, 'line\n'.repeat(221)),
+    ).toHaveLength(1);
+  }
 });

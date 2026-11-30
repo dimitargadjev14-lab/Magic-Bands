@@ -23,7 +23,7 @@ test('outbox emails have stable message IDs, BG/EN totals, demo labels and bound
   expect(transport.sendMail).toHaveBeenCalledWith(
     expect.objectContaining({
       messageId: '<order-created@magic-bands.local>',
-      text: expect.stringContaining('4.50 EUR'),
+      text: expect.stringContaining('4,50'),
     }),
   );
   process.env.SMTP_URL = 'smtp://localhost:1025';
@@ -36,7 +36,7 @@ test('outbox emails have stable message IDs, BG/EN totals, demo labels and bound
   expect(transport.sendMail).toHaveBeenLastCalledWith(
     expect.objectContaining({
       subject: 'Magic Bands — order',
-      text: expect.stringContaining('Payment by cash on delivery.'),
+      text: expect.stringContaining('€4.50'),
     }),
   );
   await mailer.send({ ...job, event: 'delivered' });

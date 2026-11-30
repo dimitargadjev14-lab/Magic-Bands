@@ -1,7 +1,7 @@
 import { Controller, Get, Header, Inject, Query, UseGuards } from '@nestjs/common';
-import { AuthGuard } from '../../identity/api/auth.guard';
-import { OriginGuard } from '../../identity/api/origin.guard';
-import { PermissionGuard, RequirePermission } from '../../identity/api/permission.guard';
+import { AuthGuard } from '../../identity/public';
+import { OriginGuard } from '../../identity/public';
+import { PermissionGuard, RequirePermission } from '../../identity/public';
 import { GridService } from '../application/grid.service';
 @Controller('admin/grid')
 @UseGuards(OriginGuard, AuthGuard, PermissionGuard)

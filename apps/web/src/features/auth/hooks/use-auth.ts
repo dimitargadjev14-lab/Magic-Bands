@@ -1,4 +1,5 @@
 'use client';
+import { clearSessionDrafts } from '../../../shared/api/clear-session-drafts';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useLanguage } from '../../../shared/i18n/use-language';
 import { useAuthContext } from './auth-provider';
@@ -36,8 +37,10 @@ export function useAuth() {
   });
   const action = useMutation({
     mutationFn: async (input: AuthAction) => {
-      if (input.kind === 'logout') await repository.logout();
-      else if (input.kind === 'reset' || input.kind === 'resend')
+      if (input.kind === 'logout') {
+        await repository.logout();
+        clearSessionDrafts();
+      } else if (input.kind === 'reset' || input.kind === 'resend')
         await repository[input.kind](input.email, locale);
       else if (input.kind === 'verify') await repository.verify(input.token);
       else if (input.kind === 'newPassword')

@@ -30,6 +30,7 @@ export const placeOrderSchema = z
 export type PlaceOrder = z.infer<typeof placeOrderSchema>;
 export const orderAccessSchema = z.object({ key: z.string().uuid() }).strict();
 export const orderReceiptSchema = shippingQuoteSchema.extend({
+  publicNumber: z.string().regex(/^MB-[0-9]{6,10}$/),
   id: z.string().uuid(),
   createdAt: z.string().datetime(),
   expiresAt: z.string().datetime(),

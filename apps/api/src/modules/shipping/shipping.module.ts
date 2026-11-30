@@ -1,14 +1,19 @@
+import { DeliveryQuoter } from './delivery-quoter';
 import { Module } from '@nestjs/common';
-import { CartModule } from '../cart/cart.module';
+import { CartModule } from '../cart/public-module';
 import { ShippingController } from './api/shipping.controller';
-import { ShippingService } from './application/shipping.service';
+import { ShippingFacade } from './application/shipping.facade';
 import { ShippingGateway } from './application/shipping.gateway';
 import { EcontShippingGateway } from './infrastructure/econt-shipping.gateway';
 
 @Module({
   imports: [CartModule],
   controllers: [ShippingController],
-  providers: [ShippingService, { provide: ShippingGateway, useClass: EcontShippingGateway }],
-  exports: [ShippingService],
+  providers: [
+    { provide: DeliveryQuoter, useExisting: ShippingFacade },
+    ShippingFacade,
+    { provide: ShippingGateway, useClass: EcontShippingGateway },
+  ],
+  exports: [DeliveryQuoter, ShippingFacade],
 })
 export class ShippingModule {}

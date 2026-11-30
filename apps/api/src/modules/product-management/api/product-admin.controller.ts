@@ -12,14 +12,14 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { productInputSchema, productUpdateSchema, productArchiveSchema } from '@magic/contracts';
-import { AuthGuard } from '../../identity/api/auth.guard';
-import { OriginGuard } from '../../identity/api/origin.guard';
-import { PermissionGuard, RequirePermission } from '../../identity/api/permission.guard';
-import { ProductService } from '../application/product.service';
+import { AuthGuard } from '../../identity/public';
+import { OriginGuard } from '../../identity/public';
+import { PermissionGuard, RequirePermission } from '../../identity/public';
+import { ProductFacade } from '../application/product.facade';
 @Controller('admin/products')
 @UseGuards(OriginGuard, AuthGuard, PermissionGuard)
 export class ProductAdminController {
-  constructor(@Inject(ProductService) private readonly products: ProductService) {}
+  constructor(@Inject(ProductFacade) private readonly products: ProductFacade) {}
   @Get()
   @RequirePermission('catalog:manage')
   @Header('Cache-Control', 'no-store')

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures/test';
 
 test('@seo public discovery, private noindex and bilingual missing-page recovery', async ({
   page,

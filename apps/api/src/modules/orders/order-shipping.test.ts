@@ -20,7 +20,7 @@ test('builds recipient-paid COD labels with the original quote, office/address a
   expect(await orderShipping(order).create()).toBe('123456');
   expect(create).toHaveBeenLastCalledWith(
     expect.objectContaining({
-      orderNumber: order.receipt.id,
+      orderNumber: order.receipt.publicNumber,
       receiverOfficeCode: '1171',
       weight: 0.1,
       services: expect.objectContaining({ cdAmount: 1.5 }),

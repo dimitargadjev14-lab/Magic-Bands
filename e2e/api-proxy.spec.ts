@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures/test';
 
 test('@api-proxy browser stays same-origin; reads, errors, CSRF and sitemap survive proxying', async ({
   page,

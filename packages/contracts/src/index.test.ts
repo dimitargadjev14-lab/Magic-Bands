@@ -1,3 +1,4 @@
+import { localeSchema } from './index';
 import { catalogSchema, productSchema } from './index';
 const product = {
   id: '00000000-0000-4000-8000-000000000001',
@@ -16,4 +17,10 @@ test('validates catalog and rejects invalid commerce data', () => {
   ]) {
     expect(productSchema.safeParse({ ...product, ...update }).success).toBe(false);
   }
+});
+
+test('public locale contract accepts only supported storefront languages', () => {
+  expect(localeSchema.parse('bg')).toBe('bg');
+  expect(localeSchema.parse('en')).toBe('en');
+  expect(localeSchema.safeParse('fr').success).toBe(false);
 });

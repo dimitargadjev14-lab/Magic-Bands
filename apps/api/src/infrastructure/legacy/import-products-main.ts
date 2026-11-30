@@ -3,7 +3,7 @@ import 'dotenv/config';
 import { readFile } from 'node:fs/promises';
 import { DatabaseService } from '../database.service';
 import { PrismaProductStore } from '../../modules/product-management/infrastructure/prisma-product.store';
-import { MediaService } from '../../modules/media/application/media.service';
+import { MediaFacade } from '../../modules/media/application/media.facade';
 import { S3MediaStore } from '../../modules/media/infrastructure/s3-media.store';
 import { SharpImageProcessor } from '../../modules/media/infrastructure/sharp-image.processor';
 import { assertLocalImportTarget, importProducts } from './import-products';
@@ -15,7 +15,7 @@ export async function runImport() {
   const db = new DatabaseService();
   try {
     const products = new PrismaProductStore(db);
-    const media = new MediaService(new S3MediaStore(db), new SharpImageProcessor());
+    const media = new MediaFacade(new S3MediaStore(db), new SharpImageProcessor());
     const report = await importProducts(
       snapshot,
       {

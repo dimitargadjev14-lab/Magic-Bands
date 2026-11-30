@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+import { fixtureId } from '../../../test/fixtures/identity';
 import type { DatabaseService } from '../src/infrastructure/database.service';
 import { tokenDigest } from '../src/modules/identity/application/session-token';
 import { orderRow } from '../../../test/fixtures/checkout';
@@ -7,9 +7,10 @@ export async function orderFixtures(db: DatabaseService, project: string, custom
     await db.shopOrder.create({
       data: {
         ...orderRow,
-        id: randomUUID(),
-        quoteId: randomUUID(),
-        accessHash: tokenDigest(randomUUID()),
+        number: undefined,
+        id: fixtureId(`${project}:order:${i}`),
+        quoteId: fixtureId(`${project}:quote:${i}`),
+        accessHash: tokenDigest(fixtureId(`${project}:key:${i}`)),
         customerId,
         reserved: [],
         tracking: undefined,

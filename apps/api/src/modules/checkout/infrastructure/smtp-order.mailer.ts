@@ -1,3 +1,4 @@
+import { formatDate, formatMoney } from '@magic/contracts';
 import { Injectable } from '@nestjs/common';
 import { createTransport } from 'nodemailer';
 import { OrderMailer } from '../application/order.store';
@@ -34,12 +35,14 @@ export class SmtpOrderMailer extends OrderMailer {
         subject: bg ? 'Magic Bands — поръчка' : 'Magic Bands — order',
         text: [
           job.receipt.mode === 'demo' ? 'DEMO — TEST ORDER' : 'Magic Bands',
-          job.receipt.id,
+          job.receipt.publicNumber,
           eventLabels[job.event][job.input.locale],
-          `${bg ? 'Общо с доставка' : 'Total including delivery'}: ${(job.receipt.totalCents / 100).toFixed(2)} EUR`,
+          `${bg ? 'Общо с доставка' : 'Total including delivery'}: ${formatMoney(job.receipt.totalCents, job.input.locale)}`,
           bg ? 'Плащане с наложен платеж.' : 'Payment by cash on delivery.',
           ...(job.event === 'created'
-            ? [`${bg ? 'Резервация до' : 'Reservation until'}: ${job.receipt.expiresAt}`]
+            ? [
+                `${bg ? 'Резервация до' : 'Reservation until'}: ${formatDate(job.receipt.expiresAt, job.input.locale)}`,
+              ]
             : []),
         ].join('\n'),
       });

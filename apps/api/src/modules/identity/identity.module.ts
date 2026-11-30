@@ -1,12 +1,13 @@
+import { SessionReader } from './session-reader';
 import { Module } from '@nestjs/common';
 import { DatabaseModule } from '../../infrastructure/database.module';
 import { AuthGuard } from './api/auth.guard';
 import { PermissionGuard } from './api/permission.guard';
 import { IdentityController } from './api/identity.controller';
-import { IdentityService } from './application/identity.service';
+import { IdentityFacade } from './application/identity.facade';
 import { IdentityStore } from './application/identity.store';
 import { SessionStore, PasswordCodec, IdentityMailer } from './application/session.store';
-import { SessionService } from './application/session.service';
+import { SessionFacade } from './application/session.facade';
 import { PrismaSessionStore } from './infrastructure/prisma-session.store';
 import { ScryptPasswordCodec } from './infrastructure/password-codec';
 import { SmtpIdentityMailer } from './infrastructure/smtp-identity.mailer';
@@ -18,8 +19,9 @@ import { PrismaIdentityStore } from './infrastructure/prisma-identity.store';
   imports: [DatabaseModule],
   controllers: [IdentityController, SessionController],
   providers: [
-    IdentityService,
-    SessionService,
+    { provide: SessionReader, useExisting: SessionFacade },
+    IdentityFacade,
+    SessionFacade,
     OriginGuard,
     AuthGuard,
     PermissionGuard,
@@ -28,6 +30,6 @@ import { PrismaIdentityStore } from './infrastructure/prisma-identity.store';
     { provide: PasswordCodec, useClass: ScryptPasswordCodec },
     { provide: IdentityMailer, useClass: SmtpIdentityMailer },
   ],
-  exports: [OriginGuard, AuthGuard, PermissionGuard, IdentityService, SessionService],
+  exports: [SessionReader, OriginGuard, AuthGuard, PermissionGuard, IdentityFacade, SessionFacade],
 })
 export class IdentityModule {}

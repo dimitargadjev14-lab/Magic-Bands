@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures/test';
 
 test('@storefront-navigation skip link, collection and story work in both languages', async ({
   page,

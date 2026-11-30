@@ -37,7 +37,7 @@
   "saved": "Промяната е запазена.",
   "back": "Към каталога",
   "details": "Детайли",
-  "availability": "Наличност: {{count}}",
+  "availability": "Наличност: {{count, number}}",
   "outOfStock": "Изчерпан",
   "allCategories": "Всички категории",
   "chooseVariant": "Избери вариант",

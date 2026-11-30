@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures/test';
 import type { Page, TestInfo } from '@playwright/test';
-import { randomUUID } from 'node:crypto';
+import { scenarioId as randomUUID } from './fixtures/test';
 import { productInput } from '../test/fixtures/product';
 import type { ManagedProduct } from '../packages/contracts/src';
 

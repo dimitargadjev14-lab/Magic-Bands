@@ -1,3 +1,4 @@
+import { formatDate } from '../../../shared/i18n/format';
 import { useTranslation } from 'react-i18next';
 import type { OrderDetail as Detail } from '@magic/contracts';
 import { useLanguage } from '../../../shared/i18n/use-language';
@@ -9,7 +10,7 @@ export function OrderDetail({ order }: { order: Detail }) {
   return (
     <section className="order-detail">
       <h2>
-        {t('detail')} {receipt.id}
+        {t('detail')} {receipt.publicNumber}
       </h2>
       <p>
         {t(`status.${receipt.status}`)} · {t(`payment.${receipt.paymentStatus}`)}
@@ -30,7 +31,7 @@ export function OrderDetail({ order }: { order: Detail }) {
       )}
       {order.tracking && (
         <p>
-          {order.tracking[locale]} · {new Date(order.tracking.checkedAt).toLocaleString(locale)}
+          {order.tracking[locale]} · {formatDate(order.tracking.checkedAt, locale)}
         </p>
       )}
       <CheckoutSummary value={receipt} />
@@ -40,8 +41,8 @@ export function OrderDetail({ order }: { order: Detail }) {
           <ol>
             {order.history.map((entry) => (
               <li key={entry.id}>
-                {new Date(entry.createdAt).toLocaleString(locale)} · {t(`actions.${entry.action}`)}{' '}
-                · {entry.note} · {entry.actorId}
+                {formatDate(entry.createdAt, locale)} · {t(`actions.${entry.action}`)} ·{' '}
+                {entry.note} · {entry.actorId}
               </li>
             ))}
           </ol>

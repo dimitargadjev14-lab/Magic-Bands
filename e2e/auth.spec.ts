@@ -1,29 +1,8 @@
-import { expect, test } from '@playwright/test';
-import type { APIRequestContext, Page } from '@playwright/test';
+import { mailLink } from './fixtures/mail';
+import { scenarioId } from './fixtures/test';
+import { expect, test } from './fixtures/test';
+import type { Page } from '@playwright/test';
 
-async function mailLink(request: APIRequestContext, email: string, mode: string) {
-  let link = '';
-  await expect
-    .poll(async () => {
-      const response = await request.get(
-        `http://localhost:8025/api/v1/search?query=${encodeURIComponent(`to:${email}`)}`,
-      );
-      const data = (await response.json()) as { messages: { ID: string }[] };
-      for (const message of data.messages) {
-        const detail = (await (
-          await request.get(`http://localhost:8025/api/v1/message/${message.ID}`)
-        ).json()) as { Text: string };
-        const match = detail.Text.match(/http:\/\/localhost:3100\/account\?mode=[^\s]+/);
-        if (match && match[0].includes(`mode=${mode}`)) {
-          link = match[0];
-          return true;
-        }
-      }
-      return false;
-    })
-    .toBe(true);
-  return link;
-}
 async function fill(page: Page, email: string, password: string) {
   await page.getByLabel('Имейл', { exact: true }).fill(email);
   await page.getByLabel(/Парола/).fill(password);
@@ -33,7 +12,7 @@ test('@auth-lifecycle register, verify, login, reset and logout use real databas
   page,
   request,
 }, testInfo) => {
-  const email = `customer-${testInfo.project.name}-${Date.now()}@example.test`;
+  const email = `customer-${testInfo.project.name}-${scenarioId()}@example.test`;
   const password = 'initial password 123';
   const replacement = 'replacement password 456';
   await page.goto('/account');

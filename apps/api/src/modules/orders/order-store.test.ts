@@ -61,6 +61,14 @@ test('reads only audience-owned orders, maps safe details and paginates every ma
   expect(tx.shopOrder.count).toHaveBeenLastCalledWith({
     where: expect.objectContaining({ OR: expect.arrayContaining([{ id: orderId }]) }),
   });
+  await store.list(orderQuerySchema.parse({ search: 'MB-000001' }), { admin: true });
+  expect(tx.shopOrder.count).toHaveBeenLastCalledWith({
+    where: expect.objectContaining({ OR: expect.arrayContaining([{ number: 1 }]) }),
+  });
+  await store.list(orderQuerySchema.parse({ search: 'MB-9999999999' }), { admin: true });
+  expect(tx.shopOrder.count).toHaveBeenLastCalledWith({
+    where: expect.objectContaining({ OR: expect.not.arrayContaining([{ number: 9999999999 }]) }),
+  });
   tx.shopOrder.count.mockResolvedValue(0);
   expect((await store.list(orderQuerySchema.parse({ page: 3 }), { admin: true })).page).toBe(1);
   const detail = await store.detail(orderId, { admin: true });

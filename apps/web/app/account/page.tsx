@@ -1,5 +1,6 @@
 import { AccountScreen, ActionScreen } from '../../src/features/auth';
 import { tokenSchema } from '@magic/contracts';
+import { GuestOrderClaim } from '../../src/features/checkout';
 
 export default async function AccountPage({
   searchParams,
@@ -10,5 +11,9 @@ export default async function AccountPage({
   const token = tokenSchema.safeParse(params.token);
   if (token.success && (params.mode === 'verify' || params.mode === 'reset'))
     return <ActionScreen mode={params.mode} token={token.data} />;
-  return <AccountScreen />;
+  return (
+    <AccountScreen>
+      <GuestOrderClaim />
+    </AccountScreen>
+  );
 }

@@ -5,7 +5,7 @@ import { CartStore } from '../cart/application/cart.store';
 import { QuoteCartService } from '../cart/application/quote-cart.service';
 import { ShippingController } from './api/shipping.controller';
 import { ShippingGateway } from './application/shipping.gateway';
-import { ShippingService } from './application/shipping.service';
+import { ShippingFacade } from './application/shipping.facade';
 import { EcontShippingGateway } from './infrastructure/econt-shipping.gateway';
 import { ShippingModule } from './shipping.module';
 
@@ -38,7 +38,7 @@ test('shipping facade uses authoritative cart prices, counts packed items and re
     products = jest.fn().mockResolvedValue([managedProduct]);
   }
   const gateway = new Gateway();
-  const service = new ShippingService(gateway, new QuoteCartService(new Store()));
+  const service = new ShippingFacade(gateway, new QuoteCartService(new Store()));
   const controller = new ShippingController(service);
   await expect(controller.cities()).resolves.toEqual([city]);
   await expect(controller.offices(41)).resolves.toEqual([]);
@@ -63,7 +63,7 @@ test('shipping facade uses authoritative cart prices, counts packed items and re
   ).toBe(false);
   await expect(controller.quote({ cart: { items: [] }, delivery })).rejects.toThrow('INVALID_CART');
   expect(Reflect.getMetadata('controllers', ShippingModule)).toContain(ShippingController);
-  expect(Reflect.getMetadata('exports', ShippingModule)).toContain(ShippingService);
+  expect(Reflect.getMetadata('exports', ShippingModule)).toContain(ShippingFacade);
 });
 
 test('nomenclatures retain bilingual names and exclude lockers, mobile offices and other cities', async () => {

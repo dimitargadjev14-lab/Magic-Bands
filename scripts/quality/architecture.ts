@@ -9,11 +9,26 @@ function resolveReference(path: string, reference: string) {
 function hasMisplacedTransport(path: string, ui: boolean, store: boolean, http: boolean) {
   return path.startsWith('apps/web/') && !ui && !store && http && !path.includes('/shared/api/');
 }
+function backendModuleErrors(path: string, references: string[]) {
+  const module = /apps\/api\/src\/modules\/([^/]+)\//.exec(path)?.[1];
+  const failures: string[] = [];
+  for (const reference of references) {
+    const target = /apps\/api\/src\/modules\/([^/]+)\/(.+)/.exec(reference);
+    if (!module || !target || target[1] === module) continue;
+    if (!['public', 'public-infrastructure', 'public-module'].includes(target[2] as string))
+      failures.push(`${path}: Use the public backend module interface`);
+    if (target[2] === 'public-module' && !path.endsWith('.module.ts'))
+      failures.push(`${path}: Module composition belongs to module wiring`);
+    if (target[2] === 'public-infrastructure' && !path.includes('/infrastructure/'))
+      failures.push(`${path}: Only infrastructure can use transactional infrastructure interfaces`);
+  }
+  return failures;
+}
 export function architectureErrors(path: string, content: string): string[] {
   if (/\.(test|spec)\.tsx?$/.test(path)) return [];
   const { imports, http } = sourceReferences(content);
   const resolved = imports.map((reference) => resolveReference(path, reference));
-  const failures: string[] = [];
+  const failures: string[] = backendModuleErrors(path, resolved);
   const add = (invalid: boolean, rule: string) => {
     if (invalid) failures.push(`${path}: ${rule}`);
   };

@@ -38,6 +38,7 @@ const api = {
   place: jest.fn(),
   receipt: jest.fn(),
   cancel: jest.fn(),
+  claim: jest.fn(),
 };
 function wrapper({ children }: { children: ReactNode }) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
@@ -99,7 +100,7 @@ test('guest reviews authoritative totals, switches language without losing field
   expect(screen.getByLabelText('Full name')).toHaveValue('Test Buyer');
   expect(screen.getByRole('button', { name: 'Place order with obligation to pay' })).toBeEnabled();
   fireEvent.click(screen.getByRole('button', { name: 'Place order with obligation to pay' }));
-  await screen.findByText(orderRow.id);
+  await screen.findByText('MB-000001');
   expect(api.place).toHaveBeenCalledTimes(1);
   expect(JSON.parse(String(localStorage.getItem(cartStorageKey))).items).toEqual([]);
   fireEvent.click(screen.getByRole('button', { name: 'Cancel order' }));
@@ -146,13 +147,13 @@ test('lost response resumes same key after refresh, completed attempt is not con
   sessionStorage.setItem('magic-checkout-guest', JSON.stringify(attempt));
   api.receipt.mockResolvedValue(orderReceipt(orderRow));
   const recovered = render(<CheckoutPage />, { wrapper });
-  await screen.findByText(orderRow.id);
+  await screen.findByText('MB-000001');
   await waitFor(() =>
     expect(JSON.parse(String(sessionStorage.getItem('magic-checkout-guest'))).completed).toBe(true),
   );
   recovered.unmount();
   render(<CheckoutPage />, { wrapper });
-  await screen.findByText(orderRow.id);
+  await screen.findByText('MB-000001');
   expect(api.place).toHaveBeenCalledTimes(1);
 });
 test('state and storage validation handle unknown schemas, blocked storage and account remounts', async () => {
@@ -279,4 +280,35 @@ test('blocked attempt persistence prevents order submission and failed reset pre
   });
   act(() => result.current.reset());
   expect(result.current.attempt?.key).toBe(checkoutKey);
+});
+
+test.each(['quote', 'place'] as const)(
+  'expired session during %s offers inline sign-in and retains fields',
+  async (operation) => {
+    api[operation].mockRejectedValueOnce(new Error('CHECKOUT_401'));
+    render(<CheckoutPage />, { wrapper });
+    await fill();
+    fireEvent.click(screen.getByRole('button', { name: 'Провери цена и доставка' }));
+    if (operation === 'place')
+      fireEvent.click(
+        await screen.findByRole('button', { name: 'Поръчай със задължение за плащане' }),
+      );
+    expect(await screen.findByRole('region', { name: 'Влез отново' })).toBeInTheDocument();
+    if (operation === 'quote')
+      expect(screen.getByLabelText('Име и фамилия')).toHaveValue('Test Buyer');
+  },
+);
+test('failed draft cleanup during receipt recovery retains the pending attempt for a safe retry', async () => {
+  sessionStorage.setItem(
+    'magic-checkout-guest',
+    JSON.stringify({ key: checkoutKey, quoteId: checkoutQuote.id, completed: false }),
+  );
+  jest.spyOn(Storage.prototype, 'removeItem').mockImplementation(() => {
+    throw new Error('blocked');
+  });
+  api.receipt.mockResolvedValue(orderReceipt(orderRow));
+  const { result } = renderHook(() => useCheckout('guest'), { wrapper });
+  await waitFor(() => expect(result.current.receipt.isSuccess).toBe(true));
+  await waitFor(() => expect(result.current.storageError).toBe(true));
+  expect(result.current.attempt?.completed).toBe(false);
 });

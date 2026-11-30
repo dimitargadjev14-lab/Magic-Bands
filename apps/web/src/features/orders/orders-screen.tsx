@@ -1,4 +1,5 @@
 'use client';
+import { formatDate, formatMoney } from '../../shared/i18n/format';
 import { orderStatusSchema } from '@magic/contracts';
 import { useTranslation } from 'react-i18next';
 import { DataGrid } from '../../shared/data-grid/data-grid';
@@ -36,22 +37,23 @@ export function OrdersScreen({ admin = false }: { admin?: boolean }) {
           ...orderStatusSchema.options.map((value) => ({ value, label: t(`status.${value}`) })),
         ]}
         columns={[
-          { title: t('date'), cell: (row) => new Date(row.createdAt).toLocaleString(locale) },
+          { title: t('date'), cell: (row) => formatDate(row.createdAt, locale) },
           {
             title: t('number'),
             cell: (row) => (
-              <button className="order-number" onClick={() => state.select(row.id)}>
-                {row.id}
+              <button
+                className="order-number"
+                data-order-id={row.id}
+                onClick={() => state.select(row.id)}
+              >
+                {row.publicNumber}
               </button>
             ),
           },
           { title: t('statusLabel'), cell: (row) => t(`status.${row.status}`) },
           {
             title: t('total'),
-            cell: (row) =>
-              new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' }).format(
-                row.totalCents / 100,
-              ),
+            cell: (row) => formatMoney(row.totalCents, locale, 'EUR'),
           },
         ]}
       />

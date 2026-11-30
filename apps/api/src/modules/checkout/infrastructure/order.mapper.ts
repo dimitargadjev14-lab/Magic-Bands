@@ -5,6 +5,7 @@ export function orderReceipt(row: ShopOrder) {
   return orderReceiptSchema.parse({
     ...quote,
     id: row.id,
+    publicNumber: `MB-${String(row.number).padStart(6, '0')}`,
     createdAt: row.createdAt.toISOString(),
     expiresAt: row.expiresAt.toISOString(),
     status: row.status,

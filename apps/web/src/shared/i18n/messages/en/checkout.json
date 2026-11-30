@@ -44,5 +44,13 @@
   "working": "Processing…",
   "error": "The action did not complete. Sign in again if your session expired. Review again if prices or stock changed.",
   "citySearch": "Search city or postcode",
-  "cityMatches": "Matches: {{count}}. Up to 50 matches and your selected city are shown. Refine your search if your city is missing."
+  "cityMatches": "Matches: {{count, number}}. Up to 50 matches and your selected city are shown. Refine your search if your city is missing.",
+  "signInAgain": "Sign in again",
+  "sessionExpired": "Your session expired. Sign in again, then review or retry the action. Your details are saved.",
+  "sessionRestored": "You are signed in. Review again or retry the order.",
+  "claim": "Add guest order to account",
+  "claimExplanation": "Use a verified account with the same email as the guest purchase in this browser.",
+  "claimed": "The order was added to your account.",
+  "claimFailed": "We could not link the order. Check your account and purchase email.",
+  "saveToAccount": "Sign in or register to save the order to your account"
 }

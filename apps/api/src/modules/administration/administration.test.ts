@@ -1,7 +1,7 @@
 import 'reflect-metadata';
 import { AdministrationController } from './api/administration.controller';
 import { StoreSettingsController } from './api/store-settings.controller';
-import { AdministrationService } from './application/administration.service';
+import { AdministrationFacade } from './application/administration.facade';
 import { AdministrationStore } from './application/administration.store';
 import { PrismaAdministrationStore } from './infrastructure/prisma-administration.store';
 import { DatabaseService } from '../../infrastructure/database.service';
@@ -16,7 +16,7 @@ class Store extends AdministrationStore {
 }
 test('controllers validate strict bounded requests and delegate through use cases', async () => {
   const store = new Store();
-  const service = new AdministrationService(store);
+  const service = new AdministrationFacade(store);
   const controller = new AdministrationController(service);
   await expect(controller.overview()).resolves.toEqual({ products: 2, activeProducts: 1 });
   await expect(controller.accounts({})).resolves.toEqual({ items: [], total: 0, page: 1 });

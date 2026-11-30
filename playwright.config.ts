@@ -20,10 +20,10 @@ if (selected && !projects.some((project) => project.name === selected))
   throw new Error('Unknown E2E_PROJECT');
 export default defineConfig({
   testDir: './e2e',
-  fullyParallel: true,
+  fullyParallel: false,
   forbidOnly: Boolean(process.env.CI),
   retries: 0,
-  workers: 2,
+  workers: 1,
   reporter: [
     ['list'],
     ['html', { open: 'never', outputFolder: 'playwright-report/' + (selected ?? 'all') }],
@@ -44,7 +44,7 @@ export default defineConfig({
 
     {
       command:
-        'pnpm --filter @magic/api db:migrate && pnpm --filter @magic/api db:seed && pnpm --filter @magic/api exec tsx test/admin-fixtures.ts && pnpm --filter @magic/api exec tsx test/e2e-server.ts',
+        'pnpm --filter @magic/api db:migrate && pnpm --filter @magic/api exec tsx test/e2e-server.ts',
       url: 'http://localhost:4100/products',
       reuseExistingServer: false,
       timeout: 120_000,

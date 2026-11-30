@@ -11,6 +11,7 @@ import { createCheckoutRepository } from '../api/checkout.repository';
 import { checkoutInput, createCheckoutStore } from '../store/checkout.store';
 import { readAttempt } from '../store/checkout-attempt';
 import type { CheckoutAttempt } from '../store/checkout-attempt';
+import { readDraft, writeDraft } from '../store/checkout-draft';
 export function useCheckout(owner: string) {
   const [store] = useState(createCheckoutStore);
   const state = useStore(store);
@@ -24,11 +25,21 @@ export function useCheckout(owner: string) {
   useEffect(() => {
     try {
       setAttempt(readAttempt(sessionStorage, storageKey));
+      const draft = readDraft(sessionStorage, owner);
+      if (draft) store.getState().change(draft);
     } catch {
       setStorageError(true);
     }
     setReady(true);
   }, [storageKey]);
+  useEffect(() => {
+    if (!ready) return;
+    try {
+      writeDraft(sessionStorage, owner, state.fields);
+    } catch {
+      setStorageError(true);
+    }
+  }, [ready, owner, state.fields]);
   const items = cart.items.map(({ observedUnitCents: _price, ...item }) => item);
   const input = checkoutInput(state.fields, { items }, locale);
   const cities = useQuery({
@@ -62,6 +73,7 @@ export function useCheckout(owner: string) {
   }
   function complete(value: OrderReceipt, current: CheckoutAttempt) {
     if (current.completed) return;
+    sessionStorage.removeItem(`magic-draft-${owner}`);
     saveAttempt({ ...current, completed: true });
     cart.consume(value.lines.map((line) => line.item));
   }
