@@ -2,6 +2,7 @@ import 'reflect-metadata';
 import { NestFactory } from '@nestjs/core';
 import { bootstrap } from './bootstrap';
 import { AppModule } from './app.module';
+import { SafeLogger } from './infrastructure/safe-logger';
 
 jest.mock('@nestjs/core', () => ({
   ...jest.requireActual('@nestjs/core'),
@@ -15,7 +16,7 @@ test('wires application, CORS, shutdown hooks and listener', async () => {
   };
   jest.mocked(NestFactory.create).mockResolvedValue(app as never);
   await expect(bootstrap(4100, 'http://localhost:3100')).resolves.toBe(app);
-  expect(NestFactory.create).toHaveBeenCalledWith(AppModule);
+  expect(NestFactory.create).toHaveBeenCalledWith(AppModule, { logger: expect.any(SafeLogger) });
   await bootstrap(4100, 'http://localhost:3100', '0.0.0.0');
   expect(app.listen).toHaveBeenLastCalledWith(4100, '0.0.0.0');
   expect(app.enableCors).toHaveBeenCalledWith({

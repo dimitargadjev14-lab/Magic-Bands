@@ -1,7 +1,7 @@
 # Railway и Cloudflare
 
 Избрани от собственика за P6. Създаден е Magic Bands
-проект в Railway с отделна staging среда; deployment се подготвя. Собственикът активира R2; създаден е частен bucket
+проект в Railway с работеща отделна staging среда. Собственикът активира R2; създаден е частен bucket
 `magic-bands-staging-media` (Standard, Eastern Europe).
 Не променяме останалите проекти и домейни в тези акаунти.
 
@@ -185,3 +185,5 @@ GitHub deployment. `infra/railway-services.json` записва приложен
 RAM/CPU лимитите ограничават ресурсите, но не са месечен разходен таван.
 Общият workspace лимит е непроменен; $10 е цел, която трябва да се наблюдава.
 R2 ключът трябва да се подмени преди 30 декември 2026 г.
+
+Архивиране, проверен restore и мониторинг: [Operations](operations.md).

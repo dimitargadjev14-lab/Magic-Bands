@@ -16,10 +16,12 @@ test('starts API from environment', async () => {
 test('reports startup failure with nonzero exit', async () => {
   jest.resetModules();
   const module = await import('./bootstrap');
-  jest.mocked(module.bootstrap).mockRejectedValue(new Error('failed'));
+  jest
+    .mocked(module.bootstrap)
+    .mockRejectedValue(new Error('postgresql://private:password@db customer@example.test'));
   const error = jest.spyOn(console, 'error').mockImplementation(() => undefined);
   await import('./main');
   await Promise.resolve();
   expect(process.exitCode).toBe(1);
-  expect(error).toHaveBeenCalled();
+  expect(error).toHaveBeenCalledWith(JSON.stringify({ event: 'startup_failed' }));
 });

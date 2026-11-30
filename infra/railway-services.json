@@ -43,5 +43,33 @@
       "memoryGB": 0.125,
       "vCPUs": 0.1
     }
+  },
+  "backup": {
+    "settings": {
+      "builder": "RAILPACK",
+      "buildCommand": "pnpm db:generate && pnpm exec turbo build --filter=@magic/api...",
+      "startCommand": "node apps/api/dist/infrastructure/operations/main.js",
+      "cronSchedule": "15 3 * * *",
+      "restartPolicyType": "NEVER",
+      "restartPolicyMaxRetries": 0
+    },
+    "limits": {
+      "memoryGB": 0.5,
+      "vCPUs": 0.25
+    }
+  },
+  "monitor": {
+    "settings": {
+      "builder": "RAILPACK",
+      "buildCommand": "pnpm db:generate && pnpm exec turbo build --filter=@magic/api...",
+      "startCommand": "node apps/api/dist/infrastructure/operations/main.js",
+      "cronSchedule": "*/15 * * * *",
+      "restartPolicyType": "NEVER",
+      "restartPolicyMaxRetries": 0
+    },
+    "limits": {
+      "memoryGB": 0.25,
+      "vCPUs": 0.25
+    }
   }
 }
