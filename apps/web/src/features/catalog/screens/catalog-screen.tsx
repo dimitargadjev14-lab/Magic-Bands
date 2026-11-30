@@ -1,4 +1,5 @@
 'use client';
+import { Loading } from '../../../shared/feedback/loading';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@magic/ui';
 import { CatalogHero } from '../components/catalog-hero';
@@ -54,9 +55,9 @@ export function CatalogScreen() {
           <span>{common('total', { count: catalog.total })}</span>
         </div>
         {catalog.loading && (
-          <p className="catalog-state" role="status">
-            {t('loading')}
-          </p>
+          <div className="catalog-state">
+            <Loading label={t('loading')} />
+          </div>
         )}
         {catalog.failed && (
           <div className="catalog-state" role="alert">

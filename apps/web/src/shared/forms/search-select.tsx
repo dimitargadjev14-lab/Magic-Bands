@@ -52,6 +52,7 @@ export function SearchSelect({
         aria-haspopup="listbox"
         aria-invalid={invalid}
         disabled={disabled}
+        onMouseDown={(event) => event.preventDefault()}
         onClick={() => {
           setOpen(!open);
           setSearch('');
@@ -104,6 +105,7 @@ export function SearchSelect({
                 key={option.value}
                 aria-selected={option.value === value}
                 className={index === active ? 'is-active' : ''}
+                onMouseDown={(event) => event.preventDefault()}
                 onClick={() => select(option.value)}
               >
                 {option.label}

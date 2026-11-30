@@ -1,6 +1,6 @@
 /** @jest-environment jsdom */
 import '@testing-library/jest-dom';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { createEvent, fireEvent, render, screen } from '@testing-library/react';
 import { SearchSelect } from './search-select';
 import { PasswordField } from './password-field';
 import { Loading } from '../feedback/loading';
@@ -20,8 +20,15 @@ test('search select bounds results, supports keyboard selection, escape, blur an
     { wrapper: LanguageProvider },
   );
   const trigger = screen.getByRole('combobox', { name: 'City' });
+  const triggerPointer = createEvent.mouseDown(trigger);
+  fireEvent(trigger, triggerPointer);
+  expect(triggerPointer.defaultPrevented).toBe(true);
   fireEvent.click(trigger);
   expect(screen.getAllByRole('option')).toHaveLength(50);
+  const option = screen.getByRole('option', { name: 'City 0' });
+  const pointer = createEvent.mouseDown(option);
+  fireEvent(option, pointer);
+  expect(pointer.defaultPrevented).toBe(true);
   const search = screen.getByRole('combobox', { name: 'Търси: City' });
   fireEvent.keyDown(search, { key: 'ArrowUp' });
   fireEvent.keyDown(search, { key: 'ArrowDown' });

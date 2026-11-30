@@ -140,6 +140,9 @@ test('@accessibility-commerce bounded city search, product, cart, checkout and a
   const city = page.getByRole('combobox', { name: 'Населено място', exact: true });
   await city.click();
   await expect(page.getByRole('listbox').getByRole('option')).toHaveCount(50);
+  await city.click();
+  await expect(page.getByRole('listbox')).toHaveCount(0);
+  await city.click();
   await page.getByRole('combobox', { name: 'Търси: Населено място', exact: true }).fill('Sofia');
   await expect(page.getByRole('listbox').getByRole('option')).toHaveCount(1);
   await page.getByRole('option', { name: 'София (1000)' }).click();
