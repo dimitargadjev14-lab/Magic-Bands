@@ -8,7 +8,7 @@ async function create(page: Page, project: string, customizable = false) {
   await page.goto('/account');
   await page.getByLabel('Имейл', { exact: true }).fill('admin-' + project + '@example.test');
   await page.getByLabel(/Парола/).fill('Admin fixture password 123');
-  await page.locator('form').getByRole('button').click();
+  await page.locator('form').locator('button[type="submit"]').click();
   await expect(page.getByRole('link', { name: 'Администрация', exact: true })).toBeVisible();
   const input: ProductInput = {
     ...productInput,

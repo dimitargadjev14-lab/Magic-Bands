@@ -7,7 +7,7 @@ test('@ui-grid server paging, filters, sorting, language persistence, role toast
   await page.goto('/account');
   await page.getByLabel('Имейл', { exact: true }).fill(email);
   await page.getByLabel(/Парола/).fill('Admin fixture password 123');
-  await page.locator('form').getByRole('button').click();
+  await page.locator('form').locator('button[type="submit"]').click();
   await expect(page.getByText(email, { exact: true })).toBeVisible();
   await page.goto('/admin/accounts');
   await page.getByLabel('Търси по имейл').fill(prefix);
@@ -31,6 +31,7 @@ test('@ui-grid server paging, filters, sorting, language persistence, role toast
   const target = prefix + '-22@example.test';
   const row = page.getByRole('row').filter({ hasText: target });
   await row.getByRole('combobox').selectOption('admin');
+  page.once('dialog', (dialog) => dialog.accept());
   await row.getByRole('button', { name: 'Apply', exact: true }).click();
   await expect(page.getByRole('status')).toContainText('saved');
   await page.screenshot({ path: info.outputPath('grid-toast.png'), fullPage: true });

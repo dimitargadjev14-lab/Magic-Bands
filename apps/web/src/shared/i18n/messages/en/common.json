@@ -40,5 +40,16 @@
   "pageMissingHelp": "The address may have changed or this page may no longer exist.",
   "unexpectedError": "Something went wrong",
   "unexpectedErrorHelp": "This page could not load. Try again or return to the store.",
-  "backToStore": "Back to the store"
+  "backToStore": "Back to the store",
+  "chooseOption": "Choose…",
+  "searchWithin": "Search: {{label}}",
+  "matchingOptions": "Matches: {{count}}. Refine your search if needed.",
+  "noOptions": "No matches",
+  "sortDateAsc": "Oldest first",
+  "sortDateDesc": "Newest first",
+  "sortNameAsc": "Name A–Z",
+  "sortNameDesc": "Name Z–A",
+  "sortEmailAsc": "Email A–Z",
+  "sortEmailDesc": "Email Z–A",
+  "closeMenu": "Close menu"
 }

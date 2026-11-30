@@ -51,6 +51,7 @@ function wrapper({ children }: { children: ReactNode }) {
   );
 }
 beforeEach(() => {
+  jest.spyOn(window, 'confirm').mockReturnValue(true);
   Object.defineProperty(crypto, 'randomUUID', { configurable: true, value: () => checkoutKey });
   localStorage.clear();
   sessionStorage.clear();
@@ -80,10 +81,13 @@ async function fill() {
   fireEvent.change(screen.getByLabelText('Име и фамилия'), { target: { value: 'Test Buyer' } });
   fireEvent.change(screen.getByLabelText('Имейл'), { target: { value: 'checkout@example.test' } });
   fireEvent.change(screen.getByLabelText('Телефон'), { target: { value: '0888123456' } });
-  await screen.findByRole('option', { name: 'София (1000)' });
-  fireEvent.change(screen.getByLabelText('Населено място'), { target: { value: '41' } });
-  await screen.findByRole('option', { name: /Стрелбище —/ });
-  fireEvent.change(screen.getByLabelText('Офис на Еконт'), { target: { value: '1171' } });
+  fireEvent.click(screen.getByRole('combobox', { name: 'Населено място' }));
+  fireEvent.click(await screen.findByRole('option', { name: 'София (1000)' }));
+  await waitFor(() =>
+    expect(screen.getByRole('combobox', { name: 'Офис на Еконт' })).toBeEnabled(),
+  );
+  fireEvent.click(screen.getByRole('combobox', { name: 'Офис на Еконт' }));
+  fireEvent.click(await screen.findByRole('option', { name: /Стрелбище —/ }));
 }
 test('guest reviews authoritative totals, switches language without losing fields, orders once and cancels', async () => {
   render(
@@ -105,7 +109,7 @@ test('guest reviews authoritative totals, switches language without losing field
   expect(JSON.parse(String(localStorage.getItem(cartStorageKey))).items).toEqual([]);
   fireEvent.click(screen.getByRole('button', { name: 'Cancel order' }));
   await screen.findByText('Cancelled');
-  fireEvent.click(screen.getByRole('button', { name: 'New order' }));
+  fireEvent.click(screen.getByRole('link', { name: 'Continue shopping' }));
   await screen.findByText('Checkout', { selector: 'h1' });
 });
 test('address checkout supports fields, prevents changed-form submission and reports retryable provider errors', async () => {
@@ -311,4 +315,27 @@ test('failed draft cleanup during receipt recovery retains the pending attempt f
   await waitFor(() => expect(result.current.receipt.isSuccess).toBe(true));
   await waitFor(() => expect(result.current.storageError).toBe(true));
   expect(result.current.attempt?.completed).toBe(false);
+});
+
+test('invalid checkout shows inline errors, focuses a field and does not request a quote', async () => {
+  render(<CheckoutPage />, { wrapper });
+  const review = await screen.findByRole('button', { name: 'Провери цена и доставка' });
+  await waitFor(() => expect(review).toBeEnabled());
+  fireEvent.click(review);
+  await screen.findByText('Въведи валиден имейл адрес.');
+  await waitFor(() => expect(screen.getByLabelText('Име и фамилия')).toHaveFocus());
+  expect(api.quote).not.toHaveBeenCalled();
+});
+test('profile email prefill is editable and saved draft wins on return', async () => {
+  const { result, unmount } = renderHook(
+    () => useCheckout('profile-owner', 'profile@example.test'),
+    { wrapper },
+  );
+  await waitFor(() => expect(result.current.ready).toBe(true));
+  expect(result.current.fields.email).toBe('profile@example.test');
+  act(() => result.current.change({ email: 'delivery@example.test' }));
+  unmount();
+  const next = renderHook(() => useCheckout('profile-owner', 'profile@example.test'), { wrapper });
+  await waitFor(() => expect(next.result.current.ready).toBe(true));
+  expect(next.result.current.fields.email).toBe('delivery@example.test');
 });

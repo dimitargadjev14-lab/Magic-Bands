@@ -1,3 +1,4 @@
+import { Loading } from '../../../shared/feedback/loading';
 import { Toast } from '../../../shared/feedback/toast';
 import { useTranslation } from 'react-i18next';
 import type { ProductInput } from '@magic/contracts';
@@ -88,7 +89,7 @@ export function ProductEditor({
           }}
         />
       </label>
-      {state.upload.isPending && <p role="status">{t('uploading')}</p>}
+      {state.upload.isPending && <Loading />}
       {state.upload.isError && <Toast error>{t('uploadError')}</Toast>}
       {draft.variants.map((value, index) => (
         <VariantEditor

@@ -39,3 +39,23 @@ test('management validates inputs and preserves authenticated audience', async (
       'orders:manage',
     );
 });
+
+test('customer endpoint only accepts cancellation and uses authenticated identity', async () => {
+  const controller = new CustomerOrdersController(service);
+  const input = { key: checkoutKey, revision: 0, action: 'cancel', note: 'Customer cancelled' };
+  await controller.cancel(orderId, request, input);
+  expect(store.change).toHaveBeenLastCalledWith(
+    orderId,
+    checkoutKey,
+    expect.objectContaining({ action: 'cancel' }),
+    true,
+  );
+  expect(() => service.cancelOwn(orderId, checkoutKey, {})).toThrow('INVALID_CANCEL_COMMAND');
+  for (const extra of [{ restock: true }, { shipmentNumber: '123456' }])
+    expect(() => service.cancelOwn(orderId, checkoutKey, { ...input, ...extra })).toThrow(
+      'INVALID_CANCEL_COMMAND',
+    );
+  expect(() => service.cancelOwn(orderId, checkoutKey, { ...input, action: 'ship' })).toThrow(
+    'INVALID_CANCEL_COMMAND',
+  );
+});

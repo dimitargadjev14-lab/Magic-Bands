@@ -1,3 +1,4 @@
+import { cancelPreparedOrder } from './customer-cancellation';
 import { Inject, Injectable } from '@nestjs/common';
 import { orderCommandSchema } from '@magic/contracts';
 import type { OrderCommand, OrderQuery } from '@magic/contracts';
@@ -18,9 +19,16 @@ export class PrismaManagementStore extends ManagementStore {
   detail(id: string, audience: Audience) {
     return readOrder(this.db, id, audience);
   }
-  async change(id: string, actorId: string, command: OrderCommand) {
-    const applied = await writeOrder(this.db, id, actorId, command);
-    const order = await this.detail(id, { admin: true });
+  async change(id: string, actorId: string, command: OrderCommand, customerOnly = false) {
+    if (
+      customerOnly &&
+      command.action === 'cancel' &&
+      (await cancelPreparedOrder(this.db, id, actorId, command))
+    )
+      return this.detail(id, { customerId: actorId });
+    const applied = await writeOrder(this.db, id, actorId, command, customerOnly);
+    const audience = customerOnly ? { customerId: actorId } : { admin: true as const };
+    const order = await this.detail(id, audience);
     if (!applied) return order;
     // A create attempt is committed as uncertain BEFORE any provider call. Never retry it blindly.
     if (command.action === 'label') {
@@ -49,6 +57,6 @@ export class PrismaManagementStore extends ManagementStore {
         },
       });
     }
-    return this.detail(id, { admin: true });
+    return this.detail(id, audience);
   }
 }

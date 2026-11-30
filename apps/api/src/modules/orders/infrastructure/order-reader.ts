@@ -6,14 +6,18 @@ import type { DatabaseService } from '../../../infrastructure/database.service';
 import { orderReceipt } from '../../checkout/public-infrastructure';
 import type { Audience } from '../application/management.store';
 export async function listOrders(db: DatabaseService, input: OrderQuery, audience: Audience) {
+  const number = input.search
+    .trim()
+    .toUpperCase()
+    .replace(/^MB-?\s*/, '');
   const where: Prisma.ShopOrderWhereInput = {
     ...('customerId' in audience ? { customerId: audience.customerId } : {}),
     ...(input.filter === 'all' ? {} : { status: input.filter }),
     ...(input.search
       ? {
           OR: [
-            ...(/^MB-[0-9]{6,10}$/.test(input.search) && Number(input.search.slice(3)) <= 2147483647
-              ? [{ number: Number(input.search.slice(3)) }]
+            ...(/^[0-9]{1,10}$/.test(number) && Number(number) <= 2147483647
+              ? [{ number: Number(number) }]
               : []),
             ...(orderReceiptSchema.shape.id.safeParse(input.search).success
               ? [{ id: input.search }]
@@ -34,7 +38,14 @@ export async function listOrders(db: DatabaseService, input: OrderQuery, audienc
         skip: (page - 1) * input.size,
         orderBy: [{ createdAt: input.direction }, { id: input.direction }],
       });
-      return { items: rows.map(orderReceipt), total, page };
+      return {
+        items: rows.map((row) => ({
+          ...orderReceipt(row),
+          contact: checkoutInputSchema.parse(row.input).contact,
+        })),
+        total,
+        page,
+      };
     },
     { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead },
   );

@@ -11,7 +11,17 @@ export const checkoutInputSchema = z
       .object({
         name: z.string().trim().min(3).max(120),
         email: emailSchema,
-        phone: z.string().regex(/^(?:\+359|0)[0-9]{9}$/),
+        phone: z
+          .string()
+          .trim()
+          .regex(/^(?:\+?359|0)[0-9]{9}$/)
+          .transform((phone) =>
+            phone.startsWith('0')
+              ? `+359${phone.slice(1)}`
+              : phone.startsWith('+')
+                ? phone
+                : `+${phone}`,
+          ),
       })
       .strict(),
     locale: z.enum(['bg', 'en']),

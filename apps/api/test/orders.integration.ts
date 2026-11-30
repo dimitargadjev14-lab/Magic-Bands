@@ -29,7 +29,8 @@ void test('orders enforce roles and ownership, serialize actions, recover ambigu
   const customers: string[] = [],
     orders: string[] = [];
   const create = EcontClient.prototype.create,
-    read = EcontClient.prototype.read;
+    read = EcontClient.prototype.read,
+    cancel = EcontClient.prototype.cancel;
   let labelCalls = 0;
   EcontClient.prototype.create = async () => {
     labelCalls++;
@@ -184,6 +185,47 @@ void test('orders enforce roles and ownership, serialize actions, recover ambigu
     assert.equal(customer.receipt.status, 'returned');
     assert.equal(JSON.stringify(customer).includes('accessHash'), false);
     await checkOrderInventory(db, orders, stockProduct, admin.cookie, request);
+    const cancelling = orders[4];
+    assert.ok(cancelling);
+    await db.shopOrder.update({
+      where: { id: cancelling },
+      data: {
+        status: 'preparing',
+        shipmentStatus: 'ready',
+        shipmentNumber: '987654321',
+      },
+    });
+    let cancellationCalls = 0;
+    EcontClient.prototype.cancel = async () => {
+      cancellationCalls++;
+      throw new Error('lost carrier response');
+    };
+    const cancelCommand = {
+      key: randomUUID(),
+      revision: 0,
+      action: 'cancel',
+      note: 'Customer cancellation',
+    };
+    assert.equal((await request('/orders/' + cancelling, other.cookie, cancelCommand)).status, 404);
+    assert.equal(cancellationCalls, 0);
+    assert.equal((await request('/orders/' + cancelling, owner.cookie, cancelCommand)).status, 500);
+    assert.equal((await request('/orders/' + cancelling, owner.cookie, cancelCommand)).status, 409);
+    assert.equal(
+      (
+        await request('/orders/' + cancelling, owner.cookie, {
+          ...cancelCommand,
+          key: randomUUID(),
+          revision: 1,
+        })
+      ).status,
+      409,
+    );
+    assert.equal(cancellationCalls, 1);
+    const uncertain = await db.shopOrder.findUniqueOrThrow({ where: { id: cancelling } });
+    assert.equal(uncertain.status, 'preparing');
+    assert.equal(uncertain.shipmentStatus, 'uncertain');
+    assert.equal(await db.orderOutbox.count({ where: { orderId: cancelling } }), 0);
+    assert.equal(await db.orderAudit.count({ where: { orderId: cancelling } }), 1);
     const expired = orders[1];
     assert.ok(expired);
     await db.shopOrder.update({ where: { id: expired }, data: { expiresAt: new Date(0) } });
@@ -195,6 +237,7 @@ void test('orders enforce roles and ownership, serialize actions, recover ambigu
   } finally {
     EcontClient.prototype.create = create;
     EcontClient.prototype.read = read;
+    EcontClient.prototype.cancel = cancel;
     await db.orderAudit.deleteMany({ where: { orderId: { in: orders } } });
     await db.orderOutbox.deleteMany({ where: { orderId: { in: orders } } });
     await db.shopOrder.deleteMany({ where: { id: { in: orders } } });

@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { checkoutErrors } from '../store/checkout-validation';
 import type { OrderReceipt } from '@magic/contracts';
 import { useTranslation } from 'react-i18next';
 import type { useCheckout } from '../hooks/use-checkout';
@@ -16,22 +18,30 @@ export function CheckoutContent(props: Props) {
 function Outcome({ state, busy, value }: Props & { value: OrderReceipt }) {
   const { t } = useTranslation('checkout');
   return (
-    <>
-      <p>
+    <section className="checkout-outcome">
+      <p className="order-confirmation-number">
         {t('order')}: <strong>{value.publicNumber}</strong>
       </p>
       <p>{t(`status.${value.status}`)}</p>
       <CheckoutSummary value={value} />
-      <a href="/account">{t('saveToAccount')}</a>
-      {value.status === 'pending' && (
-        <button disabled={busy} onClick={() => state.cancel.mutate()}>
-          {t('cancel')}
-        </button>
-      )}
-      <button disabled={busy} onClick={state.reset}>
-        {t('newOrder')}
-      </button>
-    </>
+      <div className="checkout-outcome-actions">
+        <a href="/account">{t('saveToAccount')}</a>
+        {value.status === 'pending' && (
+          <button
+            disabled={busy}
+            className="button-secondary"
+            onClick={() => {
+              if (window.confirm(t('cancelConfirm'))) state.cancel.mutate();
+            }}
+          >
+            {t('cancel')}
+          </button>
+        )}
+        <a className="button" href="/#catalog" onClick={state.reset}>
+          {t('newOrder')}
+        </a>
+      </div>
+    </section>
   );
 }
 function Recovery({ state, busy }: Props) {
@@ -54,10 +64,15 @@ function Recovery({ state, busy }: Props) {
 }
 function Form({ state, busy }: Props) {
   const { t } = useTranslation('checkout');
+  const [submitted, setSubmitted] = useState(false);
+  const errors = checkoutErrors(state.input);
   return (
     <div className="checkout-layout">
       <section className="checkout-details">
         <CheckoutForm
+          errors={errors}
+          submitted={submitted}
+          officesLoading={state.offices.isFetching}
           fields={state.fields}
           change={state.change}
           cities={state.cities.data ?? []}
@@ -78,8 +93,16 @@ function Form({ state, busy }: Props) {
           </p>
         )}
         <button
-          disabled={!state.ready || !state.valid || busy || state.storageError}
-          onClick={state.review}
+          disabled={!state.ready || busy || state.storageError}
+          onClick={(event) => {
+            const section = event.currentTarget.closest('section');
+            setSubmitted(true);
+            if (state.valid) state.review();
+            else
+              requestAnimationFrame(() =>
+                (section?.querySelector('[aria-invalid="true"]') as HTMLElement | null)?.focus(),
+              );
+          }}
         >
           {t('review')}
         </button>

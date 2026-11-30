@@ -1,4 +1,5 @@
 'use client';
+import { Loading } from '../../../shared/feedback/loading';
 import { Toast } from '../../../shared/feedback/toast';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@magic/ui';
@@ -8,7 +9,7 @@ import { SettingsEditor } from './settings-editor';
 export function SettingsScreen() {
   const { t } = useTranslation('admin');
   const { query, save } = useStoreSettings();
-  if (query.isPending) return <p role="status">{t('loading')}</p>;
+  if (query.isPending) return <Loading />;
   if (query.isError)
     return (
       <div role="alert">

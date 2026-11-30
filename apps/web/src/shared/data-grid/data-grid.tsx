@@ -1,9 +1,11 @@
+import { Loading } from '../feedback/loading';
 import type { ReactNode } from 'react';
 import type { GridQuery } from '@magic/contracts';
 import { useTranslation } from 'react-i18next';
 export type GridColumn<T> = { title: string; cell: (row: T) => ReactNode };
 type Props<T> = {
   title: string;
+  sortBy?: 'Date' | 'Name' | 'Email';
   columns: GridColumn<T>[];
   rows: T[];
   rowId: (row: T) => string;
@@ -50,14 +52,14 @@ export function DataGrid<T>(props: Props<T>) {
             value={input.direction}
             onChange={(e) => change({ direction: e.target.value as GridQuery['direction'] })}
           >
-            <option value="asc">{t('ascending')}</option>
-            <option value="desc">{t('descending')}</option>
+            <option value="asc">{t(`sort${props.sortBy ?? 'Name'}Asc`)}</option>
+            <option value="desc">{t(`sort${props.sortBy ?? 'Name'}Desc`)}</option>
           </select>
         </label>
       </div>
       {props.loading ? (
-        <p className="grid-state" role="status">
-          {t('loading')}
+        <p className="grid-state">
+          <Loading />
         </p>
       ) : props.failed ? (
         <div className="grid-state" role="alert">

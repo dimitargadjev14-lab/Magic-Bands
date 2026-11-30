@@ -184,3 +184,43 @@ test('reconciliation and tracking validate provider status before persisting it'
     'SHIPMENT_STATUS_UNAVAILABLE',
   );
 });
+
+test('customer cancellation checks ownership under lock, prevents other commands and hides admin history', async () => {
+  tx.shopOrder.findUnique.mockResolvedValue(null);
+  await expect(store.change(orderId, checkoutKey, command('cancel'), true)).rejects.toThrow();
+  tx.shopOrder.findUnique.mockResolvedValue({ ...orderRow, customerId: 'other' });
+  await expect(store.change(orderId, checkoutKey, command('cancel'), true)).rejects.toThrow();
+  tx.shopOrder.findUnique.mockResolvedValue({ ...orderRow, customerId: checkoutKey });
+  await expect(store.change(orderId, checkoutKey, command('confirm'), true)).rejects.toThrow(
+    'CUSTOMER_CANCEL_ONLY',
+  );
+  const result = await store.change(orderId, checkoutKey, command('cancel'), true);
+  expect(result.history).toEqual([]);
+  expect(tx.shopOrder.findFirst).toHaveBeenLastCalledWith({
+    where: { id: orderId, customerId: checkoutKey },
+  });
+  expect(tx.productVariant.updateMany).toHaveBeenCalledTimes(1);
+});
+test.each(['1', '000001', 'mb-000001', 'MB- 000001'])(
+  'order search accepts customer-facing number %s',
+  async (search) => {
+    const result = await store.list(orderQuerySchema.parse({ search }), {
+      customerId: checkoutKey,
+    });
+    expect(tx.shopOrder.count).toHaveBeenLastCalledWith({
+      where: expect.objectContaining({
+        customerId: checkoutKey,
+        OR: expect.arrayContaining([{ number: 1 }]),
+      }),
+    });
+    expect(result.items[0]?.contact.email).toBe(orderRow.input.contact.email);
+  },
+);
+
+test('customer writes recheck missing or foreign ownership inside the final transaction', async () => {
+  for (const row of [null, { ...orderRow, customerId: 'other' }]) {
+    tx.shopOrder.findUnique.mockResolvedValue(row);
+    await expect(writeOrder(db, orderId, checkoutKey, command('cancel'), true)).rejects.toThrow();
+  }
+  expect(tx.shopOrder.update).not.toHaveBeenCalled();
+});

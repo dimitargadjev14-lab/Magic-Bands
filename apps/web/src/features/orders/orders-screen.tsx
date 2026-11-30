@@ -1,4 +1,5 @@
 'use client';
+import { Loading } from '../../shared/feedback/loading';
 import { formatDate, formatMoney } from '../../shared/i18n/format';
 import { orderStatusSchema } from '@magic/contracts';
 import { useTranslation } from 'react-i18next';
@@ -7,12 +8,14 @@ import { Toast } from '../../shared/feedback/toast';
 import { useLanguage } from '../../shared/i18n/use-language';
 import { useOrders } from './hooks/use-orders';
 import { OrderDetail } from './components/order-detail';
+import { CustomerOrderActions } from './components/customer-order-actions';
 import { OrderActions } from './components/order-actions';
 export function OrdersScreen({ admin = false }: { admin?: boolean }) {
   const { t } = useTranslation('orders');
   const { t: common } = useTranslation('common');
   const { locale } = useLanguage();
   const state = useOrders(admin);
+  const list = state.list.data ?? { page: state.input.page, total: 0, items: [] };
   return (
     <>
       {state.mutation.isError && (
@@ -22,15 +25,16 @@ export function OrdersScreen({ admin = false }: { admin?: boolean }) {
       )}
       {state.mutation.isSuccess && <Toast key={state.mutation.submittedAt}>{t('saved')}</Toast>}
       <DataGrid
+        sortBy="Date"
         title={t('title')}
         searchLabel={t('search')}
-        input={{ ...state.input, page: state.list.data?.page ?? state.input.page }}
+        input={{ ...state.input, page: list.page }}
         change={state.change}
         loading={state.list.isPending}
         failed={state.list.isError}
         retry={() => void state.list.refetch()}
-        total={state.list.data?.total ?? 0}
-        rows={state.list.data?.items ?? []}
+        total={list.total}
+        rows={list.items}
         rowId={(row) => row.id}
         filters={[
           { value: 'all', label: common('all') },
@@ -50,6 +54,20 @@ export function OrdersScreen({ admin = false }: { admin?: boolean }) {
               </button>
             ),
           },
+          ...(admin
+            ? [
+                {
+                  title: t('customerName'),
+                  cell: (row: NonNullable<typeof state.list.data>['items'][number]) =>
+                    contactValue(row, 'name'),
+                },
+                {
+                  title: t('customerEmail'),
+                  cell: (row: NonNullable<typeof state.list.data>['items'][number]) =>
+                    contactValue(row, 'email'),
+                },
+              ]
+            : []),
           { title: t('statusLabel'), cell: (row) => t(`status.${row.status}`) },
           {
             title: t('total'),
@@ -59,7 +77,7 @@ export function OrdersScreen({ admin = false }: { admin?: boolean }) {
       />
       {state.selected && (
         <>
-          {state.detail.isPending && <p role="status">{common('loading')}</p>}
+          {state.detail.isPending && <Loading />}
           {state.detail.isError && (
             <p role="alert">
               {common('loadError')}{' '}
@@ -69,6 +87,7 @@ export function OrdersScreen({ admin = false }: { admin?: boolean }) {
           {state.detail.data && (
             <>
               <OrderDetail order={state.detail.data} />
+              {!admin && <CustomerOrderActions state={state} order={state.detail.data} />}
               {admin && <OrderActions state={state} order={state.detail.data} />}
             </>
           )}
@@ -76,4 +95,8 @@ export function OrdersScreen({ admin = false }: { admin?: boolean }) {
       )}
     </>
   );
+}
+
+function contactValue(row: { contact?: { name: string; email: string } }, field: 'name' | 'email') {
+  return row.contact?.[field] ?? '—';
 }

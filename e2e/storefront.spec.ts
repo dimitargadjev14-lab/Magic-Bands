@@ -12,14 +12,26 @@ test('@storefront-navigation skip link, collection and story work in both langua
   await page.getByRole('link', { name: 'Разгледай колекцията' }).click();
   await expect(page).toHaveURL(/#catalog$/);
   await expect(page.getByRole('searchbox')).toBeInViewport();
-  await page.getByRole('navigation').getByRole('link', { name: 'За гривните' }).click();
+  if (await page.getByRole('button', { name: /Основна навигация|Main navigation/ }).isVisible())
+    await page.getByRole('button', { name: /Основна навигация|Main navigation/ }).click();
+  await page
+    .getByRole('navigation')
+    .filter({ visible: true })
+    .getByRole('link', { name: 'За гривните' })
+    .click();
   await expect(page).toHaveURL(/#story$/);
   await expect(
     page.getByRole('heading', { name: 'Малки детайли. Твое настроение.' }),
   ).toBeInViewport();
   await page.getByRole('button', { name: 'Превключи на English' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Colour for every day.');
-  await page.getByRole('navigation').getByRole('link', { name: 'The collection' }).click();
+  if (await page.getByRole('button', { name: /Основна навигация|Main navigation/ }).isVisible())
+    await page.getByRole('button', { name: /Основна навигация|Main navigation/ }).click();
+  await page
+    .getByRole('navigation')
+    .filter({ visible: true })
+    .getByRole('link', { name: 'The collection' })
+    .click();
   await expect(page.getByRole('searchbox', { name: 'Search bracelets' })).toBeInViewport();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
     true,

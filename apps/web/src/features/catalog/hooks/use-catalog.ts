@@ -20,7 +20,7 @@ export function useCatalog() {
   );
   products.sort((a, b) =>
     sort === 'name'
-      ? productName(a, locale).localeCompare(productName(b, locale), locale)
+      ? productName(a, 'bg').localeCompare(productName(b, 'bg'), 'bg') || a.id.localeCompare(b.id)
       : sort === 'priceAsc'
         ? a.priceCents - b.priceCents
         : b.priceCents - a.priceCents,

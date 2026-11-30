@@ -8,7 +8,7 @@ test('@orders admin processes a COD order and customer sees only their orders', 
       .getByLabel('Имейл', { exact: true })
       .fill(`${role}-${info.project.name}@example.test`);
     await page.getByLabel(/Парола/).fill('Admin fixture password 123');
-    await page.locator('form').getByRole('button').click();
+    await page.locator('form').locator('button[type="submit"]').click();
     await expect(page.getByRole('button', { name: 'Изход', exact: true })).toBeVisible();
   }
   await login('admin');

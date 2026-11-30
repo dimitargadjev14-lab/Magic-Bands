@@ -49,6 +49,17 @@ export function orderShipping(order: OrderDetail) {
       );
       return result.label.shipmentNumber;
     },
+    async cancel(number: string) {
+      const result = await client.cancel(
+        number,
+        z.object({
+          results: z.array(z.object({ shipmentNum: z.string(), error: z.unknown().optional() })),
+        }),
+      );
+      const item = result.results.find((item) => item.shipmentNum === number);
+      if (!item || item.error != null)
+        throw new ServiceUnavailableException('SHIPMENT_CANCEL_UNCONFIRMED');
+    },
     async track(number: string) {
       const result = await client.read(
         'Shipments/ShipmentService.getShipmentStatuses',

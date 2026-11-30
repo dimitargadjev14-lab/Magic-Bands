@@ -1,4 +1,5 @@
 'use client';
+import { PasswordField } from '../../../shared/forms/password-field';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@magic/ui';
@@ -32,8 +33,7 @@ export function ActionScreen({ mode, token }: { mode: 'verify' | 'reset'; token:
           {mode === 'reset' && (
             <label>
               {t('password')}
-              <input
-                type="password"
+              <PasswordField
                 autoComplete="new-password"
                 minLength={12}
                 maxLength={128}

@@ -21,7 +21,16 @@ export function RoleEditor({
       className="role-editor"
       onSubmit={(event) => {
         event.preventDefault();
-        change({ id: account.id, role });
+        if (
+          window.confirm(
+            t('confirmRole', {
+              email: account.email,
+              from: t(`role_${account.role}`),
+              to: t(`role_${role}`),
+            }),
+          )
+        )
+          change({ id: account.id, role });
       }}
     >
       <label className="sr-only" htmlFor={`role-${account.id}`}>

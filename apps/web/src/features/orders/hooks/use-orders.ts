@@ -22,12 +22,12 @@ export function useOrders(admin: boolean) {
     retry: false,
   });
   const mutation = useMutation({
-    mutationFn: async () => {
+    mutationFn: async (override?: { action: 'cancel'; note: string }) => {
       const command = orderCommandSchema.parse({
         key: crypto.randomUUID(),
         revision: orderDetailSchema.parse(detail.data).revision,
-        action: state.action,
-        note: state.note,
+        action: override?.action ?? state.action,
+        note: override?.note ?? state.note,
         restock: state.action === 'return' && state.restock,
         ...(state.action === 'reconcile' ? { shipmentNumber: state.shipmentNumber } : {}),
       });

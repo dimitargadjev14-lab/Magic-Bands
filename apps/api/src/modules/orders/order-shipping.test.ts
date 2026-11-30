@@ -63,3 +63,25 @@ test('accepts a created label when optional delivery statuses are null but requi
     );
   await expect(orderShipping(order).create()).rejects.toThrow();
 });
+
+test('cancellation requires a matching carrier result without an error', async () => {
+  process.env.ECONT_MODE = 'demo';
+  process.env.APP_ENV = 'test';
+  const cancel = jest
+    .spyOn(EcontClient.prototype, 'cancel')
+    .mockResolvedValue({ results: [{ shipmentNum: '123456' }] });
+  await orderShipping(order).cancel('123456');
+  expect(cancel).toHaveBeenCalledWith('123456', expect.anything());
+  cancel.mockResolvedValue({ results: [{ shipmentNum: '123456', error: null }] });
+  await orderShipping(order).cancel('123456');
+  for (const results of [
+    [],
+    [{ shipmentNum: 'other' }],
+    [{ shipmentNum: '123456', error: { message: 'Already shipped' } }],
+  ]) {
+    cancel.mockResolvedValue({ results });
+    await expect(orderShipping(order).cancel('123456')).rejects.toThrow(
+      'SHIPMENT_CANCEL_UNCONFIRMED',
+    );
+  }
+});

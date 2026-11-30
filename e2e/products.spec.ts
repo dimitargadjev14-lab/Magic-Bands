@@ -23,7 +23,7 @@ test('@product-management admin creates bilingual variants and photos, publishes
     .getByLabel('Имейл', { exact: true })
     .fill('admin-' + info.project.name + '@example.test');
   await page.getByLabel(/Парола/).fill('Admin fixture password 123');
-  await page.locator('form').getByRole('button').click();
+  await page.locator('form').locator('button[type="submit"]').click();
   await page.getByRole('link', { name: 'Администрация', exact: true }).click();
   await page.getByRole('link', { name: 'Продукти', exact: true }).click();
   await page.getByRole('button', { name: 'Нов продукт', exact: true }).click();
@@ -34,8 +34,9 @@ test('@product-management admin creates bilingual variants and photos, publishes
   await page.getByLabel('Категория (BG)').fill('Тестова колекция');
   await page.getByLabel('Категория (EN)').fill('Test collection');
   const first = page.getByRole('group', { name: 'Вариант 1', exact: true });
+  await expect(first.getByLabel('SKU', { exact: true })).toHaveValue(/^MB-[A-F0-9]{16}$/);
   await first.getByLabel('SKU', { exact: true }).fill(sku);
-  await first.getByLabel('Цена (EUR)').fill('15.99');
+  await first.getByLabel('Цена (EUR)').fill('15,99');
   await first.getByLabel('Наличност', { exact: true }).fill('2');
   await page.getByLabel(/Качи снимка/).setInputFiles('e2e/fixtures/product.png');
   await expect(page.getByRole('img', { name: 'Снимка 1' })).toBeVisible();
@@ -100,7 +101,7 @@ test('@product-permissions customer cannot create products, upload media or acce
     .getByLabel('Имейл', { exact: true })
     .fill('customer-' + info.project.name + '@example.test');
   await page.getByLabel(/Парола/).fill('Admin fixture password 123');
-  await page.locator('form').getByRole('button').click();
+  await page.locator('form').locator('button[type="submit"]').click();
   await expect(page.getByText('Клиент', { exact: true })).toBeVisible();
   await page.goto('/admin/products');
   await expect(page.getByRole('heading', { name: 'Нямаш достъп до тази страница' })).toBeVisible();

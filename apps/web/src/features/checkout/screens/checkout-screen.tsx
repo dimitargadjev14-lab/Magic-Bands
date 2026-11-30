@@ -1,4 +1,5 @@
 'use client';
+import { Loading } from '../../../shared/feedback/loading';
 import { Toast } from '../../../shared/feedback/toast';
 import { useTranslation } from 'react-i18next';
 import { useEffect, useState } from 'react';
@@ -21,7 +22,8 @@ export function CheckoutScreen() {
 }
 export function CheckoutFlow({ owner }: { owner: string }) {
   const { t } = useTranslation('checkout');
-  const state = useCheckout(owner);
+  const auth = useAuth();
+  const state = useCheckout(owner, auth.profile?.email);
   const busy = state.place.isPending || state.quote.isPending || state.cancel.isPending;
   return (
     <>
@@ -32,7 +34,7 @@ export function CheckoutFlow({ owner }: { owner: string }) {
       {(state.quote.error?.message === 'CHECKOUT_401' ||
         state.place.error?.message === 'CHECKOUT_401') && <CheckoutSignIn />}
       <CheckoutContent state={state} busy={busy} />
-      {busy && <p role="status">{t('working')}</p>}
+      {busy && <Loading />}
       {(state.quote.isError || state.place.isError || state.cancel.isError) && (
         <Toast error>{t('error')}</Toast>
       )}
