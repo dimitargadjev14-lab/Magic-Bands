@@ -1,5 +1,7 @@
 export function serverOrigin() {
-  const value = process.env.API_INTERNAL_URL ?? 'http://127.0.0.1:4100';
+  return httpOrigin(process.env.API_INTERNAL_URL ?? 'http://127.0.0.1:4100');
+}
+export function httpOrigin(value: string) {
   const url = new URL(value);
   if (
     !['http:', 'https:'].includes(url.protocol) ||
@@ -9,6 +11,6 @@ export function serverOrigin() {
     url.search ||
     url.hash
   )
-    throw new Error('API_INTERNAL_URL must be an HTTP origin without credentials or path');
+    throw new Error('Internal service URL must be an HTTP origin without credentials or path');
   return url.origin;
 }

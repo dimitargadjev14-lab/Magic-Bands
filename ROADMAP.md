@@ -413,6 +413,8 @@ Production Еконт credentials/подател и товарителницит
 ### P6 — миграция и release (`codex/release-readiness`)
 
 - [x] Same-origin `/api` proxy, вътрешен SSR API адрес и browser regression матрица.
+- [x] Защитен staging режим: HTTPS/Secure cookies, demo-only Еконт, private media,
+      отделна web парола и проверена Playwright матрица за достъпа.
 
 - [ ] Railway: отделни web/API/PostgreSQL услуги; Cloudflare: DNS и R2 за снимките.
       Конфигурациите и ограниченията са описани в `docs/hosting.md`; deployment още няма.

@@ -10,6 +10,7 @@ const liveConfig = z.object({
 
 export function econtConfig(env: Record<string, string | undefined>) {
   const mode = env.ECONT_MODE ?? 'demo';
+  if (env.APP_ENV === 'staging' && mode !== 'demo') throw new Error('STAGING_REQUIRES_DEMO_ECONT');
   if (mode === 'demo' && env.APP_ENV !== 'production') {
     return {
       mode: 'demo' as const,
