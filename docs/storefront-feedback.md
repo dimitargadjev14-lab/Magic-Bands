@@ -43,3 +43,8 @@ were reviewed at desktop and mobile sizes; controls remain within the viewport.
 Carrier requests in automated tests use an isolated fixture. Successful cancellation and
 ambiguous responses are covered without changing any live carrier shipment. Existing
 staging order phone formats were checked for compatibility before deployment.
+
+Linux CI additionally exposed wider fallback-font metrics at 320 px. The header now uses
+an 18 px brand and hides only the decorative globe below 360 px, preserving the full
+language label. All 16 targeted accessibility/storefront checks passed across the four
+browser projects after this CSS correction; the original overflow assertions are unchanged.
