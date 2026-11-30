@@ -99,3 +99,36 @@ Mailpit/platform logs require their own access and retention review.
 
 Reference: [Railway cron jobs](https://docs.railway.com/cron-jobs),
 [Railway monitoring](https://docs.railway.com/observability).
+
+## Verified deployment — 30 November 2026
+
+- API deployment: `a33b12b7-82ef-4c68-b9ea-b3de4c69064f`, with safe event logs.
+- Backup service: `7e61040a-a7d9-4232-9b3c-23dc6b675397`, daily schedule saved.
+  First manual cron run `4f141d9b-3bdf-4fb4-92fd-1041ddd14eed` exited after 4 seconds
+  and logged `backup_verified`. Ciphertext size: 35,546 bytes.
+- Monitor service: `2142469a-57c2-4a46-973b-bcf751215a65`, 15-minute schedule saved.
+  First manual run `df491bc9-0e65-4387-8b66-8cafdd6e60f1` exited after 2 seconds and
+  logged `staging_probe_ok`. Neither service has a public endpoint or volume.
+- R2 object: `backups/staging/2026-11-30/ffd03451-571b-44d5-94bb-341ce43efdc1.dump.enc`.
+  SHA-256: `4b43e28a49d782e2f6c2100748498e2b491858812c5b1a02fd15033d5cb2bd8e`.
+- Downloaded independently, checked metadata/hash, authenticated/decrypted, and
+  restored with PostgreSQL 17 in a second networkless tmpfs container. All 14 public
+  tables matched source counts **and complete deterministic row-content fingerprints**.
+  Counts included 41 products, 82 translations, 41 variants, 5 media, 2 customers,
+  3 orders, 18 order audit entries, 14 outbox records and 10 applied migrations.
+  No application/outbox process was run against either restored database.
+- Both disposable restore containers and local/server temporary plaintext dumps
+  were removed. A 0600 encrypted copy remains under
+  `~/.local/share/magic-bands/backups/staging-20261130.dump.enc`.
+- Railway account Notifications was inspected in the owner's signed-in Brave
+  session: Deployment Failed, Deployment Crashed/OOM and high-severity fallback
+  rules already use **Email & In-App** for all projects. No global preference was
+  changed. This verifies configuration, not delivery of a deliberately induced
+  incident email; no outage was injected into the running store.
+
+Local validation: 289 unit tests, all four coverage metrics 100%, seven PostgreSQL
+integration scenarios, format/lint/typecheck/architecture checks and build. CI's clean
+TypeScript environment exposed Next.js's global `ProcessEnv.NODE_ENV` augmentation;
+operation inputs now use an explicit string/undefined map and the pg_dump child has
+an explicit NODE_ENV. Clean-cache coverage is checked as well. Full browser CI is
+required before merge.

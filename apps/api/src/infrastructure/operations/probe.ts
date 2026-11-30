@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export async function probeStore(env: NodeJS.ProcessEnv) {
+export async function probeStore(env: Record<string, string | undefined>) {
   const config = z
     .object({
       APP_ENV: z.literal('staging'),

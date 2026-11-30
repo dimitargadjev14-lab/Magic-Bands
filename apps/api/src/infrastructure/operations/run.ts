@@ -1,7 +1,7 @@
 import { backupDatabase } from './backup';
 import { probeStore } from './probe';
 
-export async function runOperation(env: NodeJS.ProcessEnv) {
+export async function runOperation(env: Record<string, string | undefined>) {
   try {
     if (env.OPERATION === 'backup') {
       const result = await backupDatabase(env);

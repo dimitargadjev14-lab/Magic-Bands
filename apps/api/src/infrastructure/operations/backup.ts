@@ -16,7 +16,7 @@ const configSchema = z.object({
   BACKUP_ENCRYPTION_KEY: z.string().regex(/^[A-Za-z0-9+/]{43}=$/),
 });
 
-export async function backupDatabase(env: NodeJS.ProcessEnv) {
+export async function backupDatabase(env: Record<string, string | undefined>) {
   const config = configSchema.parse(env);
   const db = new URL(config.DATABASE_URL);
   if (db.protocol !== 'postgresql:' || db.pathname !== '/magic_bands_staging')
@@ -37,6 +37,7 @@ export async function backupDatabase(env: NodeJS.ProcessEnv) {
       timeout: 120_000,
       stdio: 'pipe',
       env: {
+        NODE_ENV: 'production',
         PATH: env.PATH,
         PGHOST: db.hostname,
         PGPORT: db.port || '5432',
