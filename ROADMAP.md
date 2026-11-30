@@ -426,7 +426,9 @@ Production Еконт credentials/подател и товарителницит
 - [x] Миграция на 5 продуктови base64 изображения към локален S3 object storage.
 - [x] Частен staging R2 bucket и копие на 5 изображения със запазени keys;
       обратно изтегляне и проверка на размер/SHA-256 — `docs/r2-staging-manifest.json`.
-- [ ] Ограничени R2 credentials и свързване на staging API с bucket-а.
+- [x] Ограничени R2 credentials и проверена HTTP връзка на NestJS media модула с R2;
+      ключът е валиден до 30 декември 2026 г. — `docs/hosting.md`.
+- [ ] Инжектиране на R2 credentials в Railway staging API и публична HTTPS проверка.
 - [ ] Прехвърляне и проверка на снимките в избрания production object storage.
 - [ ] Съпоставка на брой записи, суми, статуси, изображения и права след импорта.
 - [ ] Accessibility, mobile UI, performance, sitemap и error pages.
