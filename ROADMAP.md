@@ -526,5 +526,5 @@ PostgreSQL integration и 44 Playwright проверки през реални P
 
 ## 9. Приемателни забележки от 30 ноември 2026 г.
 
-- [ ] Всички забележки по checkout, поръчки, администрация и мобилен UI в един
+- [x] Всички забележки по checkout, поръчки, администрация и мобилен UI в един
       бранч `codex/storefront-feedback`. Обхват и проверки: [feedback](docs/storefront-feedback.md).
