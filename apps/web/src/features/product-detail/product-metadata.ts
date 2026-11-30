@@ -9,6 +9,8 @@ export function productMetadata(product: ManagedProduct | null, locale: Locale) 
       title: product.names[locale],
       description: product.descriptions[locale],
       type: 'website' as const,
+      url: '/products/' + product.id,
+      images: product.images.map((id) => ({ url: '/api/media/' + id, alt: product.names[locale] })),
     },
   };
 }

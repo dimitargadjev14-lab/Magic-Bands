@@ -1,6 +1,6 @@
 # Magic Bands — roadmap за пълния e-commerce рефакторинг
 
-Дата: 2026-11-29. Статус: P0 е реализиран и проверен локално и в GitHub CI. Branch protection остава задача за собственика.
+Актуализация: 2026-11-30. P0–P5 са реализирани; P6 има работещ staging, проверени архиви и приемателни сценарии. Production release остава отворен. Branch protection остава задача за собственика.
 
 Този файл е работният списък за проекта. Отбелязваме задача като завършена само
 след реализация и съответната проверка. Покритието и CI правилата по-долу са
@@ -23,7 +23,8 @@
 - [x] Доставка в цяла България до офис или адрес; клиентът плаща калкулираната от Еконт цена.
 - [ ] Уточняване на готови наличности срещу изработка по поръчка и срокове.
 - [ ] Потвърждаване на реалните Firebase данни, правила и използвани клиентски профили.
-- [ ] Избор на хостинг, object storage и доставчик за транзакционни имейли.
+- [x] Избор на staging хостинг и storage: Railway + Cloudflare R2; защитен Mailpit.
+- [ ] Избор и проверка на production доставчик за транзакционни имейли.
 
 Решение от 2026-11-29: новата автентикация е изцяло NestJS + PostgreSQL, без Firebase.
 Профилите, password hashes, роли, еднократни токени и сесии се управляват от новото API.
@@ -112,30 +113,30 @@ infra/                           локална инфраструктура и 
 ### Frontend
 
 - [x] Zustand stores за количка, конфигуратор и споделено UI състояние.
-- [ ] TanStack Query за server state: cache, loading/error, invalidation и mutations.
-- [ ] Компонентите използват facade hooks/selectors/actions; не извикват repositories,
+- [x] TanStack Query за server state: cache, loading/error, invalidation и mutations.
+- [x] Компонентите използват facade hooks/selectors/actions; не извикват repositories,
       API client, `fetch`, Axios, Firestore или backend директно.
-- [ ] HTTP е само в API transport слоя, достъпен през feature repositories.
-- [ ] Zustand stores не правят HTTP; facade координира local state и query/mutation слоя.
-- [ ] Server state не се дублира в Zustand. Локален `useState` е позволен за
+- [x] HTTP е само в API transport слоя, достъпен през feature repositories.
+- [x] Zustand stores не правят HTTP; facade координира local state и query/mutation слоя.
+- [x] Server state не се дублира в Zustand. Локален `useState` е позволен за
       краткотрайни полета и визуално поведение, без втори източник на бизнес данни.
 - [ ] SSR/SEO зареждането използва отделен feature loader и request-scoped QueryClient
       за prefetch/hydration; route/component файловете не правят директни заявки.
-- [ ] Няма глобален server singleton store с клиентски данни между SSR заявки.
-- [ ] Изчистване на потребителски caches при logout/смяна на профил; без локално
+- [x] Няма глобален server singleton store с клиентски данни между SSR заявки.
+- [x] Изчистване на потребителски caches при logout/смяна на профил; без локално
       запазване на администраторски списъци с лични данни.
-- [ ] Проверки за imports, включително aliases и относителни paths, забраняват
+- [x] Проверки за imports, включително aliases и относителни paths, забраняват
       заобикаляне на слоевете; negative fixtures доказват, че забраните работят.
 
 ### Backend
 
-- [ ] Controller → application use case → store interface → Prisma implementation.
-- [ ] Backend store означава persistence abstraction, а не глобален in-memory frontend store.
-- [ ] PostgreSQL е източникът на истина; бизнес state преходите се валидират в domain/application.
-- [ ] Цени, наличности, права и статуси се проверяват на сървъра.
-- [ ] Транзакции и ограничения в базата защитават конкурентни поръчки.
+- [x] Controller → application use case → store interface → Prisma implementation.
+- [x] Backend store означава persistence abstraction, а не глобален in-memory frontend store.
+- [x] PostgreSQL е източникът на истина; бизнес state преходите се валидират в domain/application.
+- [x] Цени, наличности, права и статуси се проверяват на сървъра.
+- [x] Транзакции и ограничения в базата защитават конкурентни поръчки.
 - [ ] Един ясно определен use case на service; domain не зависи от NestJS/Prisma.
-- [ ] Споделяме договори и чисти функции; не изнасяме database модели към frontend.
+- [x] Споделяме договори и чисти функции; не изнасяме database модели към frontend.
 
 ### Размер и DRY
 
@@ -154,38 +155,38 @@ infra/                           локална инфраструктура и 
 | Test / E2E spec                     |             500 |
 | Друг ръчно написан source файл      |             250 |
 
-- [ ] Автоматична проверка на лимитите върху форматирани файлове, включително shared code.
+- [x] Автоматична проверка на лимитите върху форматирани файлове, включително shared code.
 - [ ] DRY за повтарящи се бизнес правила, форматиране и UI; конкретно именувани модули.
 - [ ] Feature dependencies само през публичните interfaces; без циклични зависимости.
-- [ ] Без безразборни `utils.ts`, `helpers.ts` и многофункционални services.
-- [ ] Generated code се отличава от ръчно написания и не се редактира ръчно.
+- [x] Без безразборни `utils.ts`, `helpers.ts` и многофункционални services.
+- [x] Generated code се отличава от ръчно написания и не се редактира ръчно.
 
 ## 5. Тестова политика и Definition of Done
 
-- [ ] Jest unit tests за web, api и всички споделени изпълними packages.
-- [ ] React Testing Library + jsdom за компоненти, hooks, взаимодействия и accessibility states.
-- [ ] Unit coverage 100% за statements, branches, functions и lines във всеки package,
+- [x] Jest unit tests за web, api и всички споделени изпълними packages.
+- [x] React Testing Library + jsdom за компоненти, hooks, взаимодействия и accessibility states.
+- [x] Unit coverage 100% за statements, branches, functions и lines във всеки package,
       с проверка по файл; откриват се и source файлове, които никой тест не импортира.
-- [ ] В обхвата са компоненти, stores, queries, repositories, controllers, validation,
+- [x] В обхвата са компоненти, stores, queries, repositories, controllers, validation,
       guards, adapters, runtime wiring, server loaders и собствените quality scripts.
-- [ ] Извън coverage са само тестовете/fixtures, генериран или vendor код,
+- [x] Извън coverage са само тестовете/fixtures, генериран или vendor код,
       декларации без runtime код и статични assets. Без изключване на ръчно написана
       логика, `istanbul ignore` или стесняване на glob-овете за достигане на процента.
 - [ ] Старият `index.html` е отделно обозначен legacy артефакт по време на миграцията;
       не влиза в новото приложение и се премахва от production build преди release.
-- [ ] Integration tests с изолирана PostgreSQL база за миграции, constraints,
+- [x] Integration tests с изолирана PostgreSQL база за миграции, constraints,
       транзакции, конкуренция и persistence; те допълват unit coverage.
-- [ ] Playwright срещу реалните web + API + PostgreSQL, не само mocked API.
-- [ ] Изолирани PostgreSQL тестови профили, локален Mailpit mail sink и тестов storage;
+- [x] Playwright срещу реалните web + API + PostgreSQL, не само mocked API.
+- [x] Изолирани PostgreSQL тестови профили, локален Mailpit mail sink и тестов storage;
       без production клиенти, имейли, данни и реални куриерски операции.
 - [ ] Детерминирани seed/reset fixtures; независими тестове без споделени случайни данни.
-- [ ] Desktop и mobile Chromium, плюс критичните покупки в Firefox и WebKit.
-- [ ] E2E manifest свързва всеки workflow с конкретни test IDs и проверява липсващи сценарии.
-- [ ] Тестове за грешки, права и възстановяване, а не само happy path и snapshots.
-- [ ] CI на PR към `dev`/`main` и push към `dev`: format, lint, typecheck,
+- [x] Desktop и mobile Chromium, плюс критичните покупки в Firefox и WebKit.
+- [x] E2E manifest свързва всеки workflow с конкретни test IDs и проверява липсващи сценарии.
+- [x] Тестове за грешки, права и възстановяване, а не само happy path и snapshots.
+- [x] CI на PR към `dev`/`main` и push към `dev`: format, lint, typecheck,
       architecture, file-size, unit coverage, integration, build и Playwright.
-- [ ] Coverage reports, E2E traces и screenshots се пазят като CI artifacts.
-- [ ] Няма тихо пропуснати тестове; повторенията не прикриват нестабилни критични сценарии.
+- [x] Coverage reports, E2E traces и screenshots се пазят като CI artifacts.
+- [x] Няма тихо пропуснати тестове; повторенията не прикриват нестабилни критични сценарии.
 
 Feature е готов само когато има приемателни критерии, реализация, всички приложими
 проверки са зелени и roadmap-ът е актуализиран. 100% coverage е минимална техническа
@@ -435,7 +436,9 @@ Production Еконт credentials/подател и товарителницит
 - [ ] Прехвърляне и проверка на снимките в избрания production object storage.
 - [ ] Съпоставка на брой записи, суми, статуси, изображения и права след импорта.
 - [x] Начален mobile/accessibility одит: 320/390 px, четими полета, уникални landmarks, grid overflow и търсене сред населени места с ограничен DOM (`docs/mobile-accessibility-performance.md`).
-- [ ] Финален accessibility/mobile приемателен тест с реални устройства и screen reader; production performance, sitemap и error pages.
+- [ ] Финален accessibility/mobile приемателен тест с реални устройства и screen reader — отложен по решение на потребителя.
+- [ ] Production performance / Core Web Vitals.
+- [x] SEO и системни страници: robots, canonical, sitemap, BG/EN 404 и безопасни error boundaries (`docs/seo-system-pages.md`).
 - [ ] Финални условия, поверителност, доставка и връщане според реалния търговски процес.
 - [x] Staging: ежедневен шифрован PostgreSQL архив в R2, обратно изтегляне и проверен restore с еднакво съдържание на 14 таблици (`docs/operations.md`).
 - [x] Staging: периодични HTTPS health/access проверки, безопасни API logs и проверени Railway email/in-app настройки за сривове.
@@ -450,6 +453,10 @@ Production Еконт credentials/подател и товарителницит
 - [ ] Rollback план, който запазва поръчките, приети след превключването.
 - [ ] Release PR `dev` → `main`, deployment и production smoke проверка.
 
+Сверка на общите правила: `scripts/quality/`, `jest.config.cjs`, `.github/workflows/ci.yml`,
+feature hooks и PostgreSQL integration тестовете. Неотметнатите общи точки остават
+за отделна проверка; SSR prefetch/hydration не се счита за изпълнен само заради продуктовия loader.
+
 ## 7. Задължителна Playwright workflow матрица
 
 - [x] Гост: каталог → филтри → продукт → вариант → количка → COD checkout → потвърждение.
@@ -457,22 +464,22 @@ Production Еконт credentials/подател и товарителницит
 - [ ] Профил: регистрация → потвърждение → вход → поръчка → история → изход.
 - [ ] Възстановяване на парола и изтекла сесия по време на checkout.
 - [x] Админ: продукт → снимка → цена/наличност → публичен каталог → архивиране.
-- [ ] Админ: нова поръчка → потвърждение → изпращане → доставка → COD отчет.
-- [ ] Отказ/връщане → коректни наличности, статуси и история.
+- [x] Админ: нова поръчка → потвърждение → изпращане → доставка → COD отчет.
+- [x] Отказ/връщане → коректни наличности, статуси и история.
 - [ ] Невалиден телефон/адрес, липсващи полета и неподдържана зона.
 - [ ] Подправена клиентска цена/количество; сървърът отхвърля или пресмята правилно.
 - [x] Двама клиенти купуват последна бройка; няма overselling.
 - [x] Двойно изпращане и retry след загубен response; една поръчка и един комплект известия.
 - [ ] Refresh/back navigation и прекъсната мрежа; възстановяване без загуба на изборите.
-- [ ] Промяна на цена, изчерпване или архивиране след добавяне в количката.
+- [x] Промяна на цена, изчерпване или архивиране след добавяне в количката.
 - [ ] Неоторизиран admin достъп и опит за чужда поръчка през UI и API.
-- [ ] Superadmin: назначаване/отнемане на admin права → актуален достъп → audit log.
-- [ ] Admin няма достъп до superadmin функции през UI или директен API; customer няма административен достъп.
+- [x] Superadmin: назначаване/отнемане на admin права → актуален достъп → audit log.
+- [x] Admin няма достъп до superadmin функции през UI или директен API; customer няма административен достъп.
 - [ ] Забрана за самоповишаване и премахване на последния активен superadmin;
       отнетите права прекратяват административния достъп и в активна сесия.
 - [ ] Смяна на профил/logout изчиства потребителските данни и caches.
 - [ ] Грешка в API/имейл услугата: коректно състояние и контролиран retry.
-- [ ] Keyboard navigation, focus management и desktop/mobile checkout.
+- [x] Keyboard navigation, focus management и desktop/mobile checkout.
 
 ## 8. След първата версия — отделни feature бранчове
 

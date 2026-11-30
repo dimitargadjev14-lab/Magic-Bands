@@ -35,5 +35,10 @@
   "sortName": "Име",
   "sortPrice": "Цена",
   "viewProduct": "Разгледай",
-  "tableRegion": "Таблица: {{title}}"
+  "tableRegion": "Таблица: {{title}}",
+  "pageMissing": "Страницата не е намерена",
+  "pageMissingHelp": "Възможно е адресът да е променен или страницата вече да не съществува.",
+  "unexpectedError": "Нещо се обърка",
+  "unexpectedErrorHelp": "Страницата не може да се зареди. Опитай отново или се върни към магазина.",
+  "backToStore": "Към магазина"
 }
