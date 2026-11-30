@@ -30,8 +30,8 @@ Firebase правила, изпращане на писма или създав�
 ## Какво показва legacy кодът
 
 `index.html` използва Firestore `products` и `orders` и Firebase Authentication.
-Не е открита отделна клиентска Firestore колекция в този файл; инвентаризацията на
-проекта трябва независимо да провери всички колекции и подколекции.
+Няма отделна клиентска Firestore колекция в този файл; независимата рекурсивна
+API инвентаризация потвърди само `products` и `orders`.
 
 Поръчката съдържа `number`, `uid`, `email`, `name`, `phone`, `createdAt`,
 `address`, `office`, `note`, `items`, `total`, `status`. `items` е свободен текст,

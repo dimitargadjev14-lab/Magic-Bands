@@ -1,7 +1,7 @@
 # Native authentication
 
 Firebase is not used by the new application. The legacy `magic-bands` project remains
-unchanged and will be exported separately when account migration is planned.
+unchanged; its separate legacy export is complete and native account import is deferred.
 Owner access and a read-only Auth/Firestore export were verified on 2026-11-30; see
 [the legacy migration inventory and plan](legacy-account-order-migration.md).
 
