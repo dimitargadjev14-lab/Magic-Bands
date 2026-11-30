@@ -34,6 +34,42 @@ test('production fails closed without explicit environment, HTTPS and TLS mail c
 });
 
 test('only explicit host enables container ingress', () => {
+  expect(runtimeConfig({ DATABASE_URL: 'db', BIND_HOST: '::' }).host).toBe('::');
   expect(runtimeConfig({ DATABASE_URL: 'db', BIND_HOST: '0.0.0.0' }).host).toBe('0.0.0.0');
   expect(() => runtimeConfig({ DATABASE_URL: 'db', BIND_HOST: '*' })).toThrow('BIND_HOST');
+});
+
+test('staging preserves hosted HTTPS and mail checks with a production Node process', () => {
+  const env = { NODE_ENV: 'production', APP_ENV: 'staging', DATABASE_URL: 'db' };
+  expect(() => runtimeConfig(env)).toThrow('HTTPS');
+  expect(() => runtimeConfig({ ...env, WEB_ORIGIN: 'https://stage.example' })).toThrow('SMTP');
+  expect(
+    runtimeConfig({
+      ...env,
+      WEB_ORIGIN: 'https://stage.example',
+      SMTP_URL: 'smtps://mail.example',
+      MAIL_FROM: 'stage@example.test',
+    }),
+  ).toHaveProperty('port', 4100);
+});
+test('capture mail is limited to the approved private staging service', () => {
+  const env = {
+    APP_ENV: 'staging',
+    DATABASE_URL: 'db',
+    WEB_ORIGIN: 'https://stage.example',
+    MAIL_MODE: 'capture',
+    SMTP_URL: 'smtp://mailpit.railway.internal:1025',
+    MAIL_FROM: 'stage@magic.test',
+  };
+  expect(runtimeConfig(env)).toHaveProperty('port', 4100);
+  for (const change of [
+    { APP_ENV: 'production' },
+    { SMTP_URL: 'smtp://external.example:1025' },
+    { MAIL_FROM: '' },
+    { MAIL_MODE: 'unknown' },
+  ])
+    expect(() => runtimeConfig({ ...env, ...change })).toThrow();
+  expect(
+    runtimeConfig({ ...env, MAIL_MODE: 'smtp', SMTP_URL: 'smtps://mail.example' }),
+  ).toHaveProperty('port', 4100);
 });

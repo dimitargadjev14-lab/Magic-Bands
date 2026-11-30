@@ -8,9 +8,10 @@ import {
 } from '@aws-sdk/client-s3';
 import { DatabaseService } from '../../../infrastructure/database.service';
 import { MediaStore } from '../application/media.store';
+import { isHosted } from '../../../deployment-env';
 
 export function mediaConfig() {
-  const production = process.env.APP_ENV === 'production';
+  const production = isHosted(process.env);
   const endpoint = process.env.MEDIA_ENDPOINT;
   const bucket = process.env.MEDIA_BUCKET;
   const accessKeyId = process.env.MEDIA_ACCESS_KEY;

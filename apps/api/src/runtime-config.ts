@@ -1,6 +1,8 @@
+import { isHosted } from './deployment-env';
+
 export function runtimeConfig(env: Record<string, string | undefined>) {
   const host = env.BIND_HOST ?? '127.0.0.1';
-  if (!['127.0.0.1', '0.0.0.0'].includes(host)) throw new Error('Invalid BIND_HOST');
+  if (!['127.0.0.1', '0.0.0.0', '::'].includes(host)) throw new Error('Invalid BIND_HOST');
   const port = Number(env.PORT ?? 4100);
   const origin = env.WEB_ORIGIN ?? 'http://localhost:3100';
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid PORT');
@@ -11,10 +13,23 @@ export function runtimeConfig(env: Record<string, string | undefined>) {
 }
 
 function validateProduction(env: Record<string, string | undefined>, origin: string) {
-  if (env.NODE_ENV === 'production' && !['production', 'test'].includes(env.APP_ENV ?? ''))
+  if (
+    env.NODE_ENV === 'production' &&
+    !['production', 'staging', 'test'].includes(env.APP_ENV ?? '')
+  )
     throw new Error('Explicit APP_ENV is required for a production process');
-  if (env.APP_ENV === 'production') {
+  if (isHosted(env)) {
     if (!origin.startsWith('https://')) throw new Error('Production requires HTTPS WEB_ORIGIN');
+    if (env.MAIL_MODE === 'capture') {
+      if (
+        env.APP_ENV !== 'staging' ||
+        env.SMTP_URL !== 'smtp://mailpit.railway.internal:1025' ||
+        !env.MAIL_FROM
+      )
+        throw new Error('Mail capture requires staging and the private Mailpit endpoint');
+      return;
+    }
+    if (env.MAIL_MODE && env.MAIL_MODE !== 'smtp') throw new Error('Invalid MAIL_MODE');
     if (!env.SMTP_URL?.startsWith('smtps://') || !env.MAIL_FROM)
       throw new Error('Production requires TLS SMTP_URL and MAIL_FROM');
   }

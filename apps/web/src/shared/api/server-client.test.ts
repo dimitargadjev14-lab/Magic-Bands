@@ -4,10 +4,27 @@ import { apiRewrites } from './api-rewrites';
 
 const original = process.env.API_INTERNAL_URL;
 const fetch = globalThis.fetch;
+const mailEnv = { APP_ENV: process.env.APP_ENV, TEST_MAIL_ORIGIN: process.env.TEST_MAIL_ORIGIN };
 afterEach(() => {
+  for (const [key, value] of Object.entries(mailEnv)) {
+    if (value === undefined) Reflect.deleteProperty(process.env, key);
+    else process.env[key] = value;
+  }
   if (original === undefined) delete process.env.API_INTERNAL_URL;
   else process.env.API_INTERNAL_URL = original;
   globalThis.fetch = fetch;
+});
+test('test mailbox proxy is opt-in and staging-only', async () => {
+  process.env.APP_ENV = 'staging';
+  delete process.env.TEST_MAIL_ORIGIN;
+  expect(await apiRewrites()).toHaveLength(1);
+  process.env.TEST_MAIL_ORIGIN = 'http://mailpit.railway.internal:8025';
+  expect(await apiRewrites()).toContainEqual({
+    source: '/test-mail/:path*',
+    destination: 'http://mailpit.railway.internal:8025/test-mail/:path*',
+  });
+  process.env.APP_ENV = 'production';
+  expect(await apiRewrites()).toHaveLength(1);
 });
 test.each([undefined, 'https://api.example.test/'])(
   'server fetch and fixed proxy target use internal origin %s',

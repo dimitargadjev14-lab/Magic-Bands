@@ -133,6 +133,8 @@ test('controllers validate strict input, set secure cookies and return no tokens
   await controller.reset({ token: 'b'.repeat(64), password: 'long password' });
   process.env.APP_ENV = 'production';
   expect(sessionCookie('token', true)).toContain('; Secure');
+  process.env.APP_ENV = 'staging';
+  expect(sessionCookie('token', true)).toContain('; Secure');
   delete process.env.APP_ENV;
   expect(sessionCookie('', false)).not.toContain('Secure');
 });

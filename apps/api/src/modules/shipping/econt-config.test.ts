@@ -34,3 +34,9 @@ test('production requires complete server configuration and does not expose vali
     'ECONT_CONFIGURATION_REQUIRED',
   );
 });
+test('staging allows demo and rejects live shipping even with supplied credentials', () => {
+  expect(econtConfig({ APP_ENV: 'staging', ECONT_MODE: 'demo' }).mode).toBe('demo');
+  expect(() => econtConfig({ APP_ENV: 'staging', ECONT_MODE: 'production' })).toThrow(
+    'STAGING_REQUIRES_DEMO_ECONT',
+  );
+});

@@ -1,11 +1,11 @@
 # Railway и Cloudflare
 
-Избрани от собственика за P6. Подготовката е локална; няма създаден Magic Bands
-проект в Railway. Собственикът активира R2; създаден е частен bucket
+Избрани от собственика за P6. Създаден е Magic Bands
+проект в Railway с отделна staging среда; deployment се подготвя. Собственикът активира R2; създаден е частен bucket
 `magic-bands-staging-media` (Standard, Eastern Europe).
 Не променяме останалите проекти и домейни в тези акаунти.
 
-Разрешен бюджет за новите Railway услуги: до $10 месечно. Домейн още няма;
+Разрешен е текущият workspace с целеви бюджет $10 месечно, без гарантиран таван. Домейн още няма;
 първият staging ще използва временен адрес. Cloudflare предоставя `workers.dev`
 за Workers; това изисква отделен Worker/proxy, а не само DNS запис към Railway.
 Подготвен е по-пряк вариант: Railway адрес и Next.js proxy за API под същия origin.
@@ -16,20 +16,22 @@ NestJS продължава да отхвърля промени от чужд �
 
 ## Услуги
 
-| Услуга             | Конфигурация             | Предназначение                    |
-| ------------------ | ------------------------ | --------------------------------- |
-| Railway web        | `infra/railway-web.json` | Next.js Node server               |
-| Railway API        | `infra/railway-api.json` | NestJS Node server                |
-| Railway PostgreSQL | Отделна база за средата  | Приложни данни                    |
-| Cloudflare R2      | Частен bucket за средата | Продуктови изображения през API   |
-| Cloudflare DNS     | Предстои избор на домейн | Магазин и API под един общ домейн |
+| Услуга             | Конфигурация                  | Предназначение                    |
+| ------------------ | ----------------------------- | --------------------------------- |
+| Railway web        | `infra/railway-services.json` | Next.js Node server               |
+| Railway API        | `infra/railway-services.json` | NestJS Node server                |
+| Railway PostgreSQL | Отделна база за средата       | Приложни данни                    |
+| Cloudflare R2      | Частен bucket за средата      | Продуктови изображения през API   |
+| Cloudflare DNS     | Предстои избор на домейн      | Магазин и API под един общ домейн |
 
-И двете Node услуги използват корена на monorepo. За всяка услуга се избира
-съответният config file path в Railway. Не се задава root directory `apps/*`,
+И двете Node услуги използват корена на monorepo. Настройките от
+`infra/railway-services.json` са приложени към услугите чрез Railway API.
+Файлът е проверим опис на настройки, не автоматично четен deployment manifest.
+Новите услуги вече не приемат legacy Config as Code; не задаваме config file path. Не се задава root directory `apps/*`,
 защото build-ът използва workspace зависимости. Staging следва `dev`;
 production се включва след release приемането. `main` остава непроменен.
 
-API слуша на `BIND_HOST=0.0.0.0` и Railway `PORT`. Локалната стойност остава
+API може да слуша на `BIND_HOST=::` (IPv6/dual-stack) и Railway `PORT`. Локалната стойност остава
 `127.0.0.1`. `/health/live` проверява процеса, `/health/ready` изпълнява `SELECT 1`;
 при недостъпна база връща 503 без connection string. Това не проверява имейли,
 R2 или Еконт и не заменя smoke теста. Миграциите се изпълняват като pre-deploy
@@ -66,9 +68,9 @@ R2 или Еконт и не заменя smoke теста. Миграциите
   proxy-то; не се доверяваме на произволни `X-Forwarded-For` стойности.
   Преди публично приемане трябва да изберем и тестваме trusted ingress схема
   за индивидуални лимити, без възможност за заобикаляне през директен API достъп.
-- Staging трябва да запази HTTPS и сигурните cookies, като допуска изрично demo
-  Еконт. Текущият `APP_ENV=production` изисква live Еконт; не заобикаляме това
-  с `APP_ENV=test` на публична среда.
+- Настройка на защитената staging среда с `APP_ENV=staging` и `ECONT_MODE=demo`.
+  HTTPS, Secure cookies и частното S3 хранилище са задължителни както в production.
+  Live Еконт е забранен в staging; `APP_ENV=test` не се използва за deployment.
 - Отделен production bucket и финално копиране при release. Staging копието е
   проверено, но това не е production cutover.
 - Backup, проверен restore и пълно staging приемане преди production cutover.
@@ -116,6 +118,33 @@ Bucket остава частен; публичният достъп до изо�
 Това проверява връзката на API компонента с R2, но не е публичен Railway deployment.
 Не са изпращани имейли, създавани поръчки или променяни продуктови/потребителски записи.
 
+## Защитен staging достъп
+
+Web услугата използва `APP_ENV=staging`, `STAGING_USERNAME` и произволна
+`STAGING_PASSWORD` от поне 24 символа в secret store. Липсваща/къса парола
+оставя достъпа затворен. Паролата за staging е отделна от потребителските профили
+на магазина. Basic auth защитава страниците, `/api` и файловете; разрешените
+заявки не препращат Basic credentials към API. Отговорите са `no-store` и
+`noindex, nofollow`. Това е само за staging и не включва нов вход в production.
+
+Изключение са само `GET`/`HEAD /health/live`: минимален web liveness endpoint
+без приложни данни, използван от Railway health check. Други методи и API health
+адресите остават зад staging паролата. API услугата трябва да има само частна
+Railway мрежа; липсата на публичен API домейн се проверява при deployment.
+
+`pnpm e2e:staging` проверява отказан достъп и достъп с тестова парола през реалния
+Next.js proxy в четирите браузърни проекта. Тестовите credentials са фикстури и
+никога не се използват при deployment. Проверката е включена в `pnpm e2e` и CI.
+
+Текущият Railway workspace е проверен като **Hobby**. Собственикът одобри текущия
+workspace с целеви бюджет $10 без гарантиран таван и защитена тестова поща.
+Общият лимит на останалите проекти не е променен. Staging използва `MAIL_MODE=capture`,
+който допуска само `smtp://mailpit.railway.internal:1025` и само `APP_ENV=staging`.
+Mailpit няма SMTP relay/forwarding или публичен домейн; web proxy `/test-mail/`
+е зад staging паролата. `TEST_MAIL_ORIGIN` и `APP_ENV` участват в web build cache key.
+Писмата са временни: до 100 писма, максимум 24 часа, без persistent volume.
+Production запазва изискването за TLS SMTP и още няма избран доставчик.
+
 ## Официални справки
 
 - [Railway monorepo](https://docs.railway.com/deployments/monorepo)
@@ -124,3 +153,35 @@ Bucket остава частен; публичният достъп до изо�
 - [Railway cost control](https://docs.railway.com/pricing/cost-control)
 - [Cloudflare workers.dev](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/)
 - [R2 S3 API](https://developers.cloudflare.com/r2/api/s3/api/)
+
+## Работещ Railway staging — 30 ноември 2026
+
+Адрес: https://web-staging-7f27df2a.up.railway.app . Проект `Magic Bands`, среда
+`staging`; web, API, PostgreSQL 17 и Mailpit са стартирани. Само web има публичен
+домейн. API, базата и Mailpit използват частната мрежа. Няма production deployment.
+
+Достъпът е в локалния файл `~/.local/share/magic-bands/secrets/railway-staging.json`
+с права `0600`, извън Git: `STAGING_USERNAME`/`STAGING_PASSWORD` за външната защита,
+`ADMIN_EMAIL`/`ADMIN_PASSWORD` за отделния native superadmin профил. Паролите са
+различни. Профилът е потвърден през прихванато писмо и повишен с `auth:bootstrap`.
+Защитената тестова поща е на `/test-mail/`; не изпраща писма навън.
+
+Каталогът е копиран транзакционно само в празната staging база, със запазени IDs:
+38 продукта (37 legacy и 1 локален непубликуван), 4 активни, 38 варианта,
+76 превода и 5 media записа. Потребители и поръчки не са мигрирани.
+Проверени през публичния HTTPS адрес: отказ 401 без staging credentials,
+health 204, API readiness 200, регистрация и потвърждение през Mailpit,
+superadmin вход/изход, Secure/HttpOnly session cookie, admin overview,
+страниците admin/checkout и всичките 5 R2 изображения със съвпадащ SHA-256.
+Това е smoke проверка; цялостното staging приемане на покупка/обработка остава отворено.
+
+Локално: 270 unit теста с 100% по четирите coverage метрики, 7 integration
+сценария и 104 Playwright проверки. Web clean build изисква `pnpm db:generate`
+преди Turbo, понеже type-check обхваща тестови зависимости към API моделите.
+Успешният Railway build потвърждава тази стъпка в чиста среда.
+
+Услугите са качени с Railway CLI от `codex/railway-staging`; няма автоматичен
+GitHub deployment. `infra/railway-services.json` записва приложените настройки.
+RAM/CPU лимитите ограничават ресурсите, но не са месечен разходен таван.
+Общият workspace лимит е непроменен; $10 е цел, която трябва да се наблюдава.
+R2 ключът трябва да се подмени преди 30 декември 2026 г.

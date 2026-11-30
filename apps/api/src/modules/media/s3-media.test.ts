@@ -10,33 +10,36 @@ afterEach(() => {
   process.env = { ...original };
   jest.restoreAllMocks();
 });
-test('local defaults and explicit production storage configuration', () => {
-  for (const key of [
-    'APP_ENV',
-    'MEDIA_ENDPOINT',
-    'MEDIA_BUCKET',
-    'MEDIA_ACCESS_KEY',
-    'MEDIA_SECRET_KEY',
-    'MEDIA_REGION',
-  ])
-    Reflect.deleteProperty(process.env, key);
-  expect(mediaConfig().client.endpoint).toBe('http://127.0.0.1:59000');
-  process.env.APP_ENV = 'production';
-  expect(mediaConfig).toThrow();
-  process.env.MEDIA_ENDPOINT = 'https://s3.example.test';
-  expect(mediaConfig).toThrow();
-  process.env.MEDIA_BUCKET = 'products';
-  expect(mediaConfig).toThrow();
-  process.env.MEDIA_ACCESS_KEY = 'key';
-  expect(mediaConfig).toThrow();
-  process.env.MEDIA_SECRET_KEY = 'secret';
-  process.env.MEDIA_REGION = 'eu-west-1';
-  expect(mediaConfig()).toMatchObject({
-    local: false,
-    bucket: 'products',
-    client: { region: 'eu-west-1' },
-  });
-});
+test.each(['production', 'staging'])(
+  'local defaults and explicit %s storage configuration',
+  (environment) => {
+    for (const key of [
+      'APP_ENV',
+      'MEDIA_ENDPOINT',
+      'MEDIA_BUCKET',
+      'MEDIA_ACCESS_KEY',
+      'MEDIA_SECRET_KEY',
+      'MEDIA_REGION',
+    ])
+      Reflect.deleteProperty(process.env, key);
+    expect(mediaConfig().client.endpoint).toBe('http://127.0.0.1:59000');
+    process.env.APP_ENV = environment;
+    expect(mediaConfig).toThrow();
+    process.env.MEDIA_ENDPOINT = 'https://s3.example.test';
+    expect(mediaConfig).toThrow();
+    process.env.MEDIA_BUCKET = 'products';
+    expect(mediaConfig).toThrow();
+    process.env.MEDIA_ACCESS_KEY = 'key';
+    expect(mediaConfig).toThrow();
+    process.env.MEDIA_SECRET_KEY = 'secret';
+    process.env.MEDIA_REGION = 'eu-west-1';
+    expect(mediaConfig()).toMatchObject({
+      local: false,
+      bucket: 'products',
+      client: { region: 'eu-west-1' },
+    });
+  },
+);
 test('S3 writes register validated media, create local buckets and tolerate parallel bucket creation', async () => {
   delete process.env.APP_ENV;
   const send = (jest.spyOn(S3Client.prototype, 'send') as unknown as jest.Mock).mockResolvedValue(
