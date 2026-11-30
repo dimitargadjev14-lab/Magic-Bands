@@ -1,6 +1,11 @@
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ProductVariant } from '@magic/contracts';
 import { BilingualFields } from './bilingual-fields';
+export function parsePrice(text: string) {
+  const normalized = text.replace(',', '.');
+  return /^[0-9]+(?:\.[0-9]{0,2})?$/.test(normalized) ? Math.round(Number(normalized) * 100) : null;
+}
 export function VariantEditor({
   value,
   index,
@@ -15,6 +20,13 @@ export function VariantEditor({
   canRemove: boolean;
 }) {
   const { t } = useTranslation('products');
+  const [price, setPrice] = useState(
+    value.priceCents === null ? '' : String(value.priceCents / 100),
+  );
+  useEffect(() => {
+    if (parsePrice(price) !== value.priceCents)
+      setPrice(value.priceCents === null ? '' : String(value.priceCents / 100));
+  }, [value.priceCents]);
   return (
     <fieldset className="variant-editor">
       <legend>
@@ -38,17 +50,16 @@ export function VariantEditor({
       <label>
         {t('price')}
         <input
-          type="number"
-          min="0.01"
-          max="100000"
-          step="0.01"
+          type="text"
+          inputMode="decimal"
+          pattern="[0-9]+([.,][0-9]{1,2})?"
           required={value.fulfillment !== 'unspecified'}
-          value={value.priceCents === null ? '' : value.priceCents / 100}
-          onChange={(e) =>
-            change({
-              priceCents: e.target.value === '' ? null : Math.round(Number(e.target.value) * 100),
-            })
-          }
+          value={price}
+          onChange={(e) => {
+            const next = e.target.value;
+            setPrice(next);
+            change({ priceCents: parsePrice(next) });
+          }}
         />
       </label>
       <label>

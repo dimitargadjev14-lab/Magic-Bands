@@ -22,6 +22,10 @@ const api = {
   upload: jest.fn(),
 };
 beforeEach(() => {
+  Object.defineProperty(crypto, 'randomUUID', {
+    configurable: true,
+    value: () => 'f890fa7d-9e48-47b4-9d2a-ef8fcbb98000',
+  });
   jest.mocked(createGridClient).mockReturnValue((async (q: GridQuery) => {
     const items = ((await api.list()) as ManagedProduct[]).filter((p) =>
       (p.names.bg + ' ' + p.names.en + ' ' + p.variants.map((v) => v.sku).join(' '))
@@ -140,7 +144,7 @@ test('new product creates without an existing target and supports unpriced draft
   change('SKU', 'NEW-1');
   change('Начин на изпълнение', 'unspecified');
   change('Цена (EUR)', '');
-  expect(screen.getByLabelText('Цена (EUR)')).toHaveValue(null);
+  expect(screen.getByLabelText('Цена (EUR)')).toHaveValue('');
   submit();
   await screen.findByText('Промяната е запазена.');
   expect(api.save).toHaveBeenCalledWith(
@@ -208,7 +212,7 @@ test('upload pending state and collection limits are explicit', async () => {
   fireEvent.change(screen.getByLabelText(/Качи снимка/), {
     target: { files: [new File(['x'], 'p.png', { type: 'image/png' })] },
   });
-  expect(await screen.findByRole('status')).toHaveTextContent('Качване');
+  expect(await screen.findByRole('status')).toHaveTextContent('Зареждане');
   expect(screen.getByRole('button', { name: 'Запази продукт' })).toBeDisabled();
   await act(async () => {
     finish({ id: imageId });
@@ -241,4 +245,28 @@ test('admin opts into customization and must explicitly select made-to-order ful
   change('Начин на изпълнение', 'made_to_order');
   submit();
   expect(save).toHaveBeenCalledWith(expect.objectContaining({ customizable: true }));
+});
+
+test('price accepts intermediate decimal input and follows a different variant after removal', () => {
+  const save = jest.fn();
+  setup(<ProductEditor initial={null} pending={false} save={save} cancel={jest.fn()} />);
+  const price = screen.getByLabelText('Цена (EUR)');
+  fireEvent.change(price, { target: { value: '12,' } });
+  expect(price).toHaveValue('12,');
+  fireEvent.change(price, { target: { value: '12,34' } });
+  expect(price).toHaveValue('12,34');
+});
+
+import { VariantEditor } from './components/variant-editor';
+test('price draft follows external variant changes including unpriced variants', () => {
+  const props = { index: 0, canRemove: true, change: jest.fn(), remove: jest.fn() };
+  const variant = productInput.variants[0];
+  if (!variant) throw new Error('Fixture has no variant');
+  const { rerender } = render(<VariantEditor {...props} value={variant} />, {
+    wrapper: LanguageProvider,
+  });
+  rerender(<VariantEditor {...props} value={{ ...variant, priceCents: 345 }} />);
+  expect(screen.getByLabelText('Цена (EUR)')).toHaveValue('3.45');
+  rerender(<VariantEditor {...props} value={{ ...variant, priceCents: null }} />);
+  expect(screen.getByLabelText('Цена (EUR)')).toHaveValue('');
 });

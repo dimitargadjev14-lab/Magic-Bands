@@ -45,5 +45,6 @@
   "saveError": "The setting was not saved. Check your access and try again.",
   "saved": "The change was saved.",
   "totalProducts": "Total products",
-  "orders": "Orders"
+  "orders": "Orders",
+  "confirmRole": "Change role for {{email}}: {{from}} → {{to}}. Confirm?"
 }

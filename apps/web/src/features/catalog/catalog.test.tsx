@@ -121,3 +121,31 @@ test('catalog sorts the whole collection, paginates and resets page when filters
   expect(screen.getByText('Страница 1')).toBeInTheDocument();
   expect(screen.getByRole('heading', { name: 'Bracelet 00' })).toBeInTheDocument();
 });
+
+test('localized product names never reorder the catalog and equal names use stable IDs', async () => {
+  document.cookie = 'magic_locale=bg';
+  const list = jest.fn().mockResolvedValue([
+    {
+      ...product,
+      id: '00000000-0000-4000-8000-000000000002',
+      translations: { bg: 'Еднакво', en: 'Alpha' },
+    },
+    { ...product, translations: { bg: 'Еднакво', en: 'Zulu' } },
+  ]);
+  const { rerender } = setup(list);
+  await screen.findAllByRole('heading', { name: 'Еднакво' });
+  const before = screen
+    .getAllByRole('link', { name: 'Еднакво' })
+    .map((link) => link.getAttribute('href'));
+  rerender(
+    <>
+      <LanguageSwitcher />
+      <CatalogScreen />
+    </>,
+  );
+  fireEvent.click(screen.getByRole('button', { name: 'Превключи на English' }));
+  const after = screen
+    .getAllByRole('heading', { level: 3 })
+    .map((heading) => heading.querySelector('a')?.getAttribute('href'));
+  expect(after).toEqual(before);
+});

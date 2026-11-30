@@ -1,4 +1,5 @@
 'use client';
+import { Loading } from '../../../shared/feedback/loading';
 import { formatMoney } from '../../../shared/i18n/format';
 import { cartItemKey } from '@magic/contracts';
 import { useTranslation } from 'react-i18next';
@@ -16,13 +17,13 @@ export function CartScreen() {
       <a href="/#catalog">{t('back')}</a>
       {state.storageError && <p role="alert">{t('storageError')}</p>}
       {!state.ready ? (
-        <p role="status">{t('loading')}</p>
+        <Loading />
       ) : state.items.length === 0 ? (
         <p>{t('empty')}</p>
       ) : (
         <div className="commerce-layout">
           <section className="cart-items">
-            {state.quote.isPending && <p role="status">{t('loading')}</p>}
+            {state.quote.isPending && <Loading />}
             {state.quote.isError && <p role="alert">{t('error')}</p>}
             <button disabled={state.quote.isFetching} onClick={() => void state.quote.refetch()}>
               {t('retry')}

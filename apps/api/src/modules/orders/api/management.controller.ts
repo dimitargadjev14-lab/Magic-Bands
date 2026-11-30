@@ -52,6 +52,15 @@ export class CustomerOrdersController {
   list(@Query() input: unknown, @Req() req: AuthenticatedRequest) {
     return this.service.list(input, { customerId: req.profile.id });
   }
+  @Post(':id')
+  @Header('Cache-Control', 'no-store')
+  cancel(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Req() req: AuthenticatedRequest,
+    @Body() input: unknown,
+  ) {
+    return this.service.cancelOwn(id, req.profile.id, input);
+  }
   @Get(':id')
   @Header('Cache-Control', 'no-store')
   detail(@Param('id', ParseUUIDPipe) id: string, @Req() req: AuthenticatedRequest) {

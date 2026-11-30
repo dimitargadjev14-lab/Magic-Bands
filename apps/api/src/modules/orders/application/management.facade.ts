@@ -14,6 +14,9 @@ export class ManagementFacade {
   detail(id: string, audience: Audience) {
     return operations.detail(this.dependencies, id, audience);
   }
+  cancelOwn(id: string, actorId: string, input: unknown) {
+    return operations.cancelOwn(this.dependencies, id, actorId, input);
+  }
   change(id: string, actorId: string, input: unknown) {
     return operations.change(this.dependencies, id, actorId, input);
   }

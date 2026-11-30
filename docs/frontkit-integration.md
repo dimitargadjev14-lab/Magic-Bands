@@ -36,3 +36,8 @@ Action feedback uses a shared toaster; administrative products/accounts/audit us
 server-paginated grids. See [UI refresh](ui-refresh.md) for behavior and test scope.
 The paid Frontkit kit is not part of this integration. Checkout and administration
 are our own application screens, styled consistently with the free storefront.
+
+November feedback update: the responsive header now uses a native modal navigation drawer
+and the existing Frontkit tokens. Password visibility and navigation icons use the pinned
+`lucide-react` package (ISC license); this is an added dependency after the initial theme
+integration. Checkout and administration remain custom application screens.

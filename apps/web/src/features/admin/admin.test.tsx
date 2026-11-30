@@ -38,6 +38,7 @@ const account = {
 };
 const api = { overview: jest.fn(), accounts: jest.fn(), audit: jest.fn(), changeRole: jest.fn() };
 beforeEach(() => {
+  jest.spyOn(window, 'confirm').mockReturnValue(true);
   jest.mocked(createGridClient).mockImplementation(((kind: string) =>
     async (q: GridQuery, signal: AbortSignal) => {
       if (kind === 'accounts') return api.accounts(q.search, q.page, signal);
@@ -161,6 +162,9 @@ test('verified, disabled and unverified accounts have appropriate role controls;
   ).toBeEnabled();
   const select = screen.getByLabelText('Роля за staff@example.test');
   fireEvent.change(select, { target: { value: 'admin' } });
+  jest.mocked(window.confirm).mockReturnValueOnce(false);
+  fireEvent.submit(select.closest('form') as HTMLFormElement);
+  expect(api.changeRole).not.toHaveBeenCalled();
   fireEvent.submit(select.closest('form') as HTMLFormElement);
   expect(await screen.findByText('Промяната е запазена.')).toBeInTheDocument();
   expect(api.changeRole).toHaveBeenCalledWith(account.id, 'admin');

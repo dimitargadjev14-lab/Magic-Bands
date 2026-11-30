@@ -23,6 +23,14 @@ export class EcontClient {
     return this.request('Shipments/LabelService.createLabel', { label, mode: 'create' }, schema);
   }
 
+  cancel<T>(shipmentNumber: string, schema: z.ZodType<T>) {
+    return this.request(
+      'Shipments/LabelService.deleteLabels',
+      { shipmentNumbers: [shipmentNumber] },
+      schema,
+    );
+  }
+
   private async request<T>(method: string, payload: unknown, schema: z.ZodType<T>): Promise<T> {
     try {
       const response = await fetch(`${this.config.baseUrl}${method}.json`, {

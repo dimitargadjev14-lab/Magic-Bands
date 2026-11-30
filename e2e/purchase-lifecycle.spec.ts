@@ -16,14 +16,14 @@ async function register(page: Page, request: APIRequestContext, email: string) {
     .click();
   await page.getByLabel('Имейл', { exact: true }).fill(email);
   await page.getByLabel(/Парола/).fill('Workflow password 123');
-  await page.locator('form').getByRole('button').click();
+  await page.locator('form').locator('button[type="submit"]').click();
   await expect(page.getByRole('status')).toContainText('Ако профилът');
   await page.goto(await mailLink(request, email, 'verify'));
   await page.getByRole('button', { name: 'Потвърди', exact: true }).click();
   await page.getByRole('main').getByRole('link', { name: 'Вход' }).click();
   await page.getByLabel('Имейл', { exact: true }).fill(email);
   await page.getByLabel(/Парола/).fill('Workflow password 123');
-  await page.locator('form').getByRole('button').click();
+  await page.locator('form').locator('button[type="submit"]').click();
   await expect(page.getByText(email, { exact: true })).toBeVisible();
 }
 async function purchase(page: Page, email: string) {
@@ -34,8 +34,12 @@ async function purchase(page: Page, email: string) {
   await page.getByLabel('Име и фамилия').fill('Lifecycle Buyer');
   await page.getByLabel('Имейл', { exact: true }).fill(email);
   await page.getByLabel('Телефон').fill('0888123456');
-  await page.getByRole('combobox', { name: 'Населено място', exact: true }).selectOption('41');
-  await page.getByRole('combobox', { name: 'Офис на Еконт', exact: true }).selectOption('1171');
+  await page.getByRole('combobox', { name: 'Населено място', exact: true }).click();
+  await page.getByRole('combobox', { name: 'Търси: Населено място', exact: true }).fill('София');
+  await page.getByRole('option', { name: 'София (1000)', exact: true }).click();
+  await page.getByRole('combobox', { name: 'Офис на Еконт', exact: true }).click();
+  await page.getByRole('combobox', { name: 'Търси: Офис на Еконт', exact: true }).fill('Стрелбище');
+  await page.getByRole('option', { name: /Стрелбище/ }).click();
   await page.getByRole('button', { name: 'Провери цена и доставка' }).click();
   const response = page.waitForResponse((r) => r.url().endsWith('/checkout/orders'));
   await page.getByRole('button', { name: 'Поръчай със задължение за плащане' }).click();

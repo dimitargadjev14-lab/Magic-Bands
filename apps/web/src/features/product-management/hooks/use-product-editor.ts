@@ -6,7 +6,7 @@ import { createProductClient } from '../../../shared/api/product-client';
 import { createProductsRepository } from '../api/products.repository';
 export function blankVariant(): ProductVariant {
   return {
-    sku: '',
+    sku: `MB-${crypto.randomUUID().replaceAll('-', '').slice(0, 16).toUpperCase()}`,
     names: { bg: 'Стандартен', en: 'Standard' },
     priceCents: 100,
     fulfillment: 'stock',

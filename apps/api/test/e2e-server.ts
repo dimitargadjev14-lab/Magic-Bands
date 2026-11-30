@@ -14,6 +14,8 @@ async function start() {
   let shipment = 10000000;
   EcontClient.prototype.create = async (_label, schema) =>
     schema.parse({ label: { shipmentNumber: String(++shipment) } });
+  EcontClient.prototype.cancel = async (number, schema) =>
+    schema.parse({ results: [{ shipmentNum: number }] });
   EcontClient.prototype.read = async (_method, payload, schema) =>
     schema.parse({
       shipmentStatuses: [

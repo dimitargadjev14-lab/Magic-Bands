@@ -11,7 +11,7 @@ never authorizes receipt access. Guest purchases are not automatically linked by
 ## Lifecycle and inventory
 
 `pending → confirmed → preparing → shipped → delivered`, with cancellation before a
-shipment attempt and return after shipping/delivery. Pending orders expire after 24 hours;
+shipment is sent and return after shipping/delivery. Pending orders expire after 24 hours;
 an expired pending order cannot be confirmed even before the worker processes it.
 Confirming keeps its inventory reservation until fulfillment or cancellation.
 
@@ -70,3 +70,18 @@ COD/refunds and audit/outbox cardinality. The `@orders` Playwright workflow exer
 admin processing and customer visibility in all four browser projects.
 External-carrier fixtures are test-only, assert the isolated `magic_bands_test` database,
 and do not create actual Econt shipments. No development/customer data is reset.
+
+## Customer cancellation before dispatch
+
+Customers may cancel their own pending, confirmed or preparing orders. Without a label,
+the existing locked transaction cancels and releases inventory immediately. With a ready
+label, the API first commits an uncertain shipment state and an audited command, then calls
+[Econt deleteLabels](https://www.econt.com/developers/33-iztrivane-na-tovaritelnitsa.html).
+Only a matching successful result permits the final locked cancellation, inventory release
+and outbox event. The old label number is cleared; stock is released once.
+
+A timeout, rejected response or process interruption leaves the reservation intact and
+requires an administrator to reconcile with Econt. Neither a retry of the same command nor
+a new customer command repeats the external request while the state is uncertain. The
+existing reconciliation/absence-check workflow requires an audit note. The browser tests
+use a deterministic carrier fixture, never a real shipment or cancellation.

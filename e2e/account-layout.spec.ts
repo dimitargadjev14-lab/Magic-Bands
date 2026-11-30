@@ -8,7 +8,7 @@ test('@account-layout profile actions stay separate, fit the viewport and transl
       .getByLabel('Имейл', { exact: true })
       .fill(`${role}-${info.project.name}@example.test`);
     await page.getByLabel(/Парола/).fill('Admin fixture password 123');
-    await page.locator('form').getByRole('button').click();
+    await page.locator('form').locator('button[type="submit"]').click();
     const logout = page.getByRole('button', { name: 'Изход', exact: true });
     await expect(logout).toBeVisible();
     const orders = page.getByRole('link', { name: 'Поръчки', exact: true });

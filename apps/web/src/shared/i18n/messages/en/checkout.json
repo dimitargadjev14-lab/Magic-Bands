@@ -33,7 +33,7 @@
     "returned": "Returned"
   },
   "cancel": "Cancel order",
-  "newOrder": "New order",
+  "newOrder": "Continue shopping",
   "recover": "Checking the previous attempt. Retry with the same key to prevent a duplicate order.",
   "retryOrder": "Check / retry order",
   "reviewAgain": "Check cart again",
@@ -52,5 +52,14 @@
   "claimExplanation": "Use a verified account with the same email as the guest purchase in this browser.",
   "claimed": "The order was added to your account.",
   "claimFailed": "We could not link the order. Check your account and purchase email.",
-  "saveToAccount": "Sign in or register to save the order to your account"
+  "saveToAccount": "Sign in or register to save the order to your account",
+  "invalidName": "Enter your full name (3–120 characters).",
+  "invalidEmail": "Enter a valid email address.",
+  "invalidPhone": "Enter a phone number such as 0876231039 or +359876231039.",
+  "invalidCity": "Choose a city.",
+  "invalidOffice": "Choose an Econt office.",
+  "invalidStreet": "Enter a street.",
+  "invalidNumber": "Enter a street number.",
+  "cancelConfirm": "Are you sure you want to cancel this order?",
+  "invalidDetails": "Additional delivery instructions must be at most 200 characters."
 }

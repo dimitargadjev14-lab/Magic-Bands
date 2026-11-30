@@ -79,3 +79,17 @@ test('explicit shipment creation sends create mode once and validates the shipme
     expect.objectContaining({ body: '{"label":{"orderNumber":"order-id"},"mode":"create"}' }),
   );
 });
+
+test('cancel sends the shipment number to the official deleteLabels endpoint', async () => {
+  const request = jest
+    .spyOn(globalThis, 'fetch')
+    .mockResolvedValue({ ok: true, json: async () => ({ ok: true }) } as Response);
+  await new EcontClient(econtConfig({})).cancel('123456', z.object({ ok: z.boolean() }));
+  expect(request).toHaveBeenCalledWith(
+    expect.stringContaining('Shipments/LabelService.deleteLabels.json'),
+    expect.objectContaining({
+      method: 'POST',
+      body: JSON.stringify({ shipmentNumbers: ['123456'] }),
+    }),
+  );
+});

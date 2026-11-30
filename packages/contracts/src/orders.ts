@@ -54,7 +54,9 @@ export const orderDetailSchema = z.object({
   ),
 });
 export const orderListSchema = z.object({
-  items: z.array(orderReceiptSchema),
+  items: z.array(
+    orderReceiptSchema.extend({ contact: checkoutInputSchema.shape.contact.optional() }),
+  ),
   total: z.number().int().nonnegative(),
   page: z.number().int().positive(),
 });

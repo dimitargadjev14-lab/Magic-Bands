@@ -1,3 +1,4 @@
+import { assertOrderReplay } from './order-idempotency';
 import { ConflictException, NotFoundException } from '@nestjs/common';
 import type { OrderCommand } from '@magic/contracts';
 import type { DatabaseService } from '../../../infrastructure/database.service';
@@ -8,21 +9,19 @@ export async function writeOrder(
   id: string,
   actorId: string,
   command: OrderCommand,
+  customerOnly = false,
 ) {
   return db.$transaction(async (tx) => {
     // Lock the row before checking idempotency and revision. Cancellation/expiry use the same row lock.
     await tx.$queryRaw`SELECT id FROM "ShopOrder" WHERE id = ${id}::uuid FOR UPDATE`;
+    if (customerOnly) {
+      const owned = await tx.shopOrder.findUnique({ where: { id } });
+      if (!owned || owned.customerId !== actorId) throw new NotFoundException();
+      if (command.action !== 'cancel') throw new ConflictException('CUSTOMER_CANCEL_ONLY');
+    }
     const existing = await tx.orderAudit.findUnique({ where: { id: command.key } });
     if (existing) {
-      if (
-        existing.orderId !== id ||
-        existing.actorId !== actorId ||
-        Object.keys(existing.command as object).length !== Object.keys(command).length ||
-        Object.entries(command).some(
-          ([key, value]) => (existing.command as Record<string, unknown>)[key] !== value,
-        )
-      )
-        throw new ConflictException('IDEMPOTENCY_CONFLICT');
+      assertOrderReplay(existing, id, actorId, command);
       return false;
     }
     const row = await tx.shopOrder.findUnique({ where: { id } });

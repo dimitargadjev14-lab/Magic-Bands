@@ -12,7 +12,7 @@ import { checkoutInput, createCheckoutStore } from '../store/checkout.store';
 import { readAttempt } from '../store/checkout-attempt';
 import type { CheckoutAttempt } from '../store/checkout-attempt';
 import { readDraft, writeDraft } from '../store/checkout-draft';
-export function useCheckout(owner: string) {
+export function useCheckout(owner: string, email = '') {
   const [store] = useState(createCheckoutStore);
   const state = useStore(store);
   const [repository] = useState(() => createCheckoutRepository(createCheckoutClient()));
@@ -27,6 +27,7 @@ export function useCheckout(owner: string) {
       setAttempt(readAttempt(sessionStorage, storageKey));
       const draft = readDraft(sessionStorage, owner);
       if (draft) store.getState().change(draft);
+      else if (email) store.getState().change({ email });
     } catch {
       setStorageError(true);
     }

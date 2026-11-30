@@ -12,6 +12,7 @@ export function AuditScreen() {
     <>
       <p>{t('auditHelp')}</p>
       <DataGrid
+        sortBy="Date"
         title={t('audit')}
         searchLabel={t('searchEmail')}
         {...grid}

@@ -114,7 +114,7 @@ test('detail error retry, reconciliation, return inspection and action failure s
   render(<OrdersScreen admin />, { wrapper });
   fireEvent.click(await screen.findByRole('button', { name: receipt.publicNumber }));
   fireEvent.click(await screen.findByRole('button', { name: 'Опитай отново' }));
-  await screen.findByText(/Резултатът от създаването/);
+  await screen.findByText(/Резултатът от операцията/);
   fireEvent.change(screen.getByRole('combobox', { name: 'Действие' }), {
     target: { value: 'clear_label' },
   });
@@ -221,4 +221,46 @@ test('action choices follow lifecycle and shipment/payment state; local store re
     store.getState().select('id');
   });
   expect(store.getState()).toMatchObject({ selected: 'id', note: '', input: { page: 2 } });
+});
+
+test('customer can decline or confirm cancellation of their unshipped order', async () => {
+  const confirm = jest.spyOn(window, 'confirm').mockReturnValue(false);
+  render(<OrdersScreen />, { wrapper });
+  fireEvent.click(await screen.findByRole('button', { name: receipt.publicNumber }));
+  const cancel = await screen.findByRole('button', { name: 'Откажи поръчката' });
+  fireEvent.click(cancel);
+  expect(api.change).not.toHaveBeenCalled();
+  confirm.mockReturnValue(true);
+  fireEvent.click(cancel);
+  await waitFor(() =>
+    expect(api.change).toHaveBeenCalledWith(
+      receipt.id,
+      expect.objectContaining({ action: 'cancel', revision: 0, note: 'Отказана от клиента' }),
+    ),
+  );
+  confirm.mockRestore();
+});
+test('admin sees contact details in rows, customer sees recovery guidance for an uncertain shipment', async () => {
+  api.list.mockResolvedValue({
+    items: [{ ...receipt, contact: detail.input.contact }],
+    total: 1,
+    page: 1,
+  });
+  const { unmount } = render(<OrdersScreen admin />, { wrapper });
+  expect(await screen.findByText(detail.input.contact.email)).toBeVisible();
+  expect(screen.getByText(detail.input.contact.name)).toBeVisible();
+  unmount();
+  api.detail.mockResolvedValue({ ...detail, receipt: { ...receipt, shipmentStatus: 'uncertain' } });
+  render(<OrdersScreen />, { wrapper });
+  fireEvent.click(await screen.findByRole('button', { name: receipt.publicNumber }));
+  await screen.findByRole('alert');
+  expect(screen.queryByRole('button', { name: 'Откажи поръчката' })).not.toBeInTheDocument();
+});
+
+test('completed customer orders cannot be cancelled', async () => {
+  api.detail.mockResolvedValue({ ...detail, receipt: { ...receipt, status: 'shipped' } });
+  render(<OrdersScreen />, { wrapper });
+  fireEvent.click(await screen.findByRole('button', { name: receipt.publicNumber }));
+  await screen.findByRole('heading', { name: /Детайли/ });
+  expect(screen.queryByRole('button', { name: 'Откажи поръчката' })).not.toBeInTheDocument();
 });

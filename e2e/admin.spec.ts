@@ -5,7 +5,7 @@ async function login(page: Page, email: string) {
   await page.goto('/account');
   await page.getByLabel('Имейл', { exact: true }).fill(email);
   await page.getByLabel(/Парола/).fill('Admin fixture password 123');
-  await page.locator('form').getByRole('button').click();
+  await page.locator('form').locator('button[type="submit"]').click();
   await expect(page.getByText(email, { exact: true })).toBeVisible();
 }
 async function applyRole(page: Page) {
@@ -13,6 +13,7 @@ async function applyRole(page: Page) {
     (response) =>
       response.url().includes('/identity/roles/') && response.request().method() === 'PATCH',
   );
+  page.once('dialog', (dialog) => dialog.accept());
   await page.getByRole('button', { name: 'Приложи', exact: true }).click();
   expect((await response).status()).toBe(200);
   await expect(page.getByText('Промяната е запазена.')).toBeVisible();
@@ -125,6 +126,7 @@ test('@last-superadmin final active owner cannot remove their role through UI or
   const result = page.waitForResponse(
     (r) => r.url().includes('/identity/roles/') && r.request().method() === 'PATCH',
   );
+  page.once('dialog', (dialog) => dialog.accept());
   await page.getByRole('button', { name: 'Приложи', exact: true }).click();
   expect((await result).status()).toBe(409);
   await expect(page.locator('#notifications').getByRole('alert')).toBeVisible();

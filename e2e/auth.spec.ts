@@ -6,7 +6,12 @@ import type { Page } from '@playwright/test';
 async function fill(page: Page, email: string, password: string) {
   await page.getByLabel('Имейл', { exact: true }).fill(email);
   await page.getByLabel(/Парола/).fill(password);
-  await page.locator('form').getByRole('button').click();
+  await page.getByRole('button', { name: 'Покажи паролата', exact: true }).click();
+  await expect(page.getByLabel(/Парола/)).toHaveAttribute('type', 'text');
+  await expect(page.getByLabel(/Парола/)).toHaveValue(password);
+  await page.getByRole('button', { name: 'Скрий паролата', exact: true }).click();
+  await expect(page.getByLabel(/Парола/)).toHaveAttribute('type', 'password');
+  await page.locator('form').locator('button[type="submit"]').click();
 }
 test('@auth-lifecycle register, verify, login, reset and logout use real database and local email', async ({
   page,
@@ -71,7 +76,7 @@ test('@auth-lifecycle register, verify, login, reset and logout use real databas
     .getByRole('button', { name: 'Забравена парола' })
     .click();
   await page.getByLabel('Имейл', { exact: true }).fill(email);
-  await page.locator('form').getByRole('button').click();
+  await page.locator('form').locator('button[type="submit"]').click();
   await expect(page.getByRole('status')).toContainText('Ако има профил');
   // Log in again before resetting to prove reset revokes an active session.
   await page
@@ -107,7 +112,7 @@ test('@auth-language-recovery language preserves form state; network and invalid
   await expect(page.getByLabel('Email', { exact: true })).toHaveValue('retained@example.test');
   await page.route('**/auth/login', (route) => route.abort(), { times: 1 });
   await page.getByLabel(/Password/).fill('long password 123');
-  await page.locator('form').getByRole('button').click();
+  await page.locator('form').locator('button[type="submit"]').click();
   await expect(page.locator('#notifications').getByRole('alert')).toContainText(
     'The action failed',
   );

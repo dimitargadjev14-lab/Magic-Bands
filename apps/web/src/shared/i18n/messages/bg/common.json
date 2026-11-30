@@ -40,5 +40,16 @@
   "pageMissingHelp": "Възможно е адресът да е променен или страницата вече да не съществува.",
   "unexpectedError": "Нещо се обърка",
   "unexpectedErrorHelp": "Страницата не може да се зареди. Опитай отново или се върни към магазина.",
-  "backToStore": "Към магазина"
+  "backToStore": "Към магазина",
+  "chooseOption": "Избери…",
+  "searchWithin": "Търси: {{label}}",
+  "matchingOptions": "Резултати: {{count}}. Уточни търсенето при нужда.",
+  "noOptions": "Няма резултати",
+  "sortDateAsc": "Най-стари първо",
+  "sortDateDesc": "Най-нови първо",
+  "sortNameAsc": "Име А–Я",
+  "sortNameDesc": "Име Я–А",
+  "sortEmailAsc": "Имейл A–Z",
+  "sortEmailDesc": "Имейл Z–A",
+  "closeMenu": "Затвори менюто"
 }

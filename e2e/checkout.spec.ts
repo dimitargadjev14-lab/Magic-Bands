@@ -8,7 +8,7 @@ async function setup(page: Page, project: string, custom = false) {
   await page.goto('/account');
   await page.getByLabel('Имейл', { exact: true }).fill('admin-' + project + '@example.test');
   await page.getByLabel(/Парола/).fill('Admin fixture password 123');
-  await page.locator('form').getByRole('button').click();
+  await page.locator('form').locator('button[type="submit"]').click();
   await expect(page.getByRole('link', { name: 'Администрация', exact: true })).toBeVisible();
   const response = await page.request.post('http://localhost:4100/admin/products', {
     headers,
@@ -46,11 +46,23 @@ async function setup(page: Page, project: string, custom = false) {
   await expect(page.getByText('Добавено в количката.')).toBeVisible();
   await page.goto('/cart');
   await page.getByRole('link', { name: 'Към поръчка' }).click();
+  await expect(
+    page.getByRole('combobox', { name: 'Начин на доставка', exact: true }),
+  ).toBeDisabled();
+  await expect(page.getByRole('combobox', { name: 'Офис на Еконт', exact: true })).toBeDisabled();
+  if (custom)
+    await expect(page.getByLabel('Имейл', { exact: true })).toHaveValue(
+      'customer-' + project + '@example.test',
+    );
   await page.getByLabel('Име и фамилия').fill('Checkout Test');
   await page.getByLabel('Имейл', { exact: true }).fill('checkout-' + project + '@example.test');
   await page.getByLabel('Телефон').fill('0888123456');
-  await page.getByRole('combobox', { name: 'Населено място', exact: true }).selectOption('41');
-  await page.getByRole('combobox', { name: 'Офис на Еконт', exact: true }).selectOption('1171');
+  await page.getByRole('combobox', { name: 'Населено място', exact: true }).click();
+  await page.getByRole('combobox', { name: 'Търси: Населено място', exact: true }).fill('София');
+  await page.getByRole('option', { name: 'София (1000)', exact: true }).click();
+  await page.getByRole('combobox', { name: 'Офис на Еконт', exact: true }).click();
+  await page.getByRole('combobox', { name: 'Търси: Офис на Еконт', exact: true }).fill('Стрелбище');
+  await page.getByRole('option', { name: /Стрелбище/ }).click();
   return product;
 }
 test('@checkout-session revoked session blocks review; signing in restores checkout without losing the cart', async ({
@@ -129,7 +141,8 @@ test('@checkout-cod guest reviews Econt COD totals, switches language, submits, 
 }, info) => {
   await setup(page, info.project.name);
   await page.getByLabel('Телефон').fill('invalid');
-  await expect(page.getByRole('button', { name: 'Провери цена и доставка' })).toBeDisabled();
+  await page.getByRole('button', { name: 'Провери цена и доставка' }).click();
+  await expect(page.getByText('Въведи телефон като 0876231039 или +359876231039.')).toBeVisible();
   await page.getByLabel('Телефон').fill('0888123456');
   await page.getByRole('button', { name: 'Провери цена и доставка' }).click();
   await expect(page.getByText(/ТЕСТОВ РЕЖИМ/)).toBeVisible();
@@ -145,8 +158,13 @@ test('@checkout-cod guest reviews Econt COD totals, switches language, submits, 
   expect(receipt.paymentStatus).toBe('unpaid');
   await page.reload();
   await expect(page.getByText(receipt.publicNumber)).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: info.outputPath('order-receipt.png'), fullPage: true });
+  page.once('dialog', (dialog) => dialog.accept());
   await page.getByRole('button', { name: 'Cancel order', exact: true }).click();
   await expect(page.getByText('Cancelled', { exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'Continue shopping', exact: true }).click();
+  await expect(page).toHaveURL(/\/#catalog$/);
   await page.goto('/cart');
   await expect(page.getByText('Your cart is empty.')).toBeVisible();
 });
@@ -180,6 +198,7 @@ test('@checkout-recovery lost order response retries same request, shipping erro
   await expect(page.getByText(/Действието не завърши/)).toBeVisible();
   await page.reload();
   await expect(page.getByText(orderId, { exact: true })).toBeVisible();
+  page.once('dialog', (dialog) => dialog.accept());
   await page.getByRole('button', { name: 'Откажи поръчката', exact: true }).click();
   await expect(page.getByText('Отказана', { exact: true })).toBeVisible();
 });
@@ -227,6 +246,7 @@ test('@checkout-account authenticated custom order preserves its configuration a
       { timeout: 20000 },
     )
     .toBe(true);
+  page.once('dialog', (dialog) => dialog.accept());
   await page.getByRole('button', { name: 'Откажи поръчката', exact: true }).click();
   await expect(page.getByText('Отказана', { exact: true })).toBeVisible();
   await page.goto('/account/orders');

@@ -15,6 +15,7 @@ export function AccountsScreen() {
       {state.change.isError && <Toast error>{t('roleError')}</Toast>}
       {state.change.isSuccess && <Toast>{t('saved')}</Toast>}
       <DataGrid
+        sortBy="Email"
         title={t('accounts')}
         searchLabel={t('searchEmail')}
         {...grid}

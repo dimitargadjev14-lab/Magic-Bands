@@ -56,7 +56,13 @@ test('@accessibility public screens, keyboard navigation and mobile form readabi
   await page.goto('/');
   await expect(page.locator('.product-card').first()).toBeVisible();
   await accessible(page, info, '01-catalog');
-  await page.getByRole('navigation').getByRole('link', { name: 'Колекцията' }).click();
+  if (await page.getByRole('button', { name: /Основна навигация|Main navigation/ }).isVisible())
+    await page.getByRole('button', { name: /Основна навигация|Main navigation/ }).click();
+  await page
+    .getByRole('navigation')
+    .filter({ visible: true })
+    .getByRole('link', { name: 'Колекцията' })
+    .click();
   await expect(page.getByRole('searchbox')).toBeInViewport();
   await page.emulateMedia({ reducedMotion: 'reduce' });
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)).toBe(
@@ -131,16 +137,21 @@ test('@accessibility-commerce bounded city search, product, cart, checkout and a
   cities.push({ id: 41, name: 'София', nameEn: 'Sofia', postCode: '1000' });
   await page.route('**/shipping/cities', (route) => route.fulfill({ json: cities }));
   await page.getByRole('link', { name: 'Към поръчка' }).click();
-  await expect(page.getByRole('status')).toContainText('5501');
   const city = page.getByRole('combobox', { name: 'Населено място', exact: true });
-  await expect(city.locator('option')).toHaveCount(51);
-  await page.getByRole('searchbox').fill('Sofia');
-  await expect(city.locator('option')).toHaveCount(2);
-  await city.selectOption('41');
-  await page.getByRole('combobox', { name: 'Офис на Еконт', exact: true }).selectOption('1171');
-  await page.getByRole('searchbox').fill('no matches');
-  await expect(city).toHaveValue('41');
-  await expect(page.getByRole('status')).toContainText('Намерени: 0');
+  await city.click();
+  await expect(page.getByRole('listbox').getByRole('option')).toHaveCount(50);
+  await page.getByRole('combobox', { name: 'Търси: Населено място', exact: true }).fill('Sofia');
+  await expect(page.getByRole('listbox').getByRole('option')).toHaveCount(1);
+  await page.getByRole('option', { name: 'София (1000)' }).click();
+  await page.getByRole('combobox', { name: 'Офис на Еконт', exact: true }).click();
+  await page.getByRole('option', { name: /Стрелбище/ }).click();
+  await city.click();
+  await page
+    .getByRole('combobox', { name: 'Търси: Населено място', exact: true })
+    .fill('no matches');
+  await expect(city).toContainText('София');
+  await expect(page.getByRole('status')).toContainText('Няма резултати');
+  await page.getByRole('combobox', { name: 'Търси: Населено място', exact: true }).press('Escape');
   await accessible(page, info, '07-checkout');
   expect(
     await page
@@ -149,9 +160,17 @@ test('@accessibility-commerce bounded city search, product, cart, checkout and a
   ).toBe(true);
   expect(await page.evaluate(() => document.querySelectorAll('*').length)).toBeLessThan(500);
   await page.getByRole('button', { name: 'Превключи на English' }).click();
-  await expect(page.getByRole('searchbox')).toHaveValue('no matches');
-  await expect(page.getByRole('combobox', { name: 'City / village', exact: true })).toHaveValue(
-    '41',
+  await expect(page.getByRole('combobox', { name: 'City / village', exact: true })).toContainText(
+    'Sofia',
+  );
+  await expect(page.getByRole('combobox', { name: 'Econt office', exact: true })).toContainText(
+    'Strelbishte',
   );
   await accessible(page, info, '08-checkout-en');
+  await page.getByRole('combobox', { name: 'City / village', exact: true }).click();
+  await page.getByRole('combobox', { name: 'Search: City / village', exact: true }).fill('City 0');
+  await page.getByRole('option', { name: 'City 0 (0)', exact: true }).click();
+  await expect(page.getByRole('combobox', { name: 'Econt office', exact: true })).not.toContainText(
+    'Strelbishte',
+  );
 });

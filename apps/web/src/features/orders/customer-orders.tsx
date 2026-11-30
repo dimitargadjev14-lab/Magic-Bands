@@ -1,4 +1,5 @@
 'use client';
+import { Loading } from '../../shared/feedback/loading';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../auth/index';
 import { OrdersScreen } from './orders-screen';
@@ -9,7 +10,7 @@ export function CustomerOrders() {
     <main id="main-content" className="container account">
       <h1>{t('title')}</h1>
       {auth.loading ? (
-        <p role="status">{t('common:loading')}</p>
+        <Loading />
       ) : auth.failed ? (
         <p role="alert">
           {t('common:loadError')}{' '}

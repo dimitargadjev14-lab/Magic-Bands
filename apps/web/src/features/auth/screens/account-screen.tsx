@@ -1,10 +1,12 @@
 'use client';
+import { Loading } from '../../../shared/feedback/loading';
 import { Toast } from '../../../shared/feedback/toast';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@magic/ui';
 import { useAuth } from '../hooks/use-auth';
+import { PasswordField } from '../../../shared/forms/password-field';
 import { AccountProfile } from '../components/account-profile';
 
 export function AccountScreen({ children }: { children?: ReactNode }) {
@@ -21,7 +23,7 @@ export function AccountScreen({ children }: { children?: ReactNode }) {
   return (
     <main className="container account" id="main-content" tabIndex={-1}>
       <h1>{t('title')}</h1>
-      {auth.loading && <p role="status">{t('loading')}</p>}
+      {auth.loading && <Loading />}
       {auth.failed && <p role="alert">{t('sessionError')}</p>}
       {auth.profile ? (
         <AccountProfile
@@ -53,8 +55,7 @@ export function AccountScreen({ children }: { children?: ReactNode }) {
             {(mode === 'login' || mode === 'register') && (
               <label>
                 {t('password')}
-                <input
-                  type="password"
+                <PasswordField
                   disabled={!auth.ready}
                   autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
                   minLength={12}
@@ -66,6 +67,7 @@ export function AccountScreen({ children }: { children?: ReactNode }) {
               </label>
             )}
             <Button type="submit" disabled={!auth.ready || auth.pending}>
+              {auth.pending && <Loading />}
               {t(mode)}
             </Button>
           </form>
