@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures/test';
 test('@orders admin processes a COD order and customer sees only their orders', async ({
   page,
 }, info) => {
@@ -20,9 +20,11 @@ test('@orders admin processes a COD order and customer sees only their orders', 
   await page.getByRole('button', { name: 'Следваща', exact: true }).click();
   await expect(page.getByRole('row')).toHaveCount(3);
   const button = page.getByRole('row').nth(1).getByRole('button');
-  const id = (await button.innerText()).trim();
+  const number = (await button.innerText()).trim();
+  const id = await button.getAttribute('data-order-id');
+  if (!id) throw new Error('Order ID missing');
   await button.click();
-  await expect(page.getByRole('heading', { name: `Детайли за поръчка ${id}` })).toBeVisible();
+  await expect(page.getByRole('heading', { name: `Детайли за поръчка ${number}` })).toBeVisible();
   async function action(value: string) {
     await page.getByRole('combobox', { name: 'Действие', exact: true }).selectOption(value);
     await page.getByLabel('Бележка / основание').fill('Проверено — документ 123');
@@ -51,7 +53,7 @@ test('@orders admin processes a COD order and customer sees only their orders', 
   await page.getByRole('link', { name: 'Поръчки', exact: true }).click();
   await page.getByLabel('Номер, име или имейл').fill(id);
   await expect(page.getByText('Общо: 1', { exact: true })).toBeVisible();
-  await page.getByRole('button', { name: id, exact: true }).click();
+  await page.getByRole('button', { name: number, exact: true }).click();
   await expect(page.getByText('Върната · Сумата е възстановена', { exact: true })).toBeVisible();
   await expect(page.getByRole('combobox', { name: 'Действие', exact: true })).toHaveCount(0);
   await page.goto('/admin/orders');
@@ -67,5 +69,5 @@ test('@orders admin processes a COD order and customer sees only their orders', 
   await page.getByRole('link', { name: 'Поръчки', exact: true }).click();
   await page.getByLabel('Номер, име или имейл').fill(id);
   await expect(page.getByText('Общо: 0', { exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: id, exact: true })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: number, exact: true })).toHaveCount(0);
 });

@@ -59,7 +59,7 @@ test('admin grid searches and pages, opens details and persists audited actions 
     </>,
     { wrapper },
   );
-  await screen.findByRole('button', { name: receipt.id });
+  await screen.findByRole('button', { name: receipt.publicNumber });
   fireEvent.change(screen.getByLabelText('Номер, име или имейл'), { target: { value: 'buyer' } });
   await waitFor(() =>
     expect(api.list).toHaveBeenLastCalledWith(
@@ -75,8 +75,8 @@ test('admin grid searches and pages, opens details and persists audited actions 
       expect.anything(),
     ),
   );
-  fireEvent.click(await screen.findByRole('button', { name: receipt.id }));
-  await screen.findByRole('heading', { name: `Детайли за поръчка ${receipt.id}` });
+  fireEvent.click(await screen.findByRole('button', { name: receipt.publicNumber }));
+  await screen.findByRole('heading', { name: `Детайли за поръчка ${receipt.publicNumber}` });
   fireEvent.change(screen.getByLabelText('Бележка / основание'), {
     target: { value: 'Checked receipt' },
   });
@@ -102,7 +102,7 @@ test('recovery refreshes failed lists/details and uncertain shipments require an
   api.list.mockRejectedValueOnce(new Error('offline'));
   render(<OrdersScreen admin />, { wrapper });
   fireEvent.click(await screen.findByRole('button', { name: 'Опитай отново' }));
-  fireEvent.click(await screen.findByRole('button', { name: receipt.id }));
+  fireEvent.click(await screen.findByRole('button', { name: receipt.publicNumber }));
   await screen.findByRole('heading', { name: /Детайли/ });
 });
 test('detail error retry, reconciliation, return inspection and action failure stay visible', async () => {
@@ -112,7 +112,7 @@ test('detail error retry, reconciliation, return inspection and action failure s
     receipt: { ...receipt, status: 'confirmed', shipmentStatus: 'uncertain' },
   });
   render(<OrdersScreen admin />, { wrapper });
-  fireEvent.click(await screen.findByRole('button', { name: receipt.id }));
+  fireEvent.click(await screen.findByRole('button', { name: receipt.publicNumber }));
   fireEvent.click(await screen.findByRole('button', { name: 'Опитай отново' }));
   await screen.findByText(/Резултатът от създаването/);
   fireEvent.change(screen.getByRole('combobox', { name: 'Действие' }), {
@@ -158,7 +158,7 @@ test('returned orders record full COD/refunds and inspected stock, with address,
   };
   api.detail.mockResolvedValue(result);
   render(<OrdersScreen admin />, { wrapper });
-  fireEvent.click(await screen.findByRole('button', { name: receipt.id }));
+  fireEvent.click(await screen.findByRole('button', { name: receipt.publicNumber }));
   await screen.findByText(/Test 1 Floor 1/);
   fireEvent.change(screen.getByRole('combobox', { name: 'Действие' }), {
     target: { value: 'paid' },
@@ -195,7 +195,7 @@ test('customer account guards loading, failed session, sign-in and private order
   );
   jest.mocked(useAuth).mockReturnValue({ profile: { id: checkoutKey, role: 'customer' } } as never);
   view.rerender(<CustomerPage />);
-  fireEvent.click(await screen.findByRole('button', { name: receipt.id }));
+  fireEvent.click(await screen.findByRole('button', { name: receipt.publicNumber }));
   await screen.findByRole('heading', { name: /Детайли/ });
   expect(screen.queryByLabelText('Действие')).not.toBeInTheDocument();
 });

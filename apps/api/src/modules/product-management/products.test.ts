@@ -2,7 +2,7 @@ import 'reflect-metadata';
 import { Prisma } from '@prisma/client';
 import { ProductAdminController } from './api/product-admin.controller';
 import { ProductDetailController } from './api/product-detail.controller';
-import { ProductService } from './application/product.service';
+import { ProductFacade } from './application/product.facade';
 import { ProductStore } from './application/product.store';
 import { PrismaProductStore } from './infrastructure/prisma-product.store';
 import { mapManagedProduct } from './infrastructure/managed-product.mapper';
@@ -52,7 +52,7 @@ test('strict product contracts enforce prices, inventory, SKU uniqueness and pub
 });
 test('controllers validate input and use cases delegate create/update/detail/archive', async () => {
   const store = new Store();
-  const service = new ProductService(store);
+  const service = new ProductFacade(store);
   const controller = new ProductAdminController(service);
   await expect(controller.list()).resolves.toEqual([managedProduct]);
   await expect(controller.create(productInput)).resolves.toEqual(managedProduct);

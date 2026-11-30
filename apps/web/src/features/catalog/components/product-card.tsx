@@ -1,3 +1,4 @@
+import { formatMoney } from '../../../shared/i18n/format';
 import { mediaUrl } from '../../../shared/media/media-url';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '../../../shared/i18n/use-language';
@@ -27,11 +28,7 @@ export function ProductCard({ product }: { product: Product }) {
         <h3>
           <a href={'/products/' + product.id}>{productName(product, locale)}</a>
         </h3>
-        <p className="product-price">
-          {new Intl.NumberFormat(locale, { style: 'currency', currency: product.currency }).format(
-            product.priceCents / 100,
-          )}
-        </p>
+        <p className="product-price">{formatMoney(product.priceCents, locale, product.currency)}</p>
       </div>
     </article>
   );

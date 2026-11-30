@@ -8,8 +8,8 @@ jest.mock('../database.service', () => ({
 jest.mock('../../modules/product-management/infrastructure/prisma-product.store', () => ({
   PrismaProductStore: jest.fn(() => ({ save: jest.fn() })),
 }));
-jest.mock('../../modules/media/application/media.service', () => ({
-  MediaService: jest.fn(() => ({ upload: jest.fn() })),
+jest.mock('../../modules/media/application/media.facade', () => ({
+  MediaFacade: jest.fn(() => ({ upload: jest.fn() })),
 }));
 jest.mock('../../modules/media/infrastructure/s3-media.store', () => ({ S3MediaStore: jest.fn() }));
 jest.mock('../../modules/media/infrastructure/sharp-image.processor', () => ({

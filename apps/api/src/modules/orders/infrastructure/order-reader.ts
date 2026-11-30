@@ -3,7 +3,7 @@ import { checkoutInputSchema, trackingSchema, orderReceiptSchema } from '@magic/
 import type { OrderQuery } from '@magic/contracts';
 import { Prisma } from '@prisma/client';
 import type { DatabaseService } from '../../../infrastructure/database.service';
-import { orderReceipt } from '../../checkout/infrastructure/order.mapper';
+import { orderReceipt } from '../../checkout/public-infrastructure';
 import type { Audience } from '../application/management.store';
 export async function listOrders(db: DatabaseService, input: OrderQuery, audience: Audience) {
   const where: Prisma.ShopOrderWhereInput = {
@@ -12,6 +12,9 @@ export async function listOrders(db: DatabaseService, input: OrderQuery, audienc
     ...(input.search
       ? {
           OR: [
+            ...(/^MB-[0-9]{6,10}$/.test(input.search) && Number(input.search.slice(3)) <= 2147483647
+              ? [{ number: Number(input.search.slice(3)) }]
+              : []),
             ...(orderReceiptSchema.shape.id.safeParse(input.search).success
               ? [{ id: input.search }]
               : []),

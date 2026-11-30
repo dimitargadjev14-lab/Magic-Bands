@@ -47,7 +47,8 @@
     "label": "Create shipping label",
     "reconcile": "Link verified shipment",
     "track": "Refresh tracking",
-    "clear_label": "Confirm no shipment exists"
+    "clear_label": "Confirm no shipment exists",
+    "claim": "Account claim"
   },
   "clearLabelHelp": "Only after checking e-Econt or confirming with Econt that no shipment exists. Record the verification reference. A new creation attempt will then be allowed."
 }

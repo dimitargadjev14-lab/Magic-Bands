@@ -4,7 +4,7 @@ import { checkoutInputSchema, checkoutQuoteSchema } from '@magic/contracts';
 import type { PlaceOrder } from '@magic/contracts';
 import { Prisma } from '@prisma/client';
 import { DatabaseService } from '../../../infrastructure/database.service';
-import { tokenDigest } from '../../identity/application/session-token';
+import { tokenDigest } from '../../identity/public';
 import { OrderStore } from '../application/order.store';
 import type { MailJob, SavedQuote } from '../application/order.store';
 import { orderReceipt } from './order.mapper';

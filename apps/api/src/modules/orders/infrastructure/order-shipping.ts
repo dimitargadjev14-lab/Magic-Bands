@@ -1,8 +1,8 @@
 import { ConflictException, ServiceUnavailableException } from '@nestjs/common';
 import { z } from 'zod';
 import type { OrderDetail } from '@magic/contracts';
-import { EcontClient } from '../../shipping/infrastructure/econt-client';
-import { econtConfig } from '../../shipping/infrastructure/econt-config';
+import { EcontClient } from '../../shipping/public-infrastructure';
+import { econtConfig } from '../../shipping/public-infrastructure';
 const statusSchema = z.object({
   shipmentNumber: z.string().regex(/^[0-9]{5,30}$/),
   shortDeliveryStatus: z.string().default(''),
@@ -17,7 +17,7 @@ export function orderShipping(order: OrderDetail) {
       const { delivery, contact } = order.input;
       const result = await client.create(
         {
-          orderNumber: order.receipt.id,
+          orderNumber: order.receipt.publicNumber,
           senderClient: config.sender,
           senderOfficeCode: config.senderOfficeCode,
           receiverClient: { name: contact.name, phones: [contact.phone], email: contact.email },

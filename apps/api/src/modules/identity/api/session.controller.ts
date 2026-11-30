@@ -16,7 +16,7 @@ import {
   verificationSchema,
   resetPasswordSchema,
 } from '@magic/contracts';
-import { SessionService } from '../application/session.service';
+import { SessionFacade } from '../application/session.facade';
 import { OriginGuard } from './origin.guard';
 import { sessionCookie } from './session-cookie';
 
@@ -33,7 +33,7 @@ function parse<T>(
 @UseGuards(OriginGuard)
 @Throttle({ default: { limit: 60, ttl: 60000 } })
 export class SessionController {
-  constructor(@Inject(SessionService) private readonly sessions: SessionService) {}
+  constructor(@Inject(SessionFacade) private readonly sessions: SessionFacade) {}
   @Post('register')
   async register(@Body() body: unknown) {
     const data = parse(registrationSchema, body);

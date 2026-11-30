@@ -1,12 +1,12 @@
 'use client';
+import { formatMoney } from '../../../shared/i18n/format';
 import type { CheckoutQuote, OrderReceipt } from '@magic/contracts';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '../../../shared/i18n/use-language';
 export function CheckoutSummary({ value }: { value: CheckoutQuote | OrderReceipt }) {
   const { t } = useTranslation('checkout');
   const { locale } = useLanguage();
-  const money = (cents: number) =>
-    new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' }).format(cents / 100);
+  const money = (cents: number) => formatMoney(cents, locale, 'EUR');
   return (
     <section className="order-summary" aria-label={t('summary')}>
       <h2>{t('summary')}</h2>

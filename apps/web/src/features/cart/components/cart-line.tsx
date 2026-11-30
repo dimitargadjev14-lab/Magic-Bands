@@ -1,3 +1,4 @@
+import { formatMoney } from '../../../shared/i18n/format';
 import { mediaUrl } from '../../../shared/media/media-url';
 import type { QuoteLine } from '@magic/contracts';
 import { useTranslation } from 'react-i18next';
@@ -15,7 +16,6 @@ export function CartLine({
 }) {
   const { t } = useTranslation('cart');
   const { locale } = useLanguage();
-  const price = new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' });
   return (
     <article className="cart-line">
       {line.imageId ? (
@@ -43,7 +43,7 @@ export function CartLine({
           </p>
         )}
         <p>
-          {price.format(line.unitCents / 100)} × {line.item.quantity}
+          {formatMoney(line.unitCents, locale)} × {line.item.quantity}
         </p>
         {line.unitCents !== observed && !line.issue && <p role="status">{t('priceChanged')}</p>}
         {line.issue && (

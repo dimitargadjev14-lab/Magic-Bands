@@ -7,7 +7,7 @@ const limits: [RegExp, number][] = [
   [/\/application\/.*\.store\.ts$/, 150],
   [/\/infrastructure\/.*\.store\.ts$/, 280],
   [/\.mapper\.ts$/, 180],
-  [/\/(application|api)\/.*\.(service|repository)\.ts$/, 220],
+  [/\/(application|api)\/.*\.(service|repository|facade|use-cases)\.ts$/, 220],
 ];
 export function fileSizeErrors(path: string, content: string): string[] {
   const limit = limits.find(([pattern]) => pattern.test(path))?.[1] ?? 250;

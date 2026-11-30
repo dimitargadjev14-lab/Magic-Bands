@@ -12,13 +12,13 @@ import {
   UseInterceptors,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
-import { AuthGuard } from '../../identity/api/auth.guard';
-import { OriginGuard } from '../../identity/api/origin.guard';
-import { PermissionGuard, RequirePermission } from '../../identity/api/permission.guard';
-import { MediaService } from '../application/media.service';
+import { AuthGuard } from '../../identity/public';
+import { OriginGuard } from '../../identity/public';
+import { PermissionGuard, RequirePermission } from '../../identity/public';
+import { MediaFacade } from '../application/media.facade';
 @Controller()
 export class MediaController {
-  constructor(@Inject(MediaService) private readonly media: MediaService) {}
+  constructor(@Inject(MediaFacade) private readonly media: MediaFacade) {}
   @Post('admin/media')
   @UseGuards(OriginGuard, AuthGuard, PermissionGuard)
   @RequirePermission('catalog:manage')

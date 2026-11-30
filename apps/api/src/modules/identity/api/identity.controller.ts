@@ -12,7 +12,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { profileUpdateSchema, roleChangeSchema } from '@magic/contracts';
-import { IdentityService } from '../application/identity.service';
+import { IdentityFacade } from '../application/identity.facade';
 import { OriginGuard } from './origin.guard';
 import { AuthGuard } from './auth.guard';
 import type { AuthenticatedRequest } from './auth.guard';
@@ -21,7 +21,7 @@ import { PermissionGuard, RequirePermission } from './permission.guard';
 @Controller('identity')
 @UseGuards(OriginGuard, AuthGuard)
 export class IdentityController {
-  constructor(@Inject(IdentityService) private readonly store: IdentityService) {}
+  constructor(@Inject(IdentityFacade) private readonly store: IdentityFacade) {}
   @Get('me')
   @Header('Cache-Control', 'no-store')
   me(@Req() request: AuthenticatedRequest) {

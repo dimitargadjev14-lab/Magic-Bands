@@ -1,4 +1,5 @@
 'use client';
+import { formatMoney } from '../../../shared/i18n/format';
 import { cartItemKey } from '@magic/contracts';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '../../../shared/i18n/use-language';
@@ -49,10 +50,7 @@ export function CartScreen() {
             <h2>{common('summary')}</h2>
             {state.quote.isSuccess && !state.quote.isFetching && (
               <p className="product-price">
-                {t('subtotal')}:{' '}
-                {new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' }).format(
-                  state.quote.data.subtotalCents / 100,
-                )}
+                {t('subtotal')}: {formatMoney(state.quote.data.subtotalCents, locale, 'EUR')}
               </p>
             )}
             {state.quote.data?.valid && (

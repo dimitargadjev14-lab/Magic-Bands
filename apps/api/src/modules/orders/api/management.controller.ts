@@ -11,15 +11,15 @@ import {
   Req,
   UseGuards,
 } from '@nestjs/common';
-import { AuthGuard } from '../../identity/api/auth.guard';
-import type { AuthenticatedRequest } from '../../identity/api/auth.guard';
-import { OriginGuard } from '../../identity/api/origin.guard';
-import { PermissionGuard, RequirePermission } from '../../identity/api/permission.guard';
-import { ManagementService } from '../application/management.service';
+import { AuthGuard } from '../../identity/public';
+import type { AuthenticatedRequest } from '../../identity/public';
+import { OriginGuard } from '../../identity/public';
+import { PermissionGuard, RequirePermission } from '../../identity/public';
+import { ManagementFacade } from '../application/management.facade';
 @Controller('admin/orders')
 @UseGuards(OriginGuard, AuthGuard, PermissionGuard)
 export class ManagementController {
-  constructor(@Inject(ManagementService) private readonly service: ManagementService) {}
+  constructor(@Inject(ManagementFacade) private readonly service: ManagementFacade) {}
   @Get()
   @Header('Cache-Control', 'no-store')
   @RequirePermission('orders:manage')
@@ -46,7 +46,7 @@ export class ManagementController {
 @Controller('orders')
 @UseGuards(OriginGuard, AuthGuard)
 export class CustomerOrdersController {
-  constructor(@Inject(ManagementService) private readonly service: ManagementService) {}
+  constructor(@Inject(ManagementFacade) private readonly service: ManagementFacade) {}
   @Get()
   @Header('Cache-Control', 'no-store')
   list(@Query() input: unknown, @Req() req: AuthenticatedRequest) {

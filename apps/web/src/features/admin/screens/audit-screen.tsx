@@ -1,3 +1,4 @@
+import { formatDate } from '../../../shared/i18n/format';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '../../../shared/i18n/use-language';
 import { DataGrid } from '../../../shared/data-grid/data-grid';
@@ -31,13 +32,7 @@ export function AuditScreen() {
           {
             title: t('when'),
             cell: (row) => (
-              <time dateTime={row.createdAt}>
-                {new Intl.DateTimeFormat(locale, {
-                  dateStyle: 'short',
-                  timeStyle: 'short',
-                  timeZone: 'Europe/Sofia',
-                }).format(new Date(row.createdAt))}
-              </time>
+              <time dateTime={row.createdAt}>{formatDate(row.createdAt, locale)}</time>
             ),
           },
           { title: t('actor'), cell: (row) => row.actor },

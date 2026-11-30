@@ -29,5 +29,7 @@ export function createCheckoutClient() {
       orderReceiptSchema.parse(await request('/checkout/receipt', { key })),
     cancel: async (key: string) =>
       orderReceiptSchema.parse(await request('/checkout/cancel', { key })),
+    claim: async (key: string) =>
+      orderReceiptSchema.parse(await request('/checkout/claim', { key })),
   };
 }

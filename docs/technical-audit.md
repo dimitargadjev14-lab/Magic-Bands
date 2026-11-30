@@ -1,5 +1,8 @@
 # Техническа сверка — 2026-11-30
 
+Това е историческата сверка преди техническото довършване. Последващите промени
+и ограничения са описани в [technical completion](technical-completion.md).
+
 Обхват: `dev` след PR #21, roadmap, архитектурни проверки, schema, auth/checkout/
 order workflows и тестова инфраструктура. Това не е production приемане, penetration
 test или проверка на реални телефони. Няма промени в `main`, legacy HTML, Firebase

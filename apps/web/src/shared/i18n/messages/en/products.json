@@ -37,7 +37,7 @@
   "saved": "The change was saved.",
   "back": "Back to catalog",
   "details": "Details",
-  "availability": "Available: {{count}}",
+  "availability": "Available: {{count, number}}",
   "outOfStock": "Out of stock",
   "allCategories": "All categories",
   "chooseVariant": "Choose a variant",

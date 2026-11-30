@@ -10,11 +10,11 @@ import {
   Post,
 } from '@nestjs/common';
 import { shippingRequestSchema } from '@magic/contracts';
-import { ShippingService } from '../application/shipping.service';
+import { ShippingFacade } from '../application/shipping.facade';
 
 @Controller('shipping')
 export class ShippingController {
-  constructor(@Inject(ShippingService) private readonly service: ShippingService) {}
+  constructor(@Inject(ShippingFacade) private readonly service: ShippingFacade) {}
   @Get('cities')
   @Header('Cache-Control', 'public, max-age=3600')
   cities() {

@@ -8,13 +8,13 @@ import {
 } from '../../../../../test/fixtures/checkout';
 import { managedProduct } from '../../../../../test/fixtures/product';
 import { CheckoutController } from './api/checkout.controller';
-import { CheckoutService } from './application/checkout.service';
+import { CheckoutFacade } from './application/checkout.facade';
 import { OrderStore, OrderMailer } from './application/order.store';
 import { QuoteCartService } from '../cart/application/quote-cart.service';
 import { CartStore } from '../cart/application/cart.store';
-import { ShippingService } from '../shipping/application/shipping.service';
+import { ShippingFacade } from '../shipping/application/shipping.facade';
 import { ShippingGateway } from '../shipping/application/shipping.gateway';
-import { SessionService } from '../identity/application/session.service';
+import { SessionFacade } from '../identity/application/session.facade';
 import type {
   SessionStore,
   PasswordCodec,
@@ -56,19 +56,15 @@ afterEach(() => {
 test('quote binds authenticated customer on server, handles expired sessions, validates inputs and detects price changes during shipping lookup', async () => {
   const store = new Store();
   const cart = new QuoteCartService(new Cart());
-  const shipping = new ShippingService(new Shipping(), cart);
-  const sessions = new SessionService(
-    {} as SessionStore,
-    {} as PasswordCodec,
-    {} as IdentityMailer,
-  );
+  const shipping = new ShippingFacade(new Shipping(), cart);
+  const sessions = new SessionFacade({} as SessionStore, {} as PasswordCodec, {} as IdentityMailer);
   const auth = jest.spyOn(sessions, 'authenticate').mockResolvedValue({
     id: checkoutKey,
     email: 'buyer@example.test',
     role: 'customer',
     locale: 'bg',
   });
-  const service = new CheckoutService(store, shipping, cart, sessions);
+  const service = new CheckoutFacade(store, shipping, cart, sessions);
   const controller = new CheckoutController(service);
   expect(() => controller.quote({ ...checkoutInput, totalCents: 1 })).toThrow('INVALID_CHECKOUT');
   const quote = await controller.quote(checkoutInput);

@@ -1,4 +1,5 @@
-import { expect, test } from '@playwright/test';
+import { scenarioId } from './fixtures/test';
+import { expect, test } from './fixtures/test';
 import type { Page } from '@playwright/test';
 import { productInput } from '../test/fixtures/product';
 import type { ManagedProduct, ProductInput, ProductVariant } from '../packages/contracts/src';
@@ -16,7 +17,14 @@ async function create(page: Page, project: string, customizable = false) {
     variants: [
       {
         ...(productInput.variants[0] as ProductVariant),
-        sku: ('E2E-CART-' + project + '-' + Number(customizable) + '-' + Date.now()).toUpperCase(),
+        sku: (
+          'E2E-CART-' +
+          project +
+          '-' +
+          Number(customizable) +
+          '-' +
+          scenarioId()
+        ).toUpperCase(),
         fulfillment: customizable ? 'made_to_order' : 'stock',
         stock: customizable ? null : 2,
       },

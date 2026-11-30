@@ -1,6 +1,6 @@
 import 'reflect-metadata';
 import type { ExecutionContext } from '@nestjs/common';
-import { SessionService } from './application/session.service';
+import { SessionFacade } from './application/session.facade';
 import { SessionStore, PasswordCodec, IdentityMailer } from './application/session.store';
 import { SessionController } from './api/session.controller';
 import { AuthGuard } from './api/auth.guard';
@@ -37,7 +37,7 @@ function setup() {
   const store = new Store();
   const passwords = new Passwords();
   const mailer = new Mailer();
-  const service = new SessionService(store, passwords, mailer);
+  const service = new SessionFacade(store, passwords, mailer);
   return { store, passwords, mailer, service, controller: new SessionController(service) };
 }
 const context = (request: unknown) =>

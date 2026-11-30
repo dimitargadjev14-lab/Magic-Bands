@@ -83,6 +83,7 @@ void test('orders enforce roles and ownership, serialize actions, recover ambigu
       await db.shopOrder.create({
         data: {
           ...orderRow,
+          number: undefined,
           id,
           quoteId: randomUUID(),
           accessHash: tokenDigest(randomUUID()),

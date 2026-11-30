@@ -1,3 +1,5 @@
+import { installTestControl } from './e2e-control';
+import { OrderWorker } from '../src/modules/checkout/application/order-worker.service';
 import { EcontClient } from '../src/modules/shipping/infrastructure/econt-client';
 // Deterministic external-carrier fixture for isolated browser tests only.
 import 'reflect-metadata';
@@ -24,7 +26,8 @@ async function start() {
         },
       ],
     });
-  const app = await bootstrap(4100, 'http://localhost:3100');
+  const app = await bootstrap(4100, 'http://localhost:3100', '127.0.0.1', installTestControl);
+  app.get(OrderWorker).onModuleDestroy();
   const gateway = app.get(ShippingGateway);
   gateway.cities = async () => [{ id: 41, name: 'София', nameEn: 'Sofia', postCode: '1000' }];
   gateway.offices = async (cityId) =>

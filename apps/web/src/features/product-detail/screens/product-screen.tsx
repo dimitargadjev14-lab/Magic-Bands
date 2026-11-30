@@ -1,4 +1,5 @@
 'use client';
+import { formatMoney } from '../../../shared/i18n/format';
 import { AddToCart } from '../../cart';
 import type { ManagedProduct } from '@magic/contracts';
 import { useTranslation } from 'react-i18next';
@@ -45,11 +46,7 @@ export function ProductScreen({ initial }: { initial: ManagedProduct }) {
           {variant && (
             <>
               {!product.customizable && (
-                <p className="product-price">
-                  {new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' }).format(
-                    (variant.priceCents ?? 0) / 100,
-                  )}
-                </p>
+                <p className="product-price">{formatMoney(variant.priceCents ?? 0, locale)}</p>
               )}
               <p>SKU: {variant.sku}</p>
               <p>

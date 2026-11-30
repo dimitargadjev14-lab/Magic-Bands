@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures/test';
 test('@ui-grid server paging, filters, sorting, language persistence, role toast and searchable audit work together', async ({
   page,
 }, info) => {

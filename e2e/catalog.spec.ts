@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures/test';
 
 test('@catalog-real-database product travels from PostgreSQL through API and state to UI', async ({
   page,

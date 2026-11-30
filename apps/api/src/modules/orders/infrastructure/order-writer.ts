@@ -1,7 +1,7 @@
 import { ConflictException, NotFoundException } from '@nestjs/common';
 import type { OrderCommand } from '@magic/contracts';
 import type { DatabaseService } from '../../../infrastructure/database.service';
-import { release } from '../../checkout/infrastructure/reservation';
+import { release } from '../../checkout/public-infrastructure';
 import { transition, OrderTransitionError } from '../domain/transition';
 export async function writeOrder(
   db: DatabaseService,

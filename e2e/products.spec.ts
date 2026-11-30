@@ -1,4 +1,5 @@
-import { expect, test } from '@playwright/test';
+import { scenarioId } from './fixtures/test';
+import { expect, test } from './fixtures/test';
 import type { Page } from '@playwright/test';
 async function save(page: Page, method: 'POST' | 'PATCH') {
   const response = page.waitForResponse(
@@ -13,10 +14,10 @@ async function save(page: Page, method: 'POST' | 'PATCH') {
 test('@product-management admin creates bilingual variants and photos, publishes, edits and archives a real product', async ({
   page,
 }, info) => {
-  const runId = Date.now();
+  const runId = scenarioId();
   const name = 'Тестов модел ' + info.project.name + '-' + runId;
   const english = 'Test model ' + info.project.name + '-' + runId;
-  const sku = 'E2E-' + info.project.name + '-' + Date.now();
+  const sku = 'E2E-' + info.project.name + '-' + scenarioId();
   await page.goto('/account');
   await page
     .getByLabel('Имейл', { exact: true })

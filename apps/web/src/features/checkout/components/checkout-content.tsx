@@ -18,10 +18,11 @@ function Outcome({ state, busy, value }: Props & { value: OrderReceipt }) {
   return (
     <>
       <p>
-        {t('order')}: <strong>{value.id}</strong>
+        {t('order')}: <strong>{value.publicNumber}</strong>
       </p>
       <p>{t(`status.${value.status}`)}</p>
       <CheckoutSummary value={value} />
+      <a href="/account">{t('saveToAccount')}</a>
       {value.status === 'pending' && (
         <button disabled={busy} onClick={() => state.cancel.mutate()}>
           {t('cancel')}

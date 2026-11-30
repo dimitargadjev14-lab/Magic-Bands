@@ -1,5 +1,5 @@
-import { randomUUID } from 'node:crypto';
-import { test, expect } from '@playwright/test';
+import { scenarioId as randomUUID } from './fixtures/test';
+import { test, expect } from './fixtures/test';
 import type { Page } from '@playwright/test';
 import type { ManagedProduct } from '../packages/contracts/src';
 import { productInput } from '../test/fixtures/product';
@@ -57,14 +57,18 @@ test('@checkout-session revoked session blocks review; signing in restores check
   page,
 }, info) => {
   await setup(page, info.project.name, true);
-  const cookies = await page.context().cookies();
-  const session = cookies.find((cookie) => cookie.name === 'magic_session');
-  expect(session).toBeDefined();
-  expect((await page.request.post('http://localhost:4100/auth/logout', { headers })).ok()).toBe(
-    true,
-  );
-  // Keep the revoked token to exercise server expiry/revocation, not just a missing cookie.
-  await page.context().addCookies(cookies);
+  await page.getByRole('link', { name: 'Обратно към количката' }).click();
+  await page.goBack();
+  await expect(page.getByLabel('Име и фамилия')).toHaveValue('Checkout Test');
+  await page.reload();
+  await expect(page.getByLabel('Телефон')).toHaveValue('0888123456');
+  expect(
+    (
+      await page.request.post('http://localhost:4100/__test/expire-session', {
+        headers: { 'X-Magic-Test': 'isolated-local-e2e' },
+      })
+    ).ok(),
+  ).toBe(true);
   const rejected = page.waitForResponse((response) => response.url().endsWith('/checkout/quote'));
   await page.getByRole('button', { name: 'Провери цена и доставка' }).click();
   expect((await rejected).status()).toBe(401);
@@ -72,17 +76,13 @@ test('@checkout-session revoked session blocks review; signing in restores check
   await expect(page.getByRole('button', { name: 'Поръчай със задължение за плащане' })).toHaveCount(
     0,
   );
-  expect(
-    (
-      await page.request.post('http://localhost:4100/auth/login', {
-        headers,
-        data: {
-          email: 'customer-' + info.project.name + '@example.test',
-          password: 'Admin fixture password 123',
-        },
-      })
-    ).ok(),
-  ).toBe(true);
+  const signIn = page.getByRole('region', { name: 'Влез отново' });
+  await signIn
+    .getByLabel('Имейл', { exact: true })
+    .fill('customer-' + info.project.name + '@example.test');
+  await signIn.getByLabel(/Парола/).fill('Admin fixture password 123');
+  await signIn.getByRole('button', { name: 'Влез отново' }).click();
+  await expect(signIn.getByRole('status')).toContainText('Входът е успешен');
   await expect(page.getByLabel('Име и фамилия')).toHaveValue('Checkout Test');
   await expect(page.getByLabel('Телефон')).toHaveValue('0888123456');
   await page.getByRole('button', { name: 'Провери цена и доставка' }).click();
@@ -144,7 +144,7 @@ test('@checkout-cod guest reviews Econt COD totals, switches language, submits, 
   expect(receipt.totalCents).toBe(450);
   expect(receipt.paymentStatus).toBe('unpaid');
   await page.reload();
-  await expect(page.getByText(receipt.id)).toBeVisible();
+  await expect(page.getByText(receipt.publicNumber)).toBeVisible();
   await page.getByRole('button', { name: 'Cancel order', exact: true }).click();
   await expect(page.getByText('Cancelled', { exact: true })).toBeVisible();
   await page.goto('/cart');
@@ -171,7 +171,7 @@ test('@checkout-recovery lost order response retries same request, shipping erro
     '**/checkout/orders',
     async (route) => {
       const response = await route.fetch();
-      orderId = (await response.json()).id;
+      orderId = (await response.json()).publicNumber;
       await route.abort();
     },
     { times: 1 },
@@ -200,6 +200,13 @@ test('@checkout-account authenticated custom order preserves its configuration a
   const receipt = await (await response).json();
   expect(receipt.totalCents).toBe(490);
   expect(receipt.lines[0].item.customization).toEqual({ loops: 40, colors: ['red'] });
+  expect(
+    (
+      await request.post('http://localhost:4100/__test/worker', {
+        headers: { 'X-Magic-Test': 'isolated-local-e2e' },
+      })
+    ).ok(),
+  ).toBe(true);
   await expect
     .poll(
       async () => {
@@ -212,7 +219,8 @@ test('@checkout-account authenticated custom order preserves its configuration a
           const detail = await (
             await request.get('http://localhost:8025/api/v1/message/' + message.ID)
           ).json();
-          if (detail.Text.includes(receipt.id) && detail.Text.includes('4.90 EUR')) return true;
+          if (detail.Text.includes(receipt.publicNumber) && detail.Text.includes('4,90'))
+            return true;
         }
         return false;
       },
@@ -224,9 +232,9 @@ test('@checkout-account authenticated custom order preserves its configuration a
   await page.goto('/account/orders');
   await page.getByLabel('Номер, име или имейл').fill(receipt.id);
   await expect(page.getByText('Общо: 1', { exact: true })).toBeVisible();
-  await page.getByRole('button', { name: receipt.id, exact: true }).click();
+  await page.getByRole('button', { name: receipt.publicNumber, exact: true }).click();
   await expect(
-    page.getByRole('heading', { name: `Детайли за поръчка ${receipt.id}` }),
+    page.getByRole('heading', { name: `Детайли за поръчка ${receipt.publicNumber}` }),
   ).toBeVisible();
 });
 

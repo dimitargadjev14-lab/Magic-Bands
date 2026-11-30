@@ -109,6 +109,7 @@ model CheckoutQuote {
 }
 
 model ShopOrder {
+  number Int @unique @default(autoincrement())
   id String @id @db.Uuid
   quoteId String @unique @db.Uuid
   accessHash String @unique @db.Char(64)

@@ -1,3 +1,4 @@
+import { fixtureId } from '../../../test/fixtures/identity';
 import { orderFixtures } from './order-fixtures';
 // Local, isolated E2E identities only. Never imported into the application.
 import 'reflect-metadata';
@@ -5,7 +6,7 @@ import assert from 'node:assert/strict';
 import { DatabaseService } from '../src/infrastructure/database.service';
 import { ScryptPasswordCodec } from '../src/modules/identity/infrastructure/password-codec';
 
-async function seed() {
+export async function seedAdminFixtures() {
   const target = new URL(process.env.DATABASE_URL ?? '');
   assert.equal(target.pathname, '/magic_bands_test');
   assert.ok(['127.0.0.1', 'localhost'].includes(target.hostname));
@@ -32,7 +33,7 @@ async function seed() {
         };
         const account = await db.customer.upsert({
           where: { email },
-          create: { email, ...data },
+          create: { id: fixtureId(email), email, ...data },
           update: data,
         });
         await db.roleAudit.deleteMany({ where: { targetId: account.id } });
@@ -43,7 +44,7 @@ async function seed() {
         const data = { role, passwordHash, verifiedAt: new Date(), disabled: false };
         const account = await db.customer.upsert({
           where: { email },
-          create: { email, ...data },
+          create: { id: fixtureId(email), email, ...data },
           update: data,
         });
         await db.roleAudit.deleteMany({
@@ -57,7 +58,3 @@ async function seed() {
     await db.$disconnect();
   }
 }
-void seed().catch((error) => {
-  console.error(error);
-  process.exitCode = 1;
-});

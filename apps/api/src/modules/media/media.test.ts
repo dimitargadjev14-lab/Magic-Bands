@@ -1,6 +1,6 @@
 import 'reflect-metadata';
 import sharp from 'sharp';
-import { MediaService } from './application/media.service';
+import { MediaFacade } from './application/media.facade';
 import { MediaStore, ImageProcessor } from './application/media.store';
 import { MediaController } from './api/media.controller';
 import { SharpImageProcessor } from './infrastructure/sharp-image.processor';
@@ -14,7 +14,7 @@ class Processor extends ImageProcessor {
 test('upload limits and MIME allowlist precede processing; controller returns safe WebP responses', async () => {
   const store = new Store(),
     processor = new Processor(),
-    service = new MediaService(store, processor),
+    service = new MediaFacade(store, processor),
     controller = new MediaController(service);
   for (const file of [
     undefined,

@@ -1,4 +1,5 @@
 'use client';
+import { formatMoney } from '../../../shared/i18n/format';
 import { Toast } from '../../../shared/feedback/toast';
 import { colorSchema } from '@magic/contracts';
 import type { ManagedProduct } from '@magic/contracts';
@@ -41,13 +42,7 @@ export function AddToCart({ product, sku }: { product: ManagedProduct; sku: stri
             ))}
           </fieldset>
           <p>{t('pricing')}</p>
-          {state.line && (
-            <p>
-              {new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' }).format(
-                state.line.unitCents / 100,
-              )}
-            </p>
-          )}
+          {state.line && <p>{formatMoney(state.line.unitCents, locale, 'EUR')}</p>}
         </>
       )}
       {state.quote.isError && (

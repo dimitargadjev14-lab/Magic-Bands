@@ -6,7 +6,7 @@ import { DatabaseService } from '../../../infrastructure/database.service';
 import {
   mapManagedProduct,
   productRelations,
-} from '../../product-management/infrastructure/managed-product.mapper';
+} from '../../product-management/public-infrastructure';
 import { GridStore } from '../application/grid.store';
 @Injectable()
 export class PrismaGridStore extends GridStore {

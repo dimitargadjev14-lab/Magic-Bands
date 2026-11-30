@@ -1,11 +1,12 @@
 'use client';
 import { Toast } from '../../../shared/feedback/toast';
 import { useState } from 'react';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@magic/ui';
 import { useAuth } from '../hooks/use-auth';
 
-export function AccountScreen() {
+export function AccountScreen({ children }: { children?: ReactNode }) {
   const { t } = useTranslation('auth');
   const auth = useAuth();
   const [mode, setMode] = useState<'login' | 'register' | 'reset' | 'resend'>('login');
@@ -82,6 +83,7 @@ export function AccountScreen() {
         </>
       )}
       {auth.error && <Toast error>{t('error')}</Toast>}
+      {children}
       {(auth.result === 'register' || auth.result === 'reset' || auth.result === 'resend') && (
         <Toast>{t(auth.result === 'reset' ? 'resetSent' : 'verification')}</Toast>
       )}

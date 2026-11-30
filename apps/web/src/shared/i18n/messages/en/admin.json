@@ -33,7 +33,7 @@
   "pagination": "Account pages",
   "previous": "Previous",
   "next": "Next",
-  "page": "Page {{page}}",
+  "page": "Page {{page, number}}",
   "auditHelp": "Role change history. Times are shown in Europe/Sofia.",
   "when": "When",
   "actor": "Changed by",

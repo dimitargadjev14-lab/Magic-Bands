@@ -1,12 +1,12 @@
 import 'reflect-metadata';
-import { ManagementService } from './application/management.service';
+import { ManagementFacade } from './application/management.facade';
 import type { ManagementStore } from './application/management.store';
 import { ManagementController, CustomerOrdersController } from './api/management.controller';
 import { OrdersModule } from './orders.module';
 import { orderId, checkoutKey } from '../../../../../test/fixtures/checkout';
 import type { AuthenticatedRequest } from '../identity/api/auth.guard';
 const store = { list: jest.fn(), detail: jest.fn(), change: jest.fn() };
-const service = new ManagementService(store as unknown as ManagementStore);
+const service = new ManagementFacade(store as unknown as ManagementStore);
 const request = { profile: { id: checkoutKey } } as AuthenticatedRequest;
 test('management validates inputs and preserves authenticated audience', async () => {
   expect(new OrdersModule()).toBeInstanceOf(OrdersModule);

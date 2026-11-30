@@ -10,8 +10,8 @@ import {
 } from '@nestjs/common';
 import { checkoutInputSchema, orderAccessSchema, placeOrderSchema } from '@magic/contracts';
 import type { z } from 'zod';
-import { OriginGuard } from '../../identity/api/origin.guard';
-import { CheckoutService } from '../application/checkout.service';
+import { OriginGuard } from '../../identity/public';
+import { CheckoutFacade } from '../application/checkout.facade';
 function parse<T>(schema: z.ZodType<T>, body: unknown) {
   const parsed = schema.safeParse(body);
   if (!parsed.success) throw new BadRequestException('INVALID_CHECKOUT');
@@ -20,7 +20,7 @@ function parse<T>(schema: z.ZodType<T>, body: unknown) {
 @Controller('checkout')
 @UseGuards(OriginGuard)
 export class CheckoutController {
-  constructor(@Inject(CheckoutService) private readonly service: CheckoutService) {}
+  constructor(@Inject(CheckoutFacade) private readonly service: CheckoutFacade) {}
   @Post('quote')
   @Header('Cache-Control', 'no-store')
   quote(@Body() body: unknown, @Headers('cookie') cookie?: string) {

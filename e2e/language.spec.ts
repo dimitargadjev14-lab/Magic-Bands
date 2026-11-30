@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures/test';
 
 test('@language-switch same URL and filter survive switching, with translated products and no new API call', async ({
   page,

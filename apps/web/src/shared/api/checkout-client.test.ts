@@ -35,6 +35,12 @@ test('checkout transport validates contracts, includes cookies and keeps receipt
   );
   fetcher.mockResolvedValueOnce(new Response(JSON.stringify(orderReceipt(orderRow))));
   await client.cancel(checkoutKey);
+  fetcher.mockResolvedValueOnce(new Response(JSON.stringify(orderReceipt(orderRow))));
+  await client.claim(checkoutKey);
+  expect(fetcher).toHaveBeenLastCalledWith(
+    'https://api.example.test/checkout/claim',
+    expect.objectContaining({ method: 'POST', body: JSON.stringify({ key: checkoutKey }) }),
+  );
   fetcher.mockResolvedValueOnce(new Response('{}', { status: 409 }));
   await expect(client.quote(checkoutInput)).rejects.toThrow('CHECKOUT_409');
   fetcher.mockResolvedValueOnce(new Response('{}'));
