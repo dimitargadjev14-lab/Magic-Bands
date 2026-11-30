@@ -119,10 +119,7 @@ test('new editor validates bilingual fields, variants, prices, inventory and ima
   fireEvent.change(upload, { target: { files: [] } });
   const file = new File(['image'], 'photo.png', { type: 'image/png' });
   fireEvent.change(upload, { target: { files: [file] } });
-  expect(await screen.findByRole('img')).toHaveAttribute(
-    'src',
-    'http://localhost:4100/media/' + imageId,
-  );
+  expect(await screen.findByRole('img')).toHaveAttribute('src', '/api/media/' + imageId);
   fireEvent.click(screen.getByRole('button', { name: 'Премахни снимка' }));
   api.upload.mockRejectedValueOnce(new Error('image'));
   fireEvent.change(upload, { target: { files: [file] } });

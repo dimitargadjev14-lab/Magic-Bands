@@ -7,16 +7,13 @@ import {
 import type { CheckoutInput, PlaceOrder } from '@magic/contracts';
 export function createCheckoutClient() {
   async function request(path: string, body?: unknown) {
-    const response = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4100'}${path}`,
-      {
-        method: body === undefined ? 'GET' : 'POST',
-        credentials: 'include',
-        cache: 'no-store',
-        headers: { 'Content-Type': 'application/json' },
-        body: body === undefined ? undefined : JSON.stringify(body),
-      },
-    );
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? '/api'}${path}`, {
+      method: body === undefined ? 'GET' : 'POST',
+      credentials: 'include',
+      cache: 'no-store',
+      headers: { 'Content-Type': 'application/json' },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
     if (!response.ok) throw new Error(`CHECKOUT_${response.status}`);
     return response.json();
   }

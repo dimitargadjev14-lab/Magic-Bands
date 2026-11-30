@@ -1,20 +1,17 @@
 import { managedProductSchema, mediaResultSchema } from '@magic/contracts';
 import type { ProductInput } from '@magic/contracts';
 import { AdminRequestError } from './admin-client';
-export function createProductClient() {
+export function createProductClient(origin?: string) {
   async function request(path: string, method: string, body?: unknown, signal?: AbortSignal) {
     const multipart = body instanceof FormData;
-    const response = await fetch(
-      (process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4100') + path,
-      {
-        method,
-        credentials: 'include',
-        cache: 'no-store',
-        signal,
-        headers: multipart ? undefined : { 'Content-Type': 'application/json' },
-        body: multipart ? body : body === undefined ? undefined : JSON.stringify(body),
-      },
-    );
+    const response = await fetch((origin ?? process.env.NEXT_PUBLIC_API_URL ?? '/api') + path, {
+      method,
+      credentials: 'include',
+      cache: 'no-store',
+      signal,
+      headers: multipart ? undefined : { 'Content-Type': 'application/json' },
+      body: multipart ? body : body === undefined ? undefined : JSON.stringify(body),
+    });
     if (!response.ok) throw new AdminRequestError(response.status);
     return response.json();
   }

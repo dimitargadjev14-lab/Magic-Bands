@@ -22,13 +22,18 @@ test('product transport reads validated models and writes with credentials, revi
     signal = new AbortController().signal;
   expect(await api.list(signal)).toEqual([managedProduct]);
   expect(fetch).toHaveBeenLastCalledWith(
-    'http://localhost:4100/admin/products',
+    '/api/admin/products',
     expect.objectContaining({ method: 'GET', signal, credentials: 'include' }),
   );
-  expect(mediaUrl(imageId)).toBe('http://localhost:4100/media/' + imageId);
+  expect(mediaUrl(imageId)).toBe('/api/media/' + imageId);
   process.env.NEXT_PUBLIC_API_URL = 'https://api.example.test';
   expect(mediaUrl(imageId)).toBe('https://api.example.test/media/' + imageId);
   fetch.mockResolvedValue({ ok: true, json: async () => managedProduct });
+  await createProductClient('http://api.internal:4100').detail(productId);
+  expect(fetch).toHaveBeenLastCalledWith(
+    'http://api.internal:4100/products/' + productId,
+    expect.objectContaining({ method: 'GET' }),
+  );
   await api.detail(productId);
   expect(fetch).toHaveBeenLastCalledWith(
     'https://api.example.test/products/' + productId,

@@ -13,16 +13,13 @@ export class AdminRequestError extends Error {
 }
 export function createAdminClient() {
   async function request(path: string, signal?: AbortSignal, body?: unknown) {
-    const response = await globalThis.fetch(
-      `${process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4100'}${path}`,
-      {
-        method: body === undefined ? 'GET' : 'PATCH',
-        credentials: 'include',
-        signal,
-        headers: { 'Content-Type': 'application/json' },
-        body: body === undefined ? undefined : JSON.stringify(body),
-      },
-    );
+    const response = await globalThis.fetch(`${process.env.NEXT_PUBLIC_API_URL ?? '/api'}${path}`, {
+      method: body === undefined ? 'GET' : 'PATCH',
+      credentials: 'include',
+      signal,
+      headers: { 'Content-Type': 'application/json' },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
     if (!response.ok) throw new AdminRequestError(response.status);
     return response.json();
   }

@@ -17,7 +17,7 @@ test('uses cookie credentials, validates profiles, maps anonymous GET and reject
   const client = createIdentityClient();
   await expect(client.profile()).resolves.toEqual(profile);
   expect(transport).toHaveBeenCalledWith(
-    'http://localhost:4100/identity/me',
+    '/api/identity/me',
     expect.objectContaining({ credentials: 'include', method: 'GET', body: undefined }),
   );
   transport.mockResolvedValueOnce({ status: 401 });

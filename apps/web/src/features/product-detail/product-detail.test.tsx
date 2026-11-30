@@ -70,7 +70,7 @@ test('detail variants, images, language and availability are driven by query and
   detail.mockResolvedValue(product);
   setup(product);
   expect(screen.getByRole('heading', { name: product.names.bg })).toBeInTheDocument();
-  expect(screen.getByRole('img')).toHaveAttribute('src', 'http://localhost:4100/media/' + imageId);
+  expect(screen.getByRole('img')).toHaveAttribute('src', '/api/media/' + imageId);
   expect(screen.getByText('Наличност: 2')).toBeInTheDocument();
   fireEvent.change(screen.getByLabelText('Избери вариант'), { target: { value: 'ORDER' } });
   expect(screen.getByText('Изработка по поръчка')).toBeInTheDocument();

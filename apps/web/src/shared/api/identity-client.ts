@@ -3,16 +3,13 @@ import type { Locale } from '@magic/contracts';
 
 export function createIdentityClient() {
   async function request(path: string, body?: unknown, signal?: AbortSignal) {
-    const response = await globalThis.fetch(
-      `${process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4100'}${path}`,
-      {
-        method: body === undefined ? 'GET' : 'POST',
-        credentials: 'include',
-        signal,
-        headers: { 'Content-Type': 'application/json' },
-        body: body === undefined ? undefined : JSON.stringify(body),
-      },
-    );
+    const response = await globalThis.fetch(`${process.env.NEXT_PUBLIC_API_URL ?? '/api'}${path}`, {
+      method: body === undefined ? 'GET' : 'POST',
+      credentials: 'include',
+      signal,
+      headers: { 'Content-Type': 'application/json' },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
     if (response.status === 401 && body === undefined) return null;
     if (!response.ok) throw new Error('AUTH_FAILED');
     return response.json();

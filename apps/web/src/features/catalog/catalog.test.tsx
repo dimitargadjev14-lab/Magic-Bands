@@ -84,10 +84,7 @@ test('category filters use stable keys across language changes and real images l
   );
   fireEvent.change(screen.getByLabelText('Категория'), { target: { value: 'Гривни' } });
   expect(screen.queryByRole('heading', { name: 'Друг' })).not.toBeInTheDocument();
-  expect(screen.getByRole('img')).toHaveAttribute(
-    'src',
-    'http://localhost:4100/media/' + product.id,
-  );
+  expect(screen.getByRole('img')).toHaveAttribute('src', '/api/media/' + product.id);
   expect(screen.getByRole('link', { name: product.name })).toHaveAttribute(
     'href',
     '/products/' + product.id,
