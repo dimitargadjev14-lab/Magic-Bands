@@ -1,3 +1,4 @@
+import { HealthModule } from './modules/health/health.module';
 import { OrdersModule } from './modules/orders/orders.module';
 import { GridModule } from './modules/data-grid/grid.module';
 import { CartModule } from './modules/cart/cart.module';
@@ -20,6 +21,7 @@ import { PrismaCatalogStore } from './modules/catalog/infrastructure/prisma-cata
   imports: [
     GridModule,
     OrdersModule,
+    HealthModule,
     CheckoutModule,
     ShippingModule,
     CartModule,

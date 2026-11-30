@@ -16,11 +16,13 @@ test('wires application, CORS, shutdown hooks and listener', async () => {
   jest.mocked(NestFactory.create).mockResolvedValue(app as never);
   await expect(bootstrap(4100, 'http://localhost:3100')).resolves.toBe(app);
   expect(NestFactory.create).toHaveBeenCalledWith(AppModule);
+  await bootstrap(4100, 'http://localhost:3100', '0.0.0.0');
+  expect(app.listen).toHaveBeenLastCalledWith(4100, '0.0.0.0');
   expect(app.enableCors).toHaveBeenCalledWith({
     origin: 'http://localhost:3100',
     credentials: true,
   });
-  expect(app.enableShutdownHooks).toHaveBeenCalledTimes(1);
+  expect(app.enableShutdownHooks).toHaveBeenCalledTimes(2);
   expect(app.listen).toHaveBeenCalledWith(4100, '127.0.0.1');
   expect(Reflect.getMetadata('controllers', AppModule)).toHaveLength(1);
   expect(Reflect.getMetadata('providers', AppModule)).toHaveLength(3);

@@ -1,6 +1,6 @@
 jest.mock('./bootstrap', () => ({ bootstrap: jest.fn() }));
 jest.mock('./runtime-config', () => ({
-  runtimeConfig: () => ({ port: 4100, origin: 'http://local' }),
+  runtimeConfig: () => ({ port: 4100, origin: 'http://local', host: '127.0.0.1' }),
 }));
 import { bootstrap } from './bootstrap';
 
@@ -11,7 +11,7 @@ afterEach(() => {
 test('starts API from environment', async () => {
   jest.mocked(bootstrap).mockResolvedValue({} as never);
   await import('./main');
-  expect(bootstrap).toHaveBeenCalledWith(4100, 'http://local');
+  expect(bootstrap).toHaveBeenCalledWith(4100, 'http://local', '127.0.0.1');
 });
 test('reports startup failure with nonzero exit', async () => {
   jest.resetModules();

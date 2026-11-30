@@ -412,6 +412,8 @@ Production Еконт credentials/подател и товарителницит
 
 ### P6 — миграция и release (`codex/release-readiness`)
 
+- [ ] Railway: отделни web/API/PostgreSQL услуги; Cloudflare: DNS и R2 за снимките.
+      Конфигурациите и ограниченията са описани в `docs/hosting.md`; deployment още няма.
 - [x] Експорт и локален архив на Firestore `products`, оригинални снимки и SHA-256 manifest.
 - [ ] Експорт на останалите Firestore колекции, Firebase Auth профили и данни само в localStorage/IndexedDB.
 - [ ] Отделен план за миграция на legacy профилите към native auth след проверка на експорта;
