@@ -34,7 +34,6 @@ rather than deleting order history. Captured messages expire under the 24-hour p
 
 ## Remaining acceptance
 
-- Direct creation response acceptance after deploying the parser fix below.
 - Mobile/browser acceptance beyond the already verified basic staging access matrix.
 - Real 24-hour expiry worker observation; this run verified the stored deadline and
   explicit cancellation, not a full day of unattended operation.
@@ -79,3 +78,24 @@ explicitly restored inventory to one. The test product was archived, and the cus
 UI displayed returned/refunded. Existing catalogue products were unchanged.
 
 Provider contract reference: [Econt Shipments](https://ee.econt.com/services/Shipments/).
+
+## Direct creation after the fix
+
+Railway API deployment `83390381-bf3d-4246-9462-6ee9404c433f` (code `fa3a490`)
+became healthy. A new, separate test order `5e6103a8-bbb7-4224-b068-8d8515a4d1bf`
+then returned HTTP 201 on its **single** label attempt, stored demo shipment
+`1051604519527` with `shipmentStatus=ready`, and refreshed tracking successfully.
+No reconciliation or retry was needed. This final parser acceptance used the public
+HTTPS API; the preceding customer/address/admin lifecycle used the browser UI.
+
+The final test order was closed through explicitly noted simulated ship/return
+commands with restocking. Product `7e130950-7a20-42d5-8723-f4dd086d514a` was archived.
+All three acceptance products are archived with one unit each; the four original
+published catalogue products remain unchanged. Demo labels remain as provider-side
+test records awaiting handover; application lifecycle simulations do not change the
+carrier's physical-delivery status.
+
+Validation for the code change: `pnpm verify` passed, 271 tests and 100% statements,
+branches, functions and lines; seven PostgreSQL integration scenarios passed.
+The full GitHub browser matrix is enforced by the PR checks. Real external email,
+real courier operations and unattended 24-hour expiry remain outside this acceptance.
