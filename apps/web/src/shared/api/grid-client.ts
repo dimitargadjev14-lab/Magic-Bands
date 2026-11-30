@@ -7,7 +7,7 @@ export function createGridClient<K extends GridKind>(kind: K) {
       Object.entries(query).map(([key, value]) => [key, String(value)]),
     );
     const response = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4100'}/admin/grid/${kind}?${params}`,
+      `${process.env.NEXT_PUBLIC_API_URL ?? '/api'}/admin/grid/${kind}?${params}`,
       { credentials: 'include', cache: 'no-store', signal },
     );
     if (!response.ok) throw new AdminRequestError(response.status);

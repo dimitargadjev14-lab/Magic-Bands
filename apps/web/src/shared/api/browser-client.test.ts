@@ -10,7 +10,7 @@ test.each([undefined, 'https://api.example'])(
     const transport = jest.fn().mockResolvedValue({ ok: true, json: () => Promise.resolve([]) });
     globalThis.fetch = transport;
     await expect(createBrowserClient().listProducts()).resolves.toEqual([]);
-    expect(transport).toHaveBeenCalledWith(`${url ?? 'http://localhost:4100'}/products`, {
+    expect(transport).toHaveBeenCalledWith(`${url ?? '/api'}/products`, {
       signal: undefined,
     });
   },

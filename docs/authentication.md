@@ -66,8 +66,9 @@ superadmin is seeded. The [administration panel](administration.md) manages subs
 
 Set `APP_ENV=production`, an HTTPS `WEB_ORIGIN`, credentialed `SMTP_URL` using `smtps://`
 and `MAIL_FROM` in the deployment secret/configuration store. The API refuses production
-startup without these settings. Web/API should use the same registrable site and HTTPS.
-Set `NEXT_PUBLIC_API_URL` at web build time. Never point local tests at production.
+startup without these settings. Use HTTPS on the public web origin and same-origin
+`NEXT_PUBLIC_API_URL=/api`; configure the fixed `API_INTERNAL_URL` at build and runtime.
+Never point local tests at production.
 Choose and verify a mail provider and sender domain before launch. Add scheduled deletion
 of expired sessions/challenges and a retention policy for role audit records before release.
 

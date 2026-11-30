@@ -21,8 +21,10 @@ pnpm dev
 ```
 
 Open <http://localhost:3100>; the API catalog is <http://localhost:4100/products>.
-The API loads `apps/api/.env`. The web API URL defaults to localhost; for a different
-backend set `NEXT_PUBLIC_API_URL` in `apps/web/.env.local` **before building**.
+The API loads `apps/api/.env`. Browser requests default to same-origin `/api`.
+For a different backend set `API_INTERNAL_URL` in `apps/web/.env.local` before
+building and at runtime. It defaults to `http://127.0.0.1:4100`; Next.js proxies
+requests there and server-rendered product pages/sitemap use it directly.
 
 The development command also starts local S3-compatible image storage on port 59000,
 with persistent files in ignored `apps/media/.local/`.
@@ -95,7 +97,8 @@ Development uses local credentials and one database; tests use a separate dispos
 database. Staging and production must each have their own database, origin, secrets
 and media buckets. Templates are in `infra/staging.env.example` and `infra/production.env.example`.
 They are not deployed by this foundation workflow. Provide
-`DATABASE_URL`, `PORT`, `WEB_ORIGIN`, and build-time `NEXT_PUBLIC_API_URL` explicitly.
+`DATABASE_URL`, `PORT`, `WEB_ORIGIN`, `API_INTERNAL_URL`, and `SITE_URL` explicitly.
+Keep `NEXT_PUBLIC_API_URL=/api`; see [hosting notes](docs/hosting.md).
 Never expose `DATABASE_URL` or future courier/payment secrets via `NEXT_PUBLIC_*`.
 
 ## Reference

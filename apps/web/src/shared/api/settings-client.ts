@@ -4,16 +4,13 @@ import { AdminRequestError } from './admin-client';
 
 export function createSettingsClient() {
   async function request(path: string, settings?: StoreSettings, signal?: AbortSignal) {
-    const response = await globalThis.fetch(
-      `${process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4100'}${path}`,
-      {
-        method: settings ? 'PATCH' : 'GET',
-        credentials: 'include',
-        signal,
-        headers: { 'Content-Type': 'application/json' },
-        body: settings ? JSON.stringify(settings) : undefined,
-      },
-    );
+    const response = await globalThis.fetch(`${process.env.NEXT_PUBLIC_API_URL ?? '/api'}${path}`, {
+      method: settings ? 'PATCH' : 'GET',
+      credentials: 'include',
+      signal,
+      headers: { 'Content-Type': 'application/json' },
+      body: settings ? JSON.stringify(settings) : undefined,
+    });
     if (!response.ok) throw new AdminRequestError(response.status);
     return storeSettingsSchema.parse(await response.json());
   }

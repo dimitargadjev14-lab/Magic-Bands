@@ -1,7 +1,7 @@
 import { orderDetailSchema, orderListSchema } from '@magic/contracts';
 import type { GridQuery, OrderCommand } from '@magic/contracts';
 export function createOrdersClient(admin: boolean) {
-  const base = `${process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4100'}${admin ? '/admin' : ''}/orders`;
+  const base = `${process.env.NEXT_PUBLIC_API_URL ?? '/api'}${admin ? '/admin' : ''}/orders`;
   async function request(path: string, signal?: AbortSignal, body?: OrderCommand) {
     const response = await fetch(`${base}${path}`, {
       method: body ? 'POST' : 'GET',

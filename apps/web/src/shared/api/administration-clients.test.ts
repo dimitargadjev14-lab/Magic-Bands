@@ -18,7 +18,7 @@ test('administration transports validate responses, encode queries and include s
   const signal = new AbortController().signal;
   await expect(api.overview(signal)).resolves.toEqual({ products: 2, activeProducts: 1 });
   expect(fetch).toHaveBeenLastCalledWith(
-    'http://localhost:4100/admin/overview',
+    '/api/admin/overview',
     expect.objectContaining({ method: 'GET', credentials: 'include', signal, body: undefined }),
   );
   process.env.NEXT_PUBLIC_API_URL = 'https://api.example.test';
@@ -56,7 +56,7 @@ test('settings transport reads public settings and saves nullable email with aut
   const signal = new AbortController().signal;
   await expect(api.read(signal)).resolves.toEqual({ contactEmail: null });
   expect(fetch).toHaveBeenLastCalledWith(
-    'http://localhost:4100/store-settings',
+    '/api/store-settings',
     expect.objectContaining({ method: 'GET', signal, body: undefined }),
   );
   process.env.NEXT_PUBLIC_API_URL = 'https://api.example.test';

@@ -3,8 +3,8 @@ import RootLayout, { generateMetadata } from './layout';
 import sitemap from './sitemap';
 import { cookies } from 'next/headers';
 
-jest.mock('../src/shared/api/browser-client', () => ({
-  createBrowserClient: () => ({
+jest.mock('../src/shared/api/server-client', () => ({
+  createServerClient: () => ({
     listProducts: jest.fn().mockResolvedValue([{ id: 'product-id' }]),
   }),
 }));

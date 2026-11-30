@@ -7,7 +7,7 @@ test('quote transport posts only input, propagates abort signal and validates se
   Reflect.deleteProperty(process.env, 'NEXT_PUBLIC_API_URL');
   await expect(createCartClient().quote([])).resolves.toEqual(quote);
   expect(fetcher).toHaveBeenCalledWith(
-    'http://localhost:4100/cart/quote',
+    '/api/cart/quote',
     expect.objectContaining({ body: '{"items":[]}', method: 'POST' }),
   );
   process.env.NEXT_PUBLIC_API_URL = 'https://shop.test';

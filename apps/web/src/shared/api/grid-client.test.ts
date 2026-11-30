@@ -27,7 +27,7 @@ test('grid transport encodes all controls, validates responses and includes cred
     page: 2,
   });
   expect(fetch).toHaveBeenLastCalledWith(
-    'http://localhost:4100/admin/grid/accounts?search=a%2Bb%40&page=2&size=10&direction=desc&filter=admin',
+    '/api/admin/grid/accounts?search=a%2Bb%40&page=2&size=10&direction=desc&filter=admin',
     { credentials: 'include', cache: 'no-store', signal },
   );
   process.env.NEXT_PUBLIC_API_URL = 'https://api.example.test';

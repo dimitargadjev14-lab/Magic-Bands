@@ -7,9 +7,11 @@
 Разрешен бюджет за новите Railway услуги: до $10 месечно. Домейн още няма;
 първият staging ще използва временен адрес. Cloudflare предоставя `workers.dev`
 за Workers; това изисква отделен Worker/proxy, а не само DNS запис към Railway.
-Възможен по-пряк вариант е Railway адрес и Next.js proxy за API под същия origin.
-Proxy вариантът още не е реализиран и трябва да покрива cookies, CSRF, uploads,
-server-side fetch и rate limiting преди публичен deployment.
+Подготвен е по-пряк вариант: Railway адрес и Next.js proxy за API под същия origin.
+Браузърът използва `/api`, включително за снимки и административни заявки.
+Next.js препраща към фиксиран `API_INTERNAL_URL`; sitemap използва същия вътрешен
+origin директно. Клиентът не избира upstream адреса. Не се преписва Origin:
+NestJS продължава да отхвърля промени от чужд или липсващ origin.
 
 ## Услуги
 
@@ -35,7 +37,12 @@ R2 или Еконт и не заменя smoke теста. Миграциите
 ## Настройки без секрети в Git
 
 - API: `DATABASE_URL`, `BIND_HOST`, `PORT`, `WEB_ORIGIN`, `APP_ENV`.
-- Web: `NEXT_PUBLIC_API_URL` при build; `PORT` при изпълнение.
+- Web: `NEXT_PUBLIC_API_URL=/api` (това е и default), `API_INTERNAL_URL` при build
+  и изпълнение, `SITE_URL` за публичния web адрес; `PORT` при изпълнение.
+  `API_INTERNAL_URL` е HTTP(S) origin без path/query/credentials, например
+  вътрешния Railway адрес и порт на API. При промяна се прави нов web build;
+  Turbo включва стойността в build cache key. `WEB_ORIGIN` на API съвпада с
+  публичния web адрес, не с вътрешния upstream адрес.
 - R2: `MEDIA_ENDPOINT`, `MEDIA_BUCKET`, `MEDIA_ACCESS_KEY`, `MEDIA_SECRET_KEY`,
   `MEDIA_REGION=auto`. Bucket се създава предварително; credentials се ограничават
   до необходимия bucket. Не се включва публичен достъп до bucket.
@@ -51,8 +58,12 @@ R2 или Еконт и не заменя smoke теста. Миграциите
   SMTP изисква Railway Pro или по-висок;
   на Hobby е необходима допълнителна имплементация на имейл доставчик през HTTPS.
 - Създаване на R2 bucket и ограничени credentials след активирането.
-- Избор на домейн. Cookie authentication трябва да се тества с реалните web/API
-  адреси; не приемаме, че отделни временни домейни работят със SameSite=Lax.
+- HTTPS smoke проверка на временния web адрес: вход, secure cookie, logout,
+  reset links и image upload. API трябва да е достъпно по частната Railway мрежа.
+- Rate limiting засега използва socket IP. Зад Next.js това е общ лимит за
+  proxy-то; не се доверяваме на произволни `X-Forwarded-For` стойности.
+  Преди публично приемане трябва да изберем и тестваме trusted ingress схема
+  за индивидуални лимити, без възможност за заобикаляне през директен API достъп.
 - Staging трябва да запази HTTPS и сигурните cookies, като допуска изрично demo
   Еконт. Текущият `APP_ENV=production` изисква live Еконт; не заобикаляме това
   с `APP_ENV=test` на публична среда.
