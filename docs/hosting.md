@@ -5,8 +5,8 @@
 `magic-bands-staging-media` (Standard, Eastern Europe).
 Не променяме останалите проекти и домейни в тези акаунти.
 
-Разрешен е текущият workspace с целеви бюджет $10 месечно, без гарантиран таван. Домейн още няма;
-първият staging ще използва временен адрес. Cloudflare предоставя `workers.dev`
+Разрешен е текущият workspace с целеви бюджет $10 месечно, без гарантиран таван. От 2 декември 2026 г. staging използва `https://goodlittlethings.cc`;
+временният Railway адрес остава за инфраструктурния мониторинг. Cloudflare предоставя `workers.dev`
 за Workers; това изисква отделен Worker/proxy, а не само DNS запис към Railway.
 Подготвен е по-пряк вариант: Railway адрес и Next.js proxy за API под същия origin.
 Браузърът използва `/api`, включително за снимки и административни заявки.
@@ -22,7 +22,7 @@ NestJS продължава да отхвърля промени от чужд �
 | Railway API        | `infra/railway-services.json` | NestJS Node server                |
 | Railway PostgreSQL | Отделна база за средата       | Приложни данни                    |
 | Cloudflare R2      | Частен bucket за средата      | Продуктови изображения през API   |
-| Cloudflare DNS     | Предстои избор на домейн      | Магазин и API под един общ домейн |
+| Cloudflare DNS     | `goodlittlethings.cc`         | Магазин и API под един общ домейн |
 
 И двете Node услуги използват корена на monorepo. Настройките от
 `infra/railway-services.json` са приложени към услугите чрез Railway API.
@@ -197,3 +197,33 @@ R2 ключът трябва да се подмени преди 30 декемв
 Това запазва достъпа при загубен браузърен Basic Auth кеш или shop API 401.
 Cookie-то не се препраща към API/Mailpit, не се подновява при всяка заявка и
 смяна на staging username/password обезсилва старите сесии.
+
+## Собствен домейн — 2 декември 2026
+
+Собственикът закупи `goodlittlethings.cc` в Cloudflare Registrar. Домейнът сочи
+към съществуващата Railway **staging** web услуга, порт 3100. Това не е production
+release: reviewer защитата, `noindex`, demo Еконт и прихванатата поща са запазени.
+
+- Cloudflare DNS: CNAME `@` → `vwkitp7j.up.railway.app`, DNS only, TTL Auto.
+  Cloudflare flatten-ва CNAME на коренния домейн; HTTPS се обслужва от Railway.
+- TXT `_railway-verify` съдържа потвърждението, издадено от Railway за този домейн.
+- Railway потвърди ownership, propagated DNS и валиден TLS сертификат.
+- Web `SITE_URL` и API `WEB_ORIGIN` са `https://goodlittlethings.cc`.
+  Двете услуги са redeploy-нати; API proxy остава same-origin `/api`.
+- `www` не е конфигуриран. Каноничният адрес е без `www`.
+- Старият Railway адрес остава за съществуващия health монитор. За вход и действия
+  използвайте новия домейн: Origin guard разрешава записи само от него.
+  Cookie сесиите са host-only, затова първото посещение изисква нов reviewer/shop вход.
+- API, PostgreSQL, Mailpit и R2 остават частни. Няма нова платена услуга.
+
+Проверено през новия HTTPS адрес: 401 без reviewer достъп, начална страница и
+canonical към новия домейн, каталог, account/checkout, API readiness и тестова поща;
+успешен native admin login, Secure/HttpOnly cookie, profile и logout. Чужд Origin
+е отхвърлен с 403. Reviewer сесията остава валидна след shop logout и shop 401.
+HTTP пренасочва с 301 към HTTPS. Няма създадени поръчки или изпратени реални писма.
+
+Rollback: възстановяване на `SITE_URL` и `WEB_ORIGIN` към
+`https://web-staging-7f27df2a.up.railway.app` и redeploy на web/API. Няма промяна на
+данните или database schema; домейнът може да остане регистриран и при rollback.
+Преди production cutover следва отделна настройка на реални имейли/Еконт и
+мониторинг на собствения домейн; текущият cron продължава да проверява Railway URL.

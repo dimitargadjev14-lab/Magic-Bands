@@ -430,7 +430,8 @@ Production Еконт credentials/подател и товарителницит
 
 - [x] Railway staging: отделни web/API/PostgreSQL и private Mailpit услуги; R2 за снимките.
       Защитен HTTPS адрес и проверка са описани в `docs/hosting.md`.
-- [ ] Собствен production домейн и Cloudflare DNS след закупуване.
+- [x] Закупен `goodlittlethings.cc`, Cloudflare DNS и проверен HTTPS към текущия staging (`docs/hosting.md`).
+- [ ] Превключване на собствения домейн към production при финалния release.
 - [x] Експорт и локален архив на Firestore `products`, оригинални снимки и SHA-256 manifest.
 - [x] Пълен read-only Firestore/Auth експорт: 37 продукта, 1 поръчка, 5 профила; 43 JSON файла със SHA-256 проверка, извън Git.
 - [x] Уточнен localStorage/IndexedDB обхват: потребителят потвърди, че няма локални поръчки за прехвърляне; браузърните хранилища не се експортират.
