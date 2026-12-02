@@ -1,4 +1,6 @@
 import { SessionReader } from './session-reader';
+import { APP_GUARD } from '@nestjs/core';
+import { PreviewGuard } from './api/preview.guard';
 import { Module } from '@nestjs/common';
 import { DatabaseModule } from '../../infrastructure/database.module';
 import { AuthGuard } from './api/auth.guard';
@@ -19,6 +21,7 @@ import { PrismaIdentityStore } from './infrastructure/prisma-identity.store';
   imports: [DatabaseModule],
   controllers: [IdentityController, SessionController],
   providers: [
+    { provide: APP_GUARD, useClass: PreviewGuard },
     { provide: SessionReader, useExisting: SessionFacade },
     IdentityFacade,
     SessionFacade,

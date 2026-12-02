@@ -1,1 +1,1 @@
-export { stagingProxy as proxy } from './src/shared/api/staging-proxy';
+export { accessProxy as proxy } from './src/shared/api/access-proxy';

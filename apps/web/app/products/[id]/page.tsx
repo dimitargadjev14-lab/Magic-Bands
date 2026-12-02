@@ -1,5 +1,6 @@
+import { loadProduct } from '../../../src/features/product-detail/server';
 import { notFound } from 'next/navigation';
-import { ProductScreen, loadProduct, productMetadata } from '../../../src/features/product-detail';
+import { ProductScreen, productMetadata } from '../../../src/features/product-detail';
 import { requestLocale } from '../../../src/shared/i18n/request-locale';
 type Props = { params: Promise<{ id: string }> };
 export async function generateMetadata({ params }: Props) {

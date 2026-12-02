@@ -51,5 +51,11 @@
   "sortNameDesc": "Име Я–А",
   "sortEmailAsc": "Имейл A–Z",
   "sortEmailDesc": "Имейл Z–A",
-  "closeMenu": "Затвори менюто"
+  "closeMenu": "Затвори менюто",
+  "previewSoon": "СКОРО ТУК",
+  "previewTitle": "Подготвяме нещо хубаво.",
+  "previewDescription": "Нашият магазин е в процес на изграждане. Малки находки, внимателно подбрани — за теб и хората, които обичаш.",
+  "previewLogin": "Вход за предварителен преглед",
+  "previewNote": "Достъпът засега е само за поканени профили.",
+  "previewFooter": "Good Little Things · Малките неща правят деня."
 }

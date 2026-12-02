@@ -1,10 +1,10 @@
 import { managedProductSchema, mediaResultSchema } from '@magic/contracts';
 import type { ProductInput } from '@magic/contracts';
 import { AdminRequestError } from './admin-client';
-export function createProductClient(origin?: string) {
+export function createProductClient(origin?: string, transport: typeof fetch = globalThis.fetch) {
   async function request(path: string, method: string, body?: unknown, signal?: AbortSignal) {
     const multipart = body instanceof FormData;
-    const response = await fetch((origin ?? process.env.NEXT_PUBLIC_API_URL ?? '/api') + path, {
+    const response = await transport((origin ?? process.env.NEXT_PUBLIC_API_URL ?? '/api') + path, {
       method,
       credentials: 'include',
       cache: 'no-store',

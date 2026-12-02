@@ -51,5 +51,11 @@
   "sortNameDesc": "Name Z–A",
   "sortEmailAsc": "Email A–Z",
   "sortEmailDesc": "Email Z–A",
-  "closeMenu": "Close menu"
+  "closeMenu": "Close menu",
+  "previewSoon": "COMING SOON",
+  "previewTitle": "Good things are on their way.",
+  "previewDescription": "Our store is under construction. Thoughtful little finds — for you and the people you love.",
+  "previewLogin": "Sign in to preview",
+  "previewNote": "For now, access is limited to invited accounts.",
+  "previewFooter": "Good Little Things · A little something to brighten your day."
 }

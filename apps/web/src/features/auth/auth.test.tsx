@@ -161,3 +161,19 @@ test('role changes clear private caches even for the same identity and remove th
   expect(client.getQueryData(['admin', 'private'])).toBeUndefined();
   expect(client.getQueryData(['store-settings'])).toEqual({ contactEmail: null });
 });
+
+test('preview uses native login/reset and hides public registration', async () => {
+  const { api } = setup(<AccountScreen preview />);
+  await waitFor(() => expect(screen.getByLabelText('Имейл')).toBeEnabled());
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('предварителен преглед');
+  expect(screen.queryByRole('button', { name: 'Регистрация' })).not.toBeInTheDocument();
+  expect(
+    screen.queryByRole('button', { name: 'Изпрати потвърждение отново' }),
+  ).not.toBeInTheDocument();
+  fillCredentials();
+  submit();
+  await waitFor(() => expect(api.login).toHaveBeenCalledWith(profile.email, 'long password 123'));
+  fireEvent.click(screen.getByRole('button', { name: 'Забравена парола' }));
+  submit();
+  await waitFor(() => expect(api.reset).toHaveBeenCalledWith(profile.email, 'bg'));
+});

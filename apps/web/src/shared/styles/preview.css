@@ -1,0 +1,111 @@
+.preview-shell {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+.preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 2rem;
+  gap: 1rem;
+}
+.preview-brand {
+  font-size: clamp(1.05rem, 3vw, 1.5rem);
+  font-weight: 750;
+  letter-spacing: -0.05em;
+  text-decoration: none;
+}
+.preview-brand span {
+  color: var(--primary);
+  margin-left: 0.5rem;
+}
+.preview-main {
+  flex: 1;
+  text-align: center;
+  max-width: 760px;
+  padding-block: clamp(2rem, 6vh, 5rem);
+}
+.preview-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  margin: 2rem 0 1rem;
+}
+.preview-main h1 {
+  font-size: clamp(2.4rem, 7vw, 4.8rem);
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.preview-description {
+  max-width: 32rem;
+  margin: 1.5rem auto 2rem;
+  line-height: 1.7;
+  color: var(--muted-foreground);
+}
+.preview-login {
+  display: inline-flex;
+  gap: 1.5rem;
+  align-items: center;
+  text-decoration: none;
+}
+.preview-note {
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
+  margin-top: 1rem;
+}
+.preview-footer {
+  text-align: center;
+  padding-block: 1.5rem;
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
+}
+.preview-art {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  margin: auto;
+  display: grid;
+  place-items: center;
+}
+.preview-art span {
+  font-size: 7rem;
+  color: var(--primary);
+  line-height: 1;
+}
+.preview-art i {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  left: -12px;
+  top: 10px;
+}
+.preview-art i:last-child {
+  width: 15px;
+  height: 15px;
+  left: auto;
+  right: -4px;
+  top: auto;
+  bottom: 4px;
+  background: var(--border);
+  border: 0;
+}
+.preview-shell .account {
+  width: min(100% - 2rem, 620px);
+  margin-block: 2rem;
+}
+@media (max-width: 480px) {
+  .preview-header {
+    padding-block: 1.25rem;
+  }
+  .preview-login {
+    font-size: 0.9rem;
+    gap: 0.75rem;
+  }
+  .preview-main {
+    padding-top: 1.5rem;
+  }
+}

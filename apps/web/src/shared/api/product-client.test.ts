@@ -66,3 +66,14 @@ test('product transport reads validated models and writes with credentials, revi
   fetch.mockResolvedValue({ ok: false, status: 409 });
   await expect(api.save(productInput)).rejects.toMatchObject({ status: 409 });
 });
+
+test('server product client uses the injected request-scoped transport', async () => {
+  const transport = jest.fn().mockResolvedValue({ ok: true, json: async () => managedProduct });
+  expect(await createProductClient('http://api.internal', transport).detail(productId)).toEqual(
+    managedProduct,
+  );
+  expect(transport).toHaveBeenCalledWith(
+    'http://api.internal/products/' + productId,
+    expect.objectContaining({ cache: 'no-store' }),
+  );
+});

@@ -31,3 +31,4 @@ export * from './grid';
 export * from './orders';
 
 export { checkoutDraftSchema } from './checkout-draft';
+export { previewEmailAllowed } from './preview';

@@ -10,7 +10,9 @@
         "APP_ENV",
         "TEST_MAIL_ORIGIN",
         "DATABASE_URL",
-        "SITE_URL"
+        "SITE_URL",
+        "STAGING_ACCESS_MODE",
+        "PREVIEW_EMAILS"
       ]
     },
     "typecheck": {

@@ -49,3 +49,31 @@ test('rejects unexpected origins before sending credentials', async () => {
   await expect(probeStore({ ...env, PROBE_ORIGIN: 'https://attacker.test' })).rejects.toThrow();
   expect(fetch).not.toHaveBeenCalled();
 });
+
+test('account preview probes public landing and closed catalog without sending credentials', async () => {
+  const fetch = jest
+    .spyOn(globalThis, 'fetch')
+    .mockResolvedValueOnce(new Response(null, { status: 204 }))
+    .mockResolvedValueOnce(new Response('under construction', { status: 200 }))
+    .mockResolvedValueOnce(new Response(null, { status: 401 }));
+  await probeStore({
+    APP_ENV: 'staging',
+    PROBE_ORIGIN: 'https://goodlittlethings.cc',
+    STAGING_ACCESS_MODE: 'accounts',
+  });
+  expect(fetch).toHaveBeenNthCalledWith(
+    3,
+    'https://goodlittlethings.cc/api/products',
+    expect.objectContaining({ headers: {} }),
+  );
+});
+test.each([{ STAGING_USERNAME: undefined }, { STAGING_PASSWORD: undefined }])(
+  'legacy monitor requires credentials %s',
+  async (missing) => {
+    const fetch = jest.spyOn(globalThis, 'fetch');
+    await expect(probeStore({ ...env, ...missing })).rejects.toThrow(
+      'STAGING_PROBE_CREDENTIALS_REQUIRED',
+    );
+    expect(fetch).not.toHaveBeenCalled();
+  },
+);

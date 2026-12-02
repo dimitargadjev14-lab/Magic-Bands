@@ -11,6 +11,7 @@
     "e2e/**/*.ts",
     "e2e-staging/**/*.ts",
     "playwright*.config.ts",
-    "test/**/*.ts"
+    "test/**/*.ts",
+    "e2e-preview/**/*.ts"
   ]
 }
