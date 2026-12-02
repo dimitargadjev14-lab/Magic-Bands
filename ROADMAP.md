@@ -456,6 +456,9 @@ Production Еконт credentials/подател и товарителницит
 - [ ] Production performance / Core Web Vitals.
 - [x] SEO и системни страници: robots, canonical, sitemap, BG/EN 404 и безопасни error boundaries (`docs/seo-system-pages.md`).
 - [ ] Финални условия, поверителност, доставка и връщане според реалния търговски процес.
+      BG/EN работни чернови и липсващи данни: [търговски текстове](docs/legal/README.md).
+      Няма определен продавач; текстовете не са публикувани. Онлайн функцията за
+      законов отказ, трайното потвърждение и политиката за съхранение остават release задачи.
 - [x] Staging: ежедневен шифрован PostgreSQL архив в R2, обратно изтегляне и проверен restore с еднакво съдържание на 14 таблици (`docs/operations.md`).
 - [x] Staging: периодични HTTPS health/access проверки, безопасни API logs и проверени Railway email/in-app настройки за сривове.
 - [ ] Production: независим външен мониторинг, аларма за остарял backup, проверена доставка на алармите и offsite копие на recovery key.
