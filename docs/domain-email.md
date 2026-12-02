@@ -65,3 +65,14 @@ Rollback: `MAIL_MODE=capture`, `SMTP_URL=smtp://mailpit.railway.internal:1025`,
 [idempotency](https://resend.com/docs/dashboard/emails/idempotency-keys),
 [квоти](https://resend.com/pricing),
 [Railway SMTP](https://docs.railway.com/networking/outbound-networking).
+
+## Проверено в staging — 2 декември 2026
+
+API е публикуван с Resend; собственикът потвърди получено писмо за
+възстановяване на парола в Gmail. Публичният контакт е `hello@goodlittlethings.cc`.
+Преди включването нямаше чакащи outbox писма. Setup ключът е отнет, а
+приложният ключ е ограничен до изпращане от този домейн.
+
+Проверки: 414 unit tests с 100% за четирите coverage метрики, 9 PostgreSQL
+integration tests и 172 Playwright сценария; след deployment — вход/изход,
+магазин, администрация, тестова поща и отказан неразрешен достъп.
