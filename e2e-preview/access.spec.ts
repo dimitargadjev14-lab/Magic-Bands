@@ -8,6 +8,15 @@ async function login(page: Page, email: string, secret = password) {
   await page.getByLabel(/Парола/).fill(secret);
   await page.locator('form button[type="submit"]').click();
 }
+async function logout(page: Page) {
+  const completed = page.waitForResponse(
+    (response) =>
+      new URL(response.url()).pathname === '/api/auth/logout' &&
+      response.request().method() === 'POST',
+  );
+  await page.getByRole('button', { name: 'Изход', exact: true }).click();
+  expect((await completed).status()).toBe(201);
+}
 test('public construction page, BG/EN and deep-link/API protection without Basic challenge', async ({
   page,
   request,
@@ -79,7 +88,7 @@ test('allowed customer can preview but keeps customer permissions; expiry and lo
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Подготвяме');
   await login(page, email);
   await expect(page.getByText(email, { exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Изход', exact: true }).click();
+  await logout(page);
   expect((await page.request.get('/api/products')).status()).toBe(401);
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Подготвяме');
@@ -97,7 +106,7 @@ test('second allowed profile keeps admin access and mailbox; login can recover f
   expect((await page.goto('/test-mail/'))?.status()).toBe(200);
   await expect(page).toHaveTitle(/Mailpit/);
   await page.goto('/account');
-  await page.getByRole('button', { name: 'Изход', exact: true }).click();
+  await logout(page);
   expect((await page.request.get('/test-mail/')).status()).toBe(401);
 });
 test('allowed account can reset through captured mail without opening registration', async ({
