@@ -9,7 +9,13 @@ import { useAuth } from '../hooks/use-auth';
 import { PasswordField } from '../../../shared/forms/password-field';
 import { AccountProfile } from '../components/account-profile';
 
-export function AccountScreen({ children }: { children?: ReactNode }) {
+export function AccountScreen({
+  children,
+  preview = false,
+}: {
+  children?: ReactNode;
+  preview?: boolean;
+}) {
   const { t } = useTranslation('auth');
   const auth = useAuth();
   const [mode, setMode] = useState<'login' | 'register' | 'reset' | 'resend'>('login');
@@ -22,7 +28,7 @@ export function AccountScreen({ children }: { children?: ReactNode }) {
   }
   return (
     <main className="container account" id="main-content" tabIndex={-1}>
-      <h1>{t('title')}</h1>
+      <AccountHeading preview={preview} />
       {auth.loading && <Loading />}
       {auth.failed && <p role="alert">{t('sessionError')}</p>}
       {auth.profile ? (
@@ -71,12 +77,7 @@ export function AccountScreen({ children }: { children?: ReactNode }) {
               {t(mode)}
             </Button>
           </form>
-          <nav aria-label={t('options')}>
-            <Button onClick={() => changeMode('login')}>{t('login')}</Button>
-            <Button onClick={() => changeMode('register')}>{t('register')}</Button>
-            <Button onClick={() => changeMode('reset')}>{t('reset')}</Button>
-            <Button onClick={() => changeMode('resend')}>{t('resend')}</Button>
-          </nav>
+          <AccountOptions preview={preview} changeMode={changeMode} />
         </>
       )}
       {auth.error && <Toast error>{t('error')}</Toast>}
@@ -85,5 +86,32 @@ export function AccountScreen({ children }: { children?: ReactNode }) {
         <Toast>{t(auth.result === 'reset' ? 'resetSent' : 'verification')}</Toast>
       )}
     </main>
+  );
+}
+
+function AccountHeading({ preview }: { preview: boolean }) {
+  const { t } = useTranslation('auth');
+  return (
+    <>
+      <h1>{t(preview ? 'previewTitle' : 'title')}</h1>
+      {preview && <p className="account-intro">{t('previewDescription')}</p>}
+    </>
+  );
+}
+function AccountOptions({
+  preview,
+  changeMode,
+}: {
+  preview: boolean;
+  changeMode: (mode: 'login' | 'register' | 'reset' | 'resend') => void;
+}) {
+  const { t } = useTranslation('auth');
+  return (
+    <nav aria-label={t('options')}>
+      <Button onClick={() => changeMode('login')}>{t('login')}</Button>
+      {!preview && <Button onClick={() => changeMode('register')}>{t('register')}</Button>}
+      <Button onClick={() => changeMode('reset')}>{t('reset')}</Button>
+      {!preview && <Button onClick={() => changeMode('resend')}>{t('resend')}</Button>}
+    </nav>
   );
 }

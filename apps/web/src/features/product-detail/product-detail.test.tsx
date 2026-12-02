@@ -1,4 +1,5 @@
 /** @jest-environment jsdom */
+import { loadProduct } from './server';
 import '@testing-library/jest-dom';
 jest.mock('../cart', () => ({ AddToCart: () => null }));
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
@@ -7,7 +8,7 @@ import { LanguageProvider } from '../../shared/i18n/language-provider';
 import { LanguageSwitcher } from '../../shared/i18n/language-switcher';
 import { createProductClient } from '../../shared/api/product-client';
 import { AdminRequestError } from '../../shared/api/admin-client';
-import { ProductScreen, loadProduct, productMetadata } from './index';
+import { ProductScreen, productMetadata } from './index';
 import { productStructuredData } from './product-metadata';
 import {
   managedProduct,

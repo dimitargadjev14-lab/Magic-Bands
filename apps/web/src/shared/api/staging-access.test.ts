@@ -1,6 +1,6 @@
 import { NextRequest } from 'next/server';
 import { stagingAccess } from './staging-access';
-import { proxy } from '../../../proxy';
+import { stagingProxy as proxy } from './staging-proxy';
 import { GET } from '../../../app/health/live/route';
 
 const original = { ...process.env };

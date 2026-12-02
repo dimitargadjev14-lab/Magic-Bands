@@ -16,7 +16,7 @@
     "test": "jest --runInBand",
     "test:coverage": "jest --runInBand --coverage",
     "test:integration": "pnpm --filter @magic/api test:integration",
-    "e2e": "pnpm e2e:chromium && pnpm e2e:mobile && pnpm e2e:firefox && pnpm e2e:webkit && pnpm e2e:staging",
+    "e2e": "pnpm e2e:chromium && pnpm e2e:mobile && pnpm e2e:firefox && pnpm e2e:webkit && pnpm e2e:staging && pnpm e2e:preview",
     "e2e:staging": "playwright test --config playwright.staging.config.ts",
     "db:up": "docker compose -f infra/compose.yml up -d --wait",
     "db:down": "docker compose -f infra/compose.yml down",
@@ -28,7 +28,8 @@
     "e2e:chromium": "E2E_PROJECT=desktop-chromium playwright test",
     "e2e:mobile": "E2E_PROJECT=mobile-chromium playwright test",
     "e2e:firefox": "E2E_PROJECT=firefox playwright test",
-    "e2e:webkit": "E2E_PROJECT=webkit playwright test"
+    "e2e:webkit": "E2E_PROJECT=webkit playwright test",
+    "e2e:preview": "playwright test --config playwright.preview.config.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
