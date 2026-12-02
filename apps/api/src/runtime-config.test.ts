@@ -73,3 +73,20 @@ test('capture mail is limited to the approved private staging service', () => {
     runtimeConfig({ ...env, MAIL_MODE: 'smtp', SMTP_URL: 'smtps://mail.example' }),
   ).toHaveProperty('port', 4100);
 });
+
+test('hosted Resend requires a key and sender and does not require SMTP', () => {
+  const env = {
+    APP_ENV: 'staging',
+    DATABASE_URL: 'db',
+    WEB_ORIGIN: 'https://shop.example',
+    MAIL_MODE: 'resend',
+  };
+  expect(() => runtimeConfig(env)).toThrow('RESEND_API_KEY');
+  expect(() => runtimeConfig({ ...env, RESEND_API_KEY: 'key' })).toThrow('MAIL_FROM');
+  expect(() =>
+    runtimeConfig({ ...env, RESEND_API_KEY: ' ', MAIL_FROM: 'sender@example.test' }),
+  ).toThrow();
+  expect(
+    runtimeConfig({ ...env, RESEND_API_KEY: 'key', MAIL_FROM: 'sender@example.test' }),
+  ).toHaveProperty('port', 4100);
+});

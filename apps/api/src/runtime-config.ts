@@ -20,17 +20,24 @@ function validateProduction(env: Record<string, string | undefined>, origin: str
     throw new Error('Explicit APP_ENV is required for a production process');
   if (isHosted(env)) {
     if (!origin.startsWith('https://')) throw new Error('Production requires HTTPS WEB_ORIGIN');
-    if (env.MAIL_MODE === 'capture') {
-      if (
-        env.APP_ENV !== 'staging' ||
-        env.SMTP_URL !== 'smtp://mailpit.railway.internal:1025' ||
-        !env.MAIL_FROM
-      )
-        throw new Error('Mail capture requires staging and the private Mailpit endpoint');
-      return;
-    }
+    if (env.MAIL_MODE === 'capture') return validateCapture(env);
+    if (env.MAIL_MODE === 'resend') return validateResend(env);
     if (env.MAIL_MODE && env.MAIL_MODE !== 'smtp') throw new Error('Invalid MAIL_MODE');
     if (!env.SMTP_URL?.startsWith('smtps://') || !env.MAIL_FROM)
       throw new Error('Production requires TLS SMTP_URL and MAIL_FROM');
   }
+}
+
+function validateResend(env: Record<string, string | undefined>) {
+  if (!env.RESEND_API_KEY?.trim() || !env.MAIL_FROM?.trim())
+    throw new Error('Resend requires RESEND_API_KEY and MAIL_FROM');
+}
+
+function validateCapture(env: Record<string, string | undefined>) {
+  if (
+    env.APP_ENV !== 'staging' ||
+    env.SMTP_URL !== 'smtp://mailpit.railway.internal:1025' ||
+    !env.MAIL_FROM
+  )
+    throw new Error('Mail capture requires staging and the private Mailpit endpoint');
 }

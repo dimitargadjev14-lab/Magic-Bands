@@ -1,5 +1,5 @@
 import { createTransport } from 'nodemailer';
-import { SmtpOrderMailer } from './infrastructure/smtp-order.mailer';
+import { TransactionalOrderMailer } from './infrastructure/transactional-order.mailer';
 import { orderReceipt } from './infrastructure/order.mapper';
 import { checkoutInput, orderRow } from '../../../../../test/fixtures/checkout';
 jest.mock('nodemailer', () => ({ createTransport: jest.fn() }));
@@ -10,7 +10,7 @@ afterEach(() => {
 test('outbox emails have stable message IDs, BG/EN totals, demo labels and bounded SMTP timeouts', async () => {
   const transport = { sendMail: jest.fn().mockResolvedValue(undefined), close: jest.fn() };
   jest.mocked(createTransport).mockReturnValue(transport as never);
-  const mailer = new SmtpOrderMailer();
+  const mailer = new TransactionalOrderMailer();
   const job = {
     id: 'order:created',
     lease: 'lease',

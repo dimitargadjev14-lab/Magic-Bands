@@ -49,8 +49,9 @@ R2 или Еконт и не заменя smoke теста. Миграциите
 - R2: `MEDIA_ENDPOINT`, `MEDIA_BUCKET`, `MEDIA_ACCESS_KEY`, `MEDIA_SECRET_KEY`,
   `MEDIA_REGION=auto`. Bucket се създава предварително; credentials се ограничават
   до необходимия bucket. Не се включва публичен достъп до bucket.
-- Имейли: текущата имплементация изисква `SMTP_URL` с `smtps://` и `MAIL_FROM`
-  в production. Доставчикът и потвърденият изпращащ домейн още не са избрани.
+- Имейли: Resend HTTPS API със sending-only ключ за goodlittlethings.cc;
+  [конфигурация и rollback](domain-email.md). SMTP остава поддържан за други
+  среди; автоматичните тестове използват локален Mailpit.
 - Еконт: виж `docs/econt.md`; live credentials се задават само в съответната среда.
 
 ## Нерешени условия преди deployment
@@ -138,16 +139,18 @@ Next.js proxy в четирите браузърни проекта. Тесто�
 
 Текущият Railway workspace е проверен като **Hobby**. Собственикът одобри текущия
 workspace с целеви бюджет $10 без гарантиран таван и защитена тестова поща.
-Общият лимит на останалите проекти не е променен. Staging използва `MAIL_MODE=capture`,
-който допуска само `smtp://mailpit.railway.internal:1025` и само `APP_ENV=staging`.
+Общият лимит на останалите проекти не е променен. Първоначалният staging използваше
+`MAIL_MODE=capture`, който допуска само `smtp://mailpit.railway.internal:1025` и само `APP_ENV=staging`.
 Mailpit няма SMTP relay/forwarding или публичен домейн; web proxy `/test-mail/`
-е зад staging паролата. `TEST_MAIL_ORIGIN` и `APP_ENV` участват в web build cache key.
+е зад staging достъпа (native сесия в accounts режим). `TEST_MAIL_ORIGIN` и
+`APP_ENV` участват в web build cache key.
 Коренът `/test-mail` се proxy-ва изрично към upstream `/test-mail/`, за да няма
 цикъл между Next.js canonical redirect и Mailpit webroot redirect. Staging E2E
 прави отделен web build и проверява двата URL варианта, UI, assets и API срещу
 локален Mailpit с `MP_WEBROOT=test-mail` на порт 8026, включително защитата им.
 Писмата са временни: до 100 писма, максимум 24 часа, без persistent volume.
-Production запазва изискването за TLS SMTP и още няма избран доставчик.
+След настройката на собствения домейн е избран Resend HTTPS API; Mailpit остава
+за тестове и rollback. Виж [актуалната пощенска конфигурация](domain-email.md).
 
 ## Официални справки
 
@@ -234,3 +237,8 @@ Rollback: възстановяване на `SITE_URL` и `WEB_ORIGIN` към
 и вход само за разрешени съществуващи профили. Конфигурация, deployment ред,
 ограничения и rollback: [Preview access](preview-access.md).
 Описаният по-горе Basic режим остава наличен за rollback.
+
+## Служебна поща
+
+За real mail на Railway Hobby е добавен Resend HTTPS транспорт. SMTP/Mailpit
+остава за изолирани тестове и rollback. [Настройка и ограничения](domain-email.md).

@@ -12,7 +12,7 @@ import { SessionStore, PasswordCodec, IdentityMailer } from './application/sessi
 import { SessionFacade } from './application/session.facade';
 import { PrismaSessionStore } from './infrastructure/prisma-session.store';
 import { ScryptPasswordCodec } from './infrastructure/password-codec';
-import { SmtpIdentityMailer } from './infrastructure/smtp-identity.mailer';
+import { TransactionalIdentityMailer } from './infrastructure/transactional-identity.mailer';
 import { OriginGuard } from './api/origin.guard';
 import { SessionController } from './api/session.controller';
 import { PrismaIdentityStore } from './infrastructure/prisma-identity.store';
@@ -31,7 +31,7 @@ import { PrismaIdentityStore } from './infrastructure/prisma-identity.store';
     { provide: IdentityStore, useClass: PrismaIdentityStore },
     { provide: SessionStore, useClass: PrismaSessionStore },
     { provide: PasswordCodec, useClass: ScryptPasswordCodec },
-    { provide: IdentityMailer, useClass: SmtpIdentityMailer },
+    { provide: IdentityMailer, useClass: TransactionalIdentityMailer },
   ],
   exports: [SessionReader, OriginGuard, AuthGuard, PermissionGuard, IdentityFacade, SessionFacade],
 })
