@@ -57,6 +57,10 @@ test('register/reset/resend flows and mode switches use facade actions without e
   await waitFor(() => expect(screen.queryByRole('status')).not.toBeInTheDocument());
   expect(screen.getByLabelText('Имейл')).toBeEnabled();
   expect(screen.getByLabelText(/Парола/)).toBeEnabled();
+  expect(screen.getAllByRole('button', { name: 'Вход' })).toHaveLength(1);
+  expect(
+    within(screen.getByRole('navigation')).queryByRole('button', { name: 'Вход' }),
+  ).not.toBeInTheDocument();
   fireEvent.click(
     within(screen.getByRole('navigation')).getByRole('button', { name: 'Регистрация' }),
   );

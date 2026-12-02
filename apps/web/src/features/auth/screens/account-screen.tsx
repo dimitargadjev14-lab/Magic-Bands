@@ -72,12 +72,17 @@ export function AccountScreen({
                 />
               </label>
             )}
-            <Button type="submit" disabled={!auth.ready || auth.pending}>
+            <Button
+              type="submit"
+              disabled={!auth.ready || auth.pending}
+              aria-busy={auth.pending}
+              aria-label={t(mode)}
+            >
               {auth.pending && <Loading />}
               {t(mode)}
             </Button>
           </form>
-          <AccountOptions preview={preview} changeMode={changeMode} />
+          <AccountOptions preview={preview} mode={mode} changeMode={changeMode} />
         </>
       )}
       {auth.error && <Toast error>{t('error')}</Toast>}
@@ -100,15 +105,17 @@ function AccountHeading({ preview }: { preview: boolean }) {
 }
 function AccountOptions({
   preview,
+  mode,
   changeMode,
 }: {
   preview: boolean;
+  mode: 'login' | 'register' | 'reset' | 'resend';
   changeMode: (mode: 'login' | 'register' | 'reset' | 'resend') => void;
 }) {
   const { t } = useTranslation('auth');
   return (
     <nav aria-label={t('options')}>
-      <Button onClick={() => changeMode('login')}>{t('login')}</Button>
+      {mode !== 'login' && <Button onClick={() => changeMode('login')}>{t('login')}</Button>}
       {!preview && <Button onClick={() => changeMode('register')}>{t('register')}</Button>}
       <Button onClick={() => changeMode('reset')}>{t('reset')}</Button>
       {!preview && <Button onClick={() => changeMode('resend')}>{t('resend')}</Button>}

@@ -22,6 +22,28 @@
 }
 .account form > button {
   width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.account button .loading-indicator {
+  min-width: 0;
+  min-height: 0;
+  width: 1em;
+  height: 1em;
+  flex: 0 0 1em;
+}
+.account button .spinner {
+  width: 1em;
+  height: 1em;
+  border-width: 2px;
+  border-color: currentColor;
+  border-right-color: transparent;
+}
+.account form > button[aria-busy='true'] {
+  opacity: 1;
+  cursor: progress;
 }
 .account label {
   display: grid;
@@ -40,8 +62,8 @@
   font-size: 12px;
   padding: 8px 12px;
 }
-.account [role='alert'],
-.account [role='status'] {
+.account > p[role='alert'],
+.account > p[role='status'] {
   max-width: 540px;
   padding: 16px;
   background: var(--muted);
