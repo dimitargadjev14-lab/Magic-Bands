@@ -49,8 +49,9 @@ R2 или Еконт и не заменя smoke теста. Миграциите
 - R2: `MEDIA_ENDPOINT`, `MEDIA_BUCKET`, `MEDIA_ACCESS_KEY`, `MEDIA_SECRET_KEY`,
   `MEDIA_REGION=auto`. Bucket се създава предварително; credentials се ограничават
   до необходимия bucket. Не се включва публичен достъп до bucket.
-- Имейли: текущата имплементация изисква `SMTP_URL` с `smtps://` и `MAIL_FROM`
-  в production. Доставчикът и потвърденият изпращащ домейн още не са избрани.
+- Имейли: Resend HTTPS API със sending-only ключ за goodlittlethings.cc;
+  [конфигурация и rollback](domain-email.md). SMTP остава поддържан за други
+  среди; автоматичните тестове използват локален Mailpit.
 - Еконт: виж `docs/econt.md`; live credentials се задават само в съответната среда.
 
 ## Нерешени условия преди deployment
@@ -234,3 +235,8 @@ Rollback: възстановяване на `SITE_URL` и `WEB_ORIGIN` към
 и вход само за разрешени съществуващи профили. Конфигурация, deployment ред,
 ограничения и rollback: [Preview access](preview-access.md).
 Описаният по-горе Basic режим остава наличен за rollback.
+
+## Служебна поща
+
+За real mail на Railway Hobby е добавен Resend HTTPS транспорт. SMTP/Mailpit
+остава за изолирани тестове и rollback. [Настройка и ограничения](domain-email.md).

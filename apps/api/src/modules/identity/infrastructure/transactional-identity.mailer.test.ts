@@ -1,5 +1,5 @@
 import { createTransport } from 'nodemailer';
-import { SmtpIdentityMailer } from './smtp-identity.mailer';
+import { TransactionalIdentityMailer } from './transactional-identity.mailer';
 import { bootstrapSuperadmin } from './bootstrap-superadmin';
 import type { IdentityStore } from '../application/identity.store';
 
@@ -12,9 +12,13 @@ afterEach(() => {
 test('delivers local BG links and configured English links, closing transport on failure too', async () => {
   const transport = { sendMail: jest.fn().mockResolvedValue(undefined), close: jest.fn() };
   jest.mocked(createTransport).mockReturnValue(transport as never);
-  const mailer = new SmtpIdentityMailer();
+  const mailer = new TransactionalIdentityMailer();
   await mailer.send('a@example.test', 'verify', 'abc', 'bg');
-  expect(createTransport).toHaveBeenCalledWith('smtp://127.0.0.1:1025');
+  expect(createTransport).toHaveBeenCalledWith({
+    url: 'smtp://127.0.0.1:1025',
+    connectionTimeout: 10000,
+    socketTimeout: 20000,
+  });
   expect(transport.sendMail).toHaveBeenCalledWith(
     expect.objectContaining({
       text: expect.stringContaining('http://localhost:3100/account?mode=verify&token=abc'),

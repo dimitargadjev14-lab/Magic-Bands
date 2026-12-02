@@ -538,3 +538,14 @@ PostgreSQL integration и 44 Playwright проверки през реални P
       изход/изтичане затваря достъпа. Възстановяване през прихванатата поща.
 - [x] Unit покритие 100% и 16 нови Playwright сценария в четирите браузърни
       проекта; desktop/mobile визуална проверка. [Конфигурация и rollback](docs/preview-access.md).
+
+## 11. Служебна поща на собствения домейн
+
+- [x] `hello@goodlittlethings.cc` → Gmail на собственика чрез Cloudflare Email Routing;
+      Resend домейнът и DNS записите за изпращане са потвърдени.
+- [x] Общ Resend HTTPS транспорт за профили/пароли и поръчки; BG/EN съдържание,
+      reply-to, ограничен timeout, безопасни грешки и стабилни idempotency ключове.
+      Unit тестове с mock provider, 100% покритие; локалните тестове остават в Mailpit.
+- [x] Отделен sending-only ключ за домейна; временният setup ключ е отнет.
+- [ ] Потвърдена доставка до реалната поща след активиране в Railway.
+      [Конфигурация, ограничения и rollback](docs/domain-email.md).
